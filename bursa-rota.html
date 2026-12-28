@@ -580,6 +580,10 @@
       color: var(--text-primary);
     }
 
+    .hero-action.is-long {
+      font-size: 23.5px;
+    }
+
     .hero-action .accent-yellow { color: var(--pastel-yellow); }
     .hero-action .accent-green { color: var(--pastel-green); }
 
@@ -2136,9 +2140,9 @@
           { type: 'walk', title: 'Bilgi Sk. 2 Durağına Yürü', sub: 'Evden ilk durağa yürüyüş', clock: fmtMin(leaveTime), dur: d.walkHomeToBilgi2 },
           { type: 'bus', active: true, tag: chosen.line, title: `Bilgi Sk. 2 → ${transferStop}`, sub: isOrdekli ? 'Ördekli’de in · Demirtaşpaşa’ya 1 dk' : 'T1-Demirtaşpaşa’da in · metroya 3 dk', clock: fmtMin(chosen.time), dur: d.busBilgiToTransfer },
           { type: 'walk', title: `${transferStop} → Demirtaşpaşa Metro`, sub: 'Metro istasyonuna aktarma yürüyüşü', clock: fmtMin(alightBus), dur: transferWalk },
-          { type: 'metro', tag: 'BursaRay Hat 2', title: 'Demirtaşpaşa → Üniversite', sub: `Bekleme ~${Math.max(0, Math.round(nextMetro.time - arriveMetroSt))} dk`, clock: fmtMin(nextMetro.time), dur: d.metroRide },
+          { type: 'metro', tag: 'BursaRay Hat 2', title: 'Demirtaşpaşa → Üniversite', sub: `Bekleme ~${fmtDur(Math.max(0, Math.round(nextMetro.time - arriveMetroSt)))}`, clock: fmtMin(nextMetro.time), dur: d.metroRide },
           { type: 'walk', title: 'U.Ü. İç Peron 2’ye Yürü', sub: 'Üniversite metro çıkışından', clock: fmtMin(arriveUniMetro), dur: d.walkMetroToPeron2 },
-          { type: 'bus', tag: nextRing.line, title: 'İç Peron 2 → U.Ü. Kütüphanesi 2', sub: `35R / 4G ring · Bekleme ~${Math.max(0, Math.round(nextRing.time - arrivePeron2))} dk`, clock: fmtMin(nextRing.time), dur: d.campusRingRide },
+          { type: 'bus', tag: nextRing.line, title: 'İç Peron 2 → U.Ü. Kütüphanesi 2', sub: `35R / 4G ring · Bekleme ~${fmtDur(Math.max(0, Math.round(nextRing.time - arrivePeron2)))}`, clock: fmtMin(nextRing.time), dur: d.campusRingRide },
           { type: 'pin', title: 'Bölüm Binasına Varış', sub: 'U.Ü. Kütüphanesi 2’den yürüyüş', clock: fmtMin(arriveDept), dur: d.walkLibToDept }
         ]
       };
@@ -2189,9 +2193,9 @@
             { type: 'walk', title: 'U.Ü. Kütüphanesi 1’e Yürü', sub: 'Bölüm binasından çıkış', clock: fmtMin(leaveTime), dur: d.walkLibToDept },
             { type: 'bus', tag: chosen.line, title: 'U.Ü. Kütüphanesi 1 → İç Peron 2', sub: '35R / 4G kampüs ringi', clock: fmtMin(chosen.time), dur: d.campusRingRide },
             { type: 'walk', title: 'Üniversite Metroya Yürü', sub: 'İç Peron 2’den istasyona', clock: fmtMin(arrivePeron2), dur: d.walkMetroToPeron2 },
-            { type: 'metro', active: true, tag: 'BursaRay Hat 2', title: 'Üniversite → Osmangazi', sub: `Bekleme ~${Math.max(0, Math.round(nextMetro.time - arriveUniMetro))} dk`, clock: fmtMin(nextMetro.time), dur: d.metroRide },
+            { type: 'metro', active: true, tag: 'BursaRay Hat 2', title: 'Üniversite → Osmangazi', sub: `Bekleme ~${fmtDur(Math.max(0, Math.round(nextMetro.time - arriveUniMetro)))}`, clock: fmtMin(nextMetro.time), dur: d.metroRide },
             { type: 'walk', title: 'Kent Meydanı 2 Durağına Yürü', sub: 'Osmangazi istasyon çıkışı', clock: fmtMin(arriveOsmangazi), dur: d.walkOsmangaziToKent2 },
-            { type: 'bus', tag: nextBus.line, title: 'Kent Meydanı 2 → Bilgi Sk. 1', sub: `3İ / S2 / 15A · Bekleme ~${Math.max(0, Math.round(nextBus.time - arriveKent2))} dk`, clock: fmtMin(nextBus.time), dur: d.busKent2ToBilgi1 },
+            { type: 'bus', tag: nextBus.line, title: 'Kent Meydanı 2 → Bilgi Sk. 1', sub: `3İ / S2 / 15A · Bekleme ~${fmtDur(Math.max(0, Math.round(nextBus.time - arriveKent2)))}`, clock: fmtMin(nextBus.time), dur: d.busKent2ToBilgi1 },
             { type: 'pin', title: 'Eve Varış', sub: 'Bilgi Sk. 1’den yürüyüş', clock: fmtMin(arriveHome), dur: d.walkBilgi1ToHome }
           ]
         };
@@ -2270,7 +2274,7 @@
           { type: 'walk', title: 'U.Ü. Kütüphanesi 1’e Yürü', sub: 'Bölüm binasından çıkış', clock: fmtMin(leaveTime), dur: d.walkLibToDept },
           { type: 'bus', active: true, tag: 'E13', title: 'U.Ü. Kütüphanesi 1 → T1-Heykel', sub: 'Heykel aktarma bacağı (Hafta içi birebir)', clock: fmtMin(chosen.time), dur: d.e13ToHeykelRide },
           { type: 'walk', title: 'T1-Heykel Durak Aktarması', sub: 'Aktarma yürüyüşü', clock: fmtMin(arriveHeykel), dur: d.walkHeykelTransfer },
-          { type: 'bus', tag: nextHeykelBus.line, title: 'T1-Heykel → Bilgi Sk. 1', sub: `3C / 3İ / 15A / S2 · Bekleme ~${Math.max(0, Math.round(nextHeykelBus.time - readyHeykel))} dk`, clock: fmtMin(nextHeykelBus.time), dur: d.heykelToBilgi1Ride },
+          { type: 'bus', tag: nextHeykelBus.line, title: 'T1-Heykel → Bilgi Sk. 1', sub: `3C / 3İ / 15A / S2 · Bekleme ~${fmtDur(Math.max(0, Math.round(nextHeykelBus.time - readyHeykel)))}`, clock: fmtMin(nextHeykelBus.time), dur: d.heykelToBilgi1Ride },
           { type: 'pin', title: 'Eve Varış', sub: 'Bilgi Sk. 1’den yürüyüş', clock: fmtMin(arriveHome), dur: d.walkBilgi1ToHome }
         ]
       };
@@ -2437,6 +2441,8 @@
       const isMetroHero = data.primaryVehicle === 'metro';
       const accentClass = isMetroHero ? 'accent-green' : 'accent-yellow';
       const diffLeave = Math.round(data.leaveTime - nowMin);
+      const isLongCountdown = state.calcMode === 'now' && !data.endedToday && diffLeave >= 60;
+      els.heroAction.classList.toggle('is-long', isLongCountdown);
 
       if (state.calcMode === 'now') {
         els.heroLabel.textContent = state.mode === 'gidis' ? 'Evden Çıkış' : 'Bölümden Çıkış';
@@ -2444,10 +2450,8 @@
           els.heroAction.innerHTML = `Yarın <span class="${accentClass}">${fmtMin(data.leaveTime)}</span>`;
         } else if (diffLeave <= 0) {
           els.heroAction.innerHTML = `<span class="${accentClass}">Hemen çık</span>`;
-        } else if (diffLeave === 1) {
-          els.heroAction.innerHTML = `<span class="${accentClass}">1 dk</span> içinde çık`;
         } else {
-          els.heroAction.innerHTML = `<span class="${accentClass}">${diffLeave} dk</span> içinde çık`;
+          els.heroAction.innerHTML = `<span class="${accentClass}" style="white-space:nowrap;">${fmtDur(diffLeave)}</span> içinde çık`;
         }
         els.heroSub.innerHTML = `<strong>${data.firstLine}</strong> · ${data.firstStopName} kalkış <strong>${fmtMin(data.firstBoardTime)}</strong>`;
       } else {
@@ -2539,7 +2543,7 @@
               </div>
               <div class="t-time-col tabular">
                 <span class="t-clock">${step.clock}</span>
-                <span class="t-dur">${step.dur} dk</span>
+                <span class="t-dur">${fmtDur(step.dur)}</span>
               </div>
             </div>
           `;

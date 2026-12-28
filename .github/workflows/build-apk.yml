@@ -1,4 +1,4 @@
-name: Bursa Rota APK Derleyici
+name: UniRota APK Derleyici
 
 on:
   push:
@@ -42,22 +42,25 @@ jobs:
           mkdir -p www
           if [ -f "index.html" ]; then
             cp index.html www/index.html
+          elif [ -f "unirota.html" ]; then
+            cp unirota.html www/index.html
           elif [ -f "bursa-rota.html" ]; then
             cp bursa-rota.html www/index.html
           else
-            echo "HATA: Depoda bursa-rota.html veya index.html bulunamadi!"
+            echo "HATA: Depoda bursa-rota.html, unirota.html veya index.html bulunamadi!"
             exit 1
           fi
           npm init -y
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          npm install -D @capacitor/assets sharp
 
-      - name: Capacitor yapilandirmasini olustur
+      - name: Capacitor yapilandirmasini olustur (UniRota)
         run: |
           node << 'CAP_CFG'
           const fs = require('fs');
           fs.writeFileSync('capacitor.config.json', JSON.stringify({
-            appId: 'com.bursarota.app',
-            appName: 'Bursa Rota',
+            appId: 'com.unirota.app',
+            appName: 'UniRota',
             webDir: 'www',
             android: { backgroundColor: '#080A0D', allowMixedContent: true }
           }, null, 2));
@@ -67,6 +70,63 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
+
+      - name: Ozel UniRota simgesini ve koyu acilis ekranini uygula
+        run: |
+          node << 'ICON_CFG'
+          const fs = require('fs');
+          const sharp = require('sharp');
+          (async () => {
+            const candidates = ['icon.png', 'icon.jpg', 'icon.jpeg', 'icon.webp', 'Icon.png', 'Icon.jpg'];
+            const src = candidates.find(f => fs.existsSync(f));
+            if (!src) {
+              console.log('Ozel icon dosyasi bulunamadi, varsayilan simge korunuyor.');
+              return;
+            }
+            console.log('Ozel simge bulundu:', src);
+            fs.mkdirSync('assets', { recursive: true });
+            const meta = await sharp(src).metadata();
+            const size = Math.min(meta.width || 1024, meta.height || 1024);
+            const left = Math.floor(((meta.width || size) - size) / 2);
+            const top = Math.floor(((meta.height || size) - size) / 2);
+            await sharp(src)
+              .extract({ left, top, width: size, height: size })
+              .resize(1024, 1024, { fit: 'cover' })
+              .png()
+              .toFile('assets/icon-foreground.png');
+            const cropSize = Math.round(size * 0.72);
+            const cropLeft = Math.floor(((meta.width || size) - cropSize) / 2);
+            const cropTop = Math.floor(((meta.height || size) - cropSize) / 2);
+            await sharp(src)
+              .extract({ left: cropLeft, top: cropTop, width: cropSize, height: cropSize })
+              .resize(1024, 1024, { fit: 'cover' })
+              .png()
+              .toFile('assets/icon-only.png');
+            await sharp({
+              create: { width: 1024, height: 1024, channels: 4, background: { r: 17, g: 24, b: 36, alpha: 1 } }
+            })
+              .png()
+              .toFile('assets/icon-background.png');
+            const splashIcon = await sharp('assets/icon-only.png')
+              .resize(520, 520)
+              .png()
+              .toBuffer();
+            for (const outName of ['assets/splash.png', 'assets/splash-dark.png']) {
+              await sharp({
+                create: { width: 2732, height: 2732, channels: 4, background: { r: 8, g: 10, b: 13, alpha: 1 } }
+              })
+                .composite([{ input: splashIcon, gravity: 'center' }])
+                .png()
+                .toFile(outName);
+            }
+          })().catch(err => {
+            console.error('Simge hazirlama hatasi:', err);
+            process.exit(1);
+          });
+          ICON_CFG
+          if [ -f "assets/icon-only.png" ]; then
+            npx capacitor-assets generate --android --iconBackgroundColor '#111824' --iconBackgroundColorDark '#111824' --splashBackgroundColor '#080A0D' --splashBackgroundColorDark '#080A0D'
+          fi
 
       - name: Koyu sistem cubugu ve acilis temasini uygula
         run: |
@@ -102,11 +162,11 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
-          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/BursaRota.apk
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/UniRota.apk
 
-      - name: BursaRota.apk dosyasini yukle
+      - name: UniRota.apk dosyasini yukle
         uses: actions/upload-artifact@v4
         with:
-          name: BursaRota-APK
-          path: android/app/build/outputs/apk/debug/BursaRota.apk
+          name: UniRota-APK
+          path: android/app/build/outputs/apk/debug/UniRota.apk
           retention-days: 30

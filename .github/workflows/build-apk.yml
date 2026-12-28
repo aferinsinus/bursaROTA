@@ -1,105 +1,105 @@
 name: Bursa Rota APK Derleyici
 
 on:
-push:
-branches:
-- main
-- master
-workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
 
 jobs:
-build-apk:
-name: Android APK Olustur
-runs-on: ubuntu-latest
+  build-apk:
+    name: Android APK Olustur
+    runs-on: ubuntu-latest
 
-steps:
-  - name: Depo dosyalarini al
-    uses: actions/checkout@v4
+    steps:
+      - name: Depo dosyalarini al
+        uses: actions/checkout@v4
 
-  - name: Node.js kur
-    uses: actions/setup-node@v4
-    with:
-      node-version: '22'
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
 
-  - name: Java (JDK 21) kur
-    uses: actions/setup-java@v4
-    with:
-      distribution: 'temurin'
-      java-version: '21'
+      - name: Java (JDK 21) kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
 
-  - name: Android SDK ortamini hazirla
-    uses: android-actions/setup-android@v3
+      - name: Android SDK ortamini hazirla
+        uses: android-actions/setup-android@v3
 
-  - name: Web arayuzunu ve Capacitor projesini hazirla
-    run: |
-      mkdir -p www
-      if [ -f "index.html" ]; then
-        cp index.html www/index.html
-      elif [ -f "bursa-rota.html" ]; then
-        cp bursa-rota.html www/index.html
-      else
-        echo "HATA: Depoda bursa-rota.html veya index.html bulunamadi!"
-        exit 1
-      fi
-      npm init -y
-      npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+      - name: Web arayuzunu ve Capacitor projesini hazirla
+        run: |
+          mkdir -p www
+          if [ -f "index.html" ]; then
+            cp index.html www/index.html
+          elif [ -f "bursa-rota.html" ]; then
+            cp bursa-rota.html www/index.html
+          else
+            echo "HATA: Depoda bursa-rota.html veya index.html bulunamadi!"
+            exit 1
+          fi
+          npm init -y
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
 
-  - name: Capacitor yapilandirmasini olustur
-    run: |
-      cat << 'EOF' > capacitor.config.json
-      {
-        "appId": "com.bursarota.app",
-        "appName": "Bursa Rota",
-        "webDir": "www",
-        "android": {
-          "backgroundColor": "#080A0D",
-          "allowMixedContent": true
-        }
-      }
-      EOF
+      - name: Capacitor yapilandirmasini olustur
+        run: |
+          node << 'CAP_CFG'
+          const fs = require('fs');
+          fs.writeFileSync('capacitor.config.json', JSON.stringify({
+            appId: 'com.bursarota.app',
+            appName: 'Bursa Rota',
+            webDir: 'www',
+            android: { backgroundColor: '#080A0D', allowMixedContent: true }
+          }, null, 2));
+          CAP_CFG
 
-  - name: Android projesini olustur ve esitle
-    run: |
-      npx cap add android
-      npx cap sync android
+      - name: Android projesini olustur ve esitle
+        run: |
+          npx cap add android
+          npx cap sync android
 
-  - name: Koyu sistem cubugu ve acilis temasini uygula
-    run: |
-      node -e '
-        const fs = require("fs");
-        try {
-          const colorsPath = "android/app/src/main/res/values/colors.xml";
-          if (fs.existsSync(colorsPath)) {
-            let c = fs.readFileSync(colorsPath, "utf8");
-            c = c.replace(/#3F51B5|#303F9F|#FF4081/gi, "#080A0D");
-            fs.writeFileSync(colorsPath, c);
-          }
-          const stylesPath = "android/app/src/main/res/values/styles.xml";
-          if (fs.existsSync(stylesPath)) {
-            let s = fs.readFileSync(stylesPath, "utf8");
-            if (!s.includes("android:statusBarColor")) {
-              s = s.replace(
-                /<style name="AppTheme\.NoActionBar"[^>]*>/,
-                "$&\n        <item name=\"android:windowBackground\">#080A0D</item>\n        <item name=\"android:statusBarColor\">#080A0D</item>\n        <item name=\"android:navigationBarColor\">#080A0D</item>"
-              );
-              fs.writeFileSync(stylesPath, s);
+      - name: Koyu sistem cubugu ve acilis temasini uygula
+        run: |
+          node << 'THEME_CFG'
+          const fs = require('fs');
+          try {
+            const colorsPath = 'android/app/src/main/res/values/colors.xml';
+            if (fs.existsSync(colorsPath)) {
+              let c = fs.readFileSync(colorsPath, 'utf8');
+              c = c.replace(/#3F51B5|#303F9F|#FF4081/gi, '#080A0D');
+              fs.writeFileSync(colorsPath, c);
             }
+            const stylesPath = 'android/app/src/main/res/values/styles.xml';
+            if (fs.existsSync(stylesPath)) {
+              let s = fs.readFileSync(stylesPath, 'utf8');
+              if (!s.includes('android:statusBarColor')) {
+                const extra = [
+                  '<item name="android:windowBackground">#080A0D</item>',
+                  '<item name="android:statusBarColor">#080A0D</item>',
+                  '<item name="android:navigationBarColor">#080A0D</item>'
+                ].join('\n        ');
+                s = s.replace(/(<style name="AppTheme\.NoActionBar"[^>]*>)/, '$1\n        ' + extra);
+                fs.writeFileSync(stylesPath, s);
+              }
+            }
+          } catch (err) {
+            console.log('Tema uyarlama atlandi:', err.message);
           }
-        } catch (err) {
-          console.log("Tema uyarlama atlandi:", err.message);
-        }
-      '
+          THEME_CFG
 
-  - name: APK dosyasini derle
-    working-directory: android
-    run: |
-      chmod +x gradlew
-      ./gradlew assembleDebug
-      cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/BursaRota.apk
+      - name: APK dosyasini derle
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/BursaRota.apk
 
-  - name: BursaRota.apk dosyasini yukle
-    uses: actions/upload-artifact@v4
-    with:
-      name: BursaRota-APK
-      path: android/app/build/outputs/apk/debug/BursaRota.apk
-      retention-days: 30
+      - name: BursaRota.apk dosyasini yukle
+        uses: actions/upload-artifact@v4
+        with:
+          name: BursaRota-APK
+          path: android/app/build/outputs/apk/debug/BursaRota.apk
+          retention-days: 30

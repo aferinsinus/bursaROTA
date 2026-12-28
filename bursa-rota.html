@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#080A0D" />
-  <title>Bursa Rota — Kişisel Ulaşım Asistanı</title>
+  <title>UniRota — Ev ⇄ Kampüs Ulaşım Asistanı</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1411,7 +1411,7 @@
       <div class="brand-group">
         <div class="brand-title">
           <span class="live-dot"></span>
-          Bursa Rota
+          UniRota
         </div>
         <div class="brand-sub" id="headerSubtitle">Ev → Bursa Uludağ Üniversitesi</div>
       </div>
@@ -2793,16 +2793,7 @@
       showToast(`${line} saatleri güncellendi`);
     });
 
-    // Subtle specular sheen tracking
-    function updateLightSheen(x, y) {
-      document.documentElement.style.setProperty('--pointer-x', `${Math.round((x / window.innerWidth) * 100)}%`);
-      document.documentElement.style.setProperty('--pointer-y', `${Math.round((y / window.innerHeight) * 100)}%`);
-    }
-
-    window.addEventListener('pointermove', (e) => updateLightSheen(e.clientX, e.clientY), { passive: true });
-    window.addEventListener('touchmove', (e) => {
-      if (e.touches[0]) updateLightSheen(e.touches[0].clientX, e.touches[0].clientY);
-    }, { passive: true });
+    // Keep molten liquid capsules aligned on viewport resize
     window.addEventListener('resize', syncAllGooeyIndicators);
 
     // Lightweight 1-second clock tick: only runs full render when the minute rolls over

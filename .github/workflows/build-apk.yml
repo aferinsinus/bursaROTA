@@ -1,76 +1,50 @@
-============================================================================
-
-Bursa Rota — Otomatik Android APK Derleyici (Capacitor 7 + GitHub Actions)
-
-============================================================================
-
-Bu dosya GitHub deposuna .github/workflows/build-apk.yml olarak eklendiğinde,
-
-bursa-rota.html (veya index.html) dosyanı otomatik olarak Android uygulamasına
-
-paketler ve indirilebilir BursaRota.apk çıktısı üretir.
-
 name: Bursa Rota APK Derleyici
 
 on:
-
-Dosyayı her güncellediğinde otomatik yeni APK derler
-
 push:
 branches:
 - main
 - master
-
-Actions sekmesinden istediğin zaman tek tıkla manuel başlatmanı sağlar
-
 workflow_dispatch:
 
 jobs:
 build-apk:
-name: Android APK Oluştur
+name: Android APK Olustur
 runs-on: ubuntu-latest
 
 steps:
-  # 1. Depodaki HTML dosyanı bulut sunucusuna indir
-  - name: Depo dosyalarını al
+  - name: Depo dosyalarini al
     uses: actions/checkout@v4
 
-  # 2. Capacitor 7 için Node.js 22 kur
   - name: Node.js kur
     uses: actions/setup-node@v4
     with:
       node-version: '22'
 
-  # 3. Android Gradle derlemesi için Java 21 kur
   - name: Java (JDK 21) kur
     uses: actions/setup-java@v4
     with:
       distribution: 'temurin'
       java-version: '21'
 
-  # 4. Android SDK ve lisanslarını hazırla
-  - name: Android SDK ortamını hazırla
+  - name: Android SDK ortamini hazirla
     uses: android-actions/setup-android@v3
 
-  # 5. HTML dosyasını www/index.html içine kopyala ve Capacitor paketlerini kur
-  - name: Web arayüzünü ve Capacitor projesini hazırla
+  - name: Web arayuzunu ve Capacitor projesini hazirla
     run: |
       mkdir -p www
-
       if [ -f "index.html" ]; then
         cp index.html www/index.html
       elif [ -f "bursa-rota.html" ]; then
         cp bursa-rota.html www/index.html
       else
-        echo "HATA: Depoda bursa-rota.html veya index.html bulunamadı!"
+        echo "HATA: Depoda bursa-rota.html veya index.html bulunamadi!"
         exit 1
       fi
-
       npm init -y
       npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
 
-  # 6. Uygulama adı, paket kimliği ve koyu arka plan ayarını yaz
-  - name: Capacitor yapılandırmasını oluştur
+  - name: Capacitor yapilandirmasini olustur
     run: |
       cat << 'EOF' > capacitor.config.json
       {
@@ -84,14 +58,12 @@ steps:
       }
       EOF
 
-  # 7. Android yerel proje klasörünü oluştur ve dosyaları eşitle
-  - name: Android projesini oluştur ve eşitle
+  - name: Android projesini olustur ve esitle
     run: |
       npx cap add android
       npx cap sync android
 
-  # 8. Açılışta beyaz ekran parlamasını önlemek için koyu tema renklerini uygula
-  - name: Koyu sistem çubuğu ve açılış temasını uygula
+  - name: Koyu sistem cubugu ve acilis temasini uygula
     run: |
       node -e '
         const fs = require("fs");
@@ -102,7 +74,6 @@ steps:
             c = c.replace(/#3F51B5|#303F9F|#FF4081/gi, "#080A0D");
             fs.writeFileSync(colorsPath, c);
           }
-
           const stylesPath = "android/app/src/main/res/values/styles.xml";
           if (fs.existsSync(stylesPath)) {
             let s = fs.readFileSync(stylesPath, "utf8");
@@ -115,20 +86,18 @@ steps:
             }
           }
         } catch (err) {
-          console.log("Tema uyarlama atlandı:", err.message);
+          console.log("Tema uyarlama atlandi:", err.message);
         }
       '
 
-  # 9. Gradle ile kurulabilir APK paketini derle
-  - name: APK dosyasını derle
+  - name: APK dosyasini derle
     working-directory: android
     run: |
       chmod +x gradlew
       ./gradlew assembleDebug
       cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/BursaRota.apk
 
-  # 10. Üretilen APK dosyasını Actions sayfasından indirilebilir hâle getir
-  - name: BursaRota.apk dosyasını yükle
+  - name: BursaRota.apk dosyasini yukle
     uses: actions/upload-artifact@v4
     with:
       name: BursaRota-APK

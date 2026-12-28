@@ -1,0 +1,2834 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#080A0D" />
+  <title>Bursa Rota — Kişisel Ulaşım Asistanı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & DARK LIQUID GLASS PALETTE
+       ===================================================================== */
+    :root {
+      --bg-obsidian: #080A0D;
+      --text-primary: #F4F7FB;
+      --text-secondary: rgba(226, 234, 246, 0.72);
+      --text-muted: rgba(203, 213, 225, 0.48);
+
+      /* Pastel Vehicle & Status Accents */
+      --pastel-yellow: #F5DF8D;
+      --pastel-green: #9CE3C5;
+      --pastel-coral: #F2A7A0;
+      --pastel-blue: #A8C7EB;
+
+      /* Liquid Glass Optics */
+      --glass-fill: rgba(20, 25, 36, 0.46);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-blur: blur(28px) saturate(185%);
+      --glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+      --radius-xl: 26px;
+      --pointer-x: 50%;
+      --pointer-y: 18%;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 0%, #111621 0%, #080A0D 56%, #05070A 100%);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hidden SVG filter definitions container */
+    .svg-defs-only {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       AMBIENT DRIFTING PASTEL LIGHT ORBS (BEHIND LIQUID GLASS)
+       ===================================================================== */
+    .ambient-stage {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(76px);
+      will-change: transform;
+    }
+
+    .orb-sage {
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(156, 227, 197, 0.34) 0%, rgba(156, 227, 197, 0) 70%);
+      top: -60px;
+      right: -90px;
+      animation: orbFloatA 24s ease-in-out infinite alternate;
+    }
+
+    .orb-yellow {
+      width: 310px;
+      height: 310px;
+      background: radial-gradient(circle, rgba(245, 223, 141, 0.28) 0%, rgba(245, 223, 141, 0) 72%);
+      top: 18%;
+      left: -100px;
+      animation: orbFloatB 28s ease-in-out infinite alternate;
+    }
+
+    .orb-slate {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(143, 168, 200, 0.30) 0%, rgba(143, 168, 200, 0) 72%);
+      bottom: -110px;
+      left: 12%;
+      animation: orbFloatC 32s ease-in-out infinite alternate;
+    }
+
+    .orb-mist {
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(180, 206, 232, 0.16) 0%, rgba(180, 206, 232, 0) 70%);
+      top: 52%;
+      right: 8%;
+      animation: orbFloatB 22s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes orbFloatA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-48px, 42px, 0) scale(1.08); }
+      100% { transform: translate3d(-18px, 86px, 0) scale(0.94); }
+    }
+
+    @keyframes orbFloatB {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(52px, -30px, 0) scale(1.1); }
+      100% { transform: translate3d(24px, 56px, 0) scale(0.95); }
+    }
+
+    @keyframes orbFloatC {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(40px, -44px, 0) scale(1.12); }
+      100% { transform: translate3d(-34px, -18px, 0) scale(0.96); }
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       MOBILE-FIRST APP SHELL & LIQUID GLASS SURFACES
+       ===================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      padding: calc(env(safe-area-inset-top, 12px) + 12px) 16px calc(env(safe-area-inset-bottom, 20px) + 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .liquid-glass {
+      position: relative;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, var(--glass-fill) 52%, rgba(255, 255, 255, 0.04) 100%);
+      -webkit-backdrop-filter: var(--glass-blur);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      overflow: hidden;
+    }
+
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.04) 38%, rgba(255, 255, 255, 0.14) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .liquid-glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(circle at var(--pointer-x) var(--pointer-y), rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 55%);
+      pointer-events: none;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 2px 0;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pastel-green);
+      box-shadow: 0 0 10px var(--pastel-green);
+      animation: pulseSoft 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.65; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.22); }
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
+      -webkit-backdrop-filter: var(--glass-blur);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* =====================================================================
+       UNIVERSAL MOLTEN GOOEY LIQUID GLASS SWITCHERS (METABALL PHYSICS)
+       ===================================================================== */
+    .gooey-switcher {
+      position: relative;
+      padding: 5px;
+      border-radius: 22px;
+      display: grid;
+      gap: 4px;
+      isolation: isolate;
+    }
+
+    .gooey-switcher.cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gooey-switcher.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+      border-radius: 20px;
+    }
+
+    /* Filtered metaball liquid layer behind crisp text (uniform alpha via SVG filter) */
+    .gooey-liquid-layer {
+      position: absolute;
+      inset: 5px;
+      filter: url(#goo-liquid);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .gooey-blob {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      border-radius: 999px;
+      background: #cbd5e1;
+      will-change: transform, width;
+    }
+
+    /* 3-blob metaball physics: slower molten viscous liquid glass feel */
+    .gooey-blob.blob-main {
+      transition: transform 0.64s cubic-bezier(0.28, 1.18, 0.42, 1), width 0.56s cubic-bezier(0.28, 1, 0.42, 1);
+    }
+
+    .gooey-blob.blob-bridge {
+      height: 76%;
+      top: 12%;
+      transition: transform 0.70s cubic-bezier(0.22, 1.02, 0.38, 1) 88ms, width 0.60s ease 88ms;
+    }
+
+    .gooey-blob.blob-drop {
+      height: 58%;
+      top: 21%;
+      transition: transform 0.76s cubic-bezier(0.18, 1.08, 0.36, 1) 155ms, width 0.62s ease 155ms;
+    }
+
+    /* Crisp un-blurred specular glass rim overlay riding over the active pill */
+    .gooey-specular-cap {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      height: calc(100% - 10px);
+      border-radius: 17px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: transparent;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+      z-index: 2;
+      transition: transform 0.64s cubic-bezier(0.28, 1.18, 0.42, 1), width 0.56s cubic-bezier(0.28, 1, 0.42, 1);
+      will-change: transform, width;
+    }
+
+    .gooey-switcher.cols-3 .gooey-specular-cap {
+      border-radius: 15px;
+    }
+
+    /* Compact & pastel-yellow liquid variants for pills, chips, and settings tabs */
+    .gooey-liquid-layer.goo-sm {
+      inset: 3px;
+      filter: url(#goo-liquid-sm);
+    }
+
+    .gooey-specular-cap.cap-sm {
+      top: 3px;
+      left: 3px;
+      height: calc(100% - 6px);
+      border-radius: 10px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+
+    .gooey-liquid-layer.goo-gold {
+      inset: 3px;
+      filter: url(#goo-liquid-gold);
+    }
+
+    .gooey-liquid-layer.goo-gold .gooey-blob {
+      background: #F5DF8D;
+    }
+
+    .gooey-specular-cap.cap-gold {
+      top: 3px;
+      left: 3px;
+      height: calc(100% - 6px);
+      border-radius: 14px;
+      border-color: rgba(245, 223, 141, 0.46);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 245, 200, 0.34);
+    }
+
+    .gooey-liquid-layer.goo-sheet {
+      inset: 4px;
+      filter: url(#goo-liquid-sm);
+    }
+
+    .gooey-specular-cap.cap-sheet {
+      top: 4px;
+      left: 4px;
+      height: calc(100% - 8px);
+      border-radius: 10px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .seg-btn, .ret-tab-btn {
+      position: relative;
+      z-index: 10;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      cursor: pointer;
+      transition: color 0.28s ease;
+    }
+
+    .seg-btn {
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 10px;
+      border-radius: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .seg-btn.active, .ret-tab-btn.active {
+      color: var(--text-primary);
+    }
+
+    /* Return 3-tab wrapper */
+    .return-tabs-wrap {
+      display: none;
+      animation: fadeSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .return-tabs-wrap.visible {
+      display: block;
+    }
+
+    .ret-tab-btn {
+      padding: 9px 6px;
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .ret-tab-title {
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .fastest-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--pastel-green);
+      box-shadow: 0 0 8px var(--pastel-green);
+      display: none;
+    }
+
+    .ret-tab-btn.fastest .fastest-dot {
+      display: inline-block;
+    }
+
+    .ret-tab-eta {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .ret-tab-btn.active .ret-tab-eta {
+      color: var(--pastel-yellow);
+    }
+
+    .ret-tab-btn.active[data-route="metro"] .ret-tab-eta {
+      color: var(--pastel-green);
+    }
+
+    /* =====================================================================
+       CALCULATION MODE BAR
+       ===================================================================== */
+    .calc-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: 18px;
+    }
+
+    .calc-pills {
+      position: relative;
+      display: flex;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 3px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .calc-pill {
+      position: relative;
+      z-index: 10;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: color 0.28s ease;
+    }
+
+    .calc-pill.active {
+      color: var(--text-primary);
+    }
+
+    .live-clock-badge {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 6px 11px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      white-space: nowrap;
+    }
+
+    .target-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .target-time-input {
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 5px 8px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      outline: none;
+      color-scheme: dark;
+    }
+
+    .target-time-input:focus {
+      border-color: rgba(156, 227, 197, 0.55);
+    }
+
+    /* =====================================================================
+       MAIN HERO ACTION CARD
+       ===================================================================== */
+    .hero-card {
+      border-radius: var(--radius-xl);
+      padding: 18px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-kicker-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+
+    .hero-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+    }
+
+    .source-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .source-tag.exact {
+      color: var(--pastel-green);
+      background: rgba(156, 227, 197, 0.11);
+      border-color: rgba(156, 227, 197, 0.28);
+    }
+
+    .hero-action {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--text-primary);
+    }
+
+    .hero-action .accent-yellow { color: var(--pastel-yellow); }
+    .hero-action .accent-green { color: var(--pastel-green); }
+
+    .hero-sub {
+      margin-top: 6px;
+      font-size: 12.8px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .hero-sub strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Hero Side-View Vehicle Stage */
+    .hero-vehicle-stage {
+      width: 78px;
+      height: 58px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28), 0 10px 24px rgba(0, 0, 0, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .hero-vehicle-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Spot 3: Soft horizontal glide-in micro-animation on tab switch */
+    .glide-enter {
+      animation: sideGlideIn 0.5s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+    }
+
+    @keyframes sideGlideIn {
+      0% { opacity: 0; transform: translateX(-22px) scale(0.9); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    /* Spot 1: Liquid-Glass Countdown Progress Track */
+    .progress-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .glass-track {
+      position: relative;
+      height: 34px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .glass-track-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(245, 223, 141, 0.1) 0%, rgba(245, 223, 141, 0.36) 100%);
+      box-shadow: 0 0 18px rgba(245, 223, 141, 0.22);
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      min-width: 46px;
+    }
+
+    .glass-track-fill.metro-fill {
+      background: linear-gradient(90deg, rgba(156, 227, 197, 0.1) 0%, rgba(156, 227, 197, 0.36) 100%);
+      box-shadow: 0 0 18px rgba(156, 227, 197, 0.24);
+    }
+
+    .track-vehicle {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: left 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+      pointer-events: none;
+    }
+
+    /* Hero Stats */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      padding: 10px 13px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .stat-pill-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .stat-pill-val {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stat-pill-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    /* Departure Selector Chips with Molten Gold Gooey Liquid */
+    .chips-block {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .chips-label {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chips-row {
+      display: flex;
+      overflow-x: auto;
+      padding: 2px 0 4px;
+      scrollbar-width: none;
+    }
+
+    .chips-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chips-gooey-track {
+      position: relative;
+      display: inline-flex;
+      padding: 3px;
+      isolation: isolate;
+      min-width: max-content;
+    }
+
+    .chips-btn-group {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      gap: 8px;
+    }
+
+    .dep-chip {
+      flex: 0 0 auto;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--text-secondary);
+      font-family: inherit;
+      padding: 8px 12px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: color 0.28s ease, border-color 0.32s ease, background-color 0.32s ease;
+    }
+
+    .dep-chip.active {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-primary);
+    }
+
+    .dep-chip .line-badge {
+      padding: 2px 6px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(245, 223, 141, 0.18);
+      color: var(--pastel-yellow);
+    }
+
+    .eos-banner {
+      font-size: 12px;
+      color: var(--pastel-coral);
+      background: rgba(242, 167, 160, 0.1);
+      border: 1px solid rgba(242, 167, 160, 0.28);
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-weight: 500;
+    }
+
+    /* =====================================================================
+       VERTICAL ROUTE TIMELINE CARD
+       ===================================================================== */
+    .timeline-card {
+      border-radius: var(--radius-xl);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .section-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .t-step {
+      display: grid;
+      grid-template-columns: 50px 1fr auto;
+      gap: 11px;
+      align-items: start;
+      position: relative;
+      padding-bottom: 16px;
+    }
+
+    .t-step:last-child {
+      padding-bottom: 2px;
+    }
+
+    .t-rail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+    }
+
+    .t-icon-box {
+      width: 48px;
+      height: 38px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .t-icon-box.bus {
+      background: rgba(245, 223, 141, 0.09);
+      border-color: rgba(245, 223, 141, 0.24);
+    }
+
+    .t-icon-box.metro {
+      background: rgba(156, 227, 197, 0.09);
+      border-color: rgba(156, 227, 197, 0.24);
+    }
+
+    .t-line {
+      width: 2px;
+      flex: 1;
+      min-height: 18px;
+      margin-top: 4px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.04) 100%);
+    }
+
+    .t-line.bus {
+      background: linear-gradient(180deg, rgba(245, 223, 141, 0.45) 0%, rgba(245, 223, 141, 0.08) 100%);
+    }
+
+    .t-line.metro {
+      background: linear-gradient(180deg, rgba(156, 227, 197, 0.45) 0%, rgba(156, 227, 197, 0.08) 100%);
+    }
+
+    .t-step:last-child .t-line {
+      display: none;
+    }
+
+    .t-step.active-step .t-icon-box.bus {
+      box-shadow: 0 0 18px rgba(245, 223, 141, 0.26);
+      border-color: rgba(245, 223, 141, 0.5);
+    }
+
+    .t-step.active-step .t-icon-box.metro {
+      box-shadow: 0 0 18px rgba(156, 227, 197, 0.26);
+      border-color: rgba(156, 227, 197, 0.5);
+    }
+
+    .t-content {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-top: 1px;
+    }
+
+    .t-title {
+      font-size: 13.3px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .t-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 7px;
+    }
+
+    .t-tag.bus {
+      background: rgba(245, 223, 141, 0.16);
+      color: var(--pastel-yellow);
+    }
+
+    .t-tag.metro {
+      background: rgba(156, 227, 197, 0.16);
+      color: var(--pastel-green);
+    }
+
+    .t-sub {
+      font-size: 11.8px;
+      color: var(--text-secondary);
+      line-height: 1.38;
+    }
+
+    .t-time-col {
+      text-align: right;
+      padding-top: 1px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .t-clock {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .t-dur {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* =====================================================================
+       SIDE-VIEW SOFT-3D VEHICLE ANIMATIONS (ACTIVE ONLY)
+       ===================================================================== */
+    .veh-bus-active .bus-chassis {
+      animation: busSuspension 1.4s ease-in-out infinite;
+    }
+
+    .veh-bus-active .wheel-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinWheel 1.1s linear infinite;
+    }
+
+    .veh-bus-active .motion-streak {
+      animation: streakFlow 1.2s ease-in-out infinite;
+    }
+
+    @keyframes busSuspension {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-1.6px); }
+    }
+
+    @keyframes spinWheel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes streakFlow {
+      0%, 100% { opacity: 0.25; transform: translateX(0px); }
+      50% { opacity: 0.85; transform: translateX(-3px); }
+    }
+
+    .veh-metro-active .metro-body-group {
+      animation: metroCruise 2.1s ease-in-out infinite;
+    }
+
+    .veh-metro-active .metro-sheen {
+      animation: windowSheen 2.4s ease-in-out infinite;
+    }
+
+    @keyframes metroCruise {
+      0%, 100% { transform: translateX(-1px); }
+      50% { transform: translateX(2px); }
+    }
+
+    @keyframes windowSheen {
+      0% { transform: translateX(-18px); opacity: 0; }
+      35% { opacity: 0.55; }
+      70% { opacity: 0.55; }
+      100% { transform: translateX(36px); opacity: 0; }
+    }
+
+    /* =====================================================================
+       SETTINGS LIQUID GLASS BOTTOM SHEET
+       ===================================================================== */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 10, 0.64);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .settings-sheet {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translate(-50%, 102%);
+      width: 100%;
+      max-width: 430px;
+      max-height: 86dvh;
+      border-radius: 30px 30px 0 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(160deg, rgba(20, 25, 36, 0.88) 0%, rgba(10, 13, 19, 0.94) 100%);
+      -webkit-backdrop-filter: blur(34px) saturate(180%);
+      backdrop-filter: blur(34px) saturate(180%);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.78);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      padding-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    .settings-sheet.open {
+      transform: translate(-50%, 0);
+    }
+
+    .sheet-handle {
+      width: 42px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.26);
+      margin: 10px auto 6px;
+    }
+
+    .sheet-header {
+      padding: 8px 20px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sheet-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .sheet-close {
+      border: none;
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text-primary);
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sheet-tabs-wrap {
+      padding: 12px 20px 0;
+      flex-shrink: 0;
+    }
+
+    .sheet-tabs {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .sheet-tab-btn {
+      position: relative;
+      z-index: 10;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: color 0.28s ease;
+    }
+
+    .sheet-tab-btn.active {
+      color: var(--text-primary);
+    }
+
+    .sheet-body {
+      padding: 16px 20px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .info-notice {
+      font-size: 12px;
+      color: var(--pastel-green);
+      background: rgba(156, 227, 197, 0.09);
+      border: 1px solid rgba(156, 227, 197, 0.24);
+      padding: 10px 12px;
+      border-radius: 14px;
+      line-height: 1.42;
+    }
+
+    .settings-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .settings-group-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stepper-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stepper-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .stepper-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .stepper-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .step-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-btn:active { transform: scale(0.92); }
+
+    .step-val {
+      min-width: 44px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .line-edit-card {
+      padding: 12px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .line-edit-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .mini-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mini-field label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .mini-input, .mini-textarea {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 7px 9px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .mini-textarea {
+      resize: vertical;
+      min-height: 58px;
+      line-height: 1.45;
+    }
+
+    .mini-input:focus, .mini-textarea:focus {
+      border-color: rgba(245, 223, 141, 0.5);
+    }
+
+    .sheet-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .save-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 15px;
+      border: 1px solid rgba(156, 227, 197, 0.4);
+      background: rgba(156, 227, 197, 0.15);
+      color: var(--pastel-green);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 15px;
+      border: 1px solid rgba(242, 167, 160, 0.35);
+      background: rgba(242, 167, 160, 0.1);
+      color: var(--pastel-coral);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .save-btn:active, .reset-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Toast Notification Pill */
+    .toast-pill {
+      position: fixed;
+      left: 50%;
+      bottom: calc(env(safe-area-inset-bottom, 16px) + 22px);
+      transform: translate(-50%, 24px);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(18, 24, 36, 0.88);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(156, 227, 197, 0.35);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast-pill.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <!-- SVG Gooey / Metaball Liquid Filters (uniform alpha prevents white center hotspots) -->
+  <svg class="svg-defs-only" aria-hidden="true">
+    <defs>
+      <filter id="goo-liquid">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
+        <feColorMatrix in="blur" mode="matrix"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  0 0 0 24 -11" result="goo" />
+        <feComponentTransfer in="goo" result="translucentGoo">
+          <feFuncA type="linear" slope="0.16" />
+        </feComponentTransfer>
+      </filter>
+      <filter id="goo-liquid-sm">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="5.5" result="blur" />
+        <feColorMatrix in="blur" mode="matrix"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  0 0 0 20 -9" result="goo" />
+        <feComponentTransfer in="goo" result="translucentGoo">
+          <feFuncA type="linear" slope="0.18" />
+        </feComponentTransfer>
+      </filter>
+      <filter id="goo-liquid-gold">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+        <feColorMatrix in="blur" mode="matrix"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  0 0 0 22 -10" result="goo" />
+        <feComponentTransfer in="goo" result="translucentGoo">
+          <feFuncA type="linear" slope="0.21" />
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Drifting Dark-Pastel Ambient Orbs -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="orb orb-sage"></div>
+    <div class="orb orb-yellow"></div>
+    <div class="orb orb-slate"></div>
+    <div class="orb orb-mist"></div>
+  </div>
+
+  <main class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-title">
+          <span class="live-dot"></span>
+          Bursa Rota
+        </div>
+        <div class="brand-sub" id="headerSubtitle">Ev → Bursa Uludağ Üniversitesi</div>
+      </div>
+      <button class="icon-btn" id="openSettingsBtn" aria-label="Süre ve Tarife Ayarları" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Primary Gooey Liquid Direction Switcher -->
+    <section class="gooey-switcher cols-2 liquid-glass" id="modeSwitcher">
+      <div class="gooey-liquid-layer" aria-hidden="true">
+        <div class="gooey-blob blob-main" id="modeBlobMain"></div>
+        <div class="gooey-blob blob-bridge" id="modeBlobBridge"></div>
+        <div class="gooey-blob blob-drop" id="modeBlobDrop"></div>
+      </div>
+      <div class="gooey-specular-cap" id="modeSpecCap" aria-hidden="true"></div>
+      <button class="seg-btn active" data-mode="gidis" type="button">Okula Gidiş</button>
+      <button class="seg-btn" data-mode="donus" type="button">Eve Dönüş</button>
+    </section>
+
+    <!-- Return 3-Tab Gooey Liquid Switcher -->
+    <section class="return-tabs-wrap" id="returnTabsWrap">
+      <div class="gooey-switcher cols-3 liquid-glass" id="returnTabs">
+        <div class="gooey-liquid-layer" aria-hidden="true">
+          <div class="gooey-blob blob-main" id="retBlobMain"></div>
+          <div class="gooey-blob blob-bridge" id="retBlobBridge"></div>
+          <div class="gooey-blob blob-drop" id="retBlobDrop"></div>
+        </div>
+        <div class="gooey-specular-cap" id="retSpecCap" aria-hidden="true"></div>
+        <button class="ret-tab-btn active" data-route="metro" type="button">
+          <span class="ret-tab-title"><span class="fastest-dot"></span>Metro</span>
+          <span class="ret-tab-eta tabular" id="eta-metro">--:--</span>
+        </button>
+        <button class="ret-tab-btn" data-route="e12" type="button">
+          <span class="ret-tab-title"><span class="fastest-dot"></span>E12</span>
+          <span class="ret-tab-eta tabular" id="eta-e12">--:--</span>
+        </button>
+        <button class="ret-tab-btn" data-route="e13" type="button">
+          <span class="ret-tab-title"><span class="fastest-dot"></span>E13</span>
+          <span class="ret-tab-eta tabular" id="eta-e13">--:--</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Calculation Mode Bar -->
+    <section class="calc-bar liquid-glass">
+      <div class="calc-pills" id="calcPills">
+        <div class="gooey-liquid-layer goo-sm" aria-hidden="true">
+          <div class="gooey-blob blob-main" id="calcBlobMain"></div>
+          <div class="gooey-blob blob-bridge" id="calcBlobBridge"></div>
+          <div class="gooey-blob blob-drop" id="calcBlobDrop"></div>
+        </div>
+        <div class="gooey-specular-cap cap-sm" id="calcSpecCap" aria-hidden="true"></div>
+        <button class="calc-pill active" data-calc="now" type="button">Şimdi Çıkıyorum</button>
+        <button class="calc-pill" data-calc="target" type="button">Hedef Varış</button>
+      </div>
+      <div id="liveClockWrap" class="live-clock-badge tabular">--:--:--</div>
+      <div id="targetTimeWrap" class="target-input-wrap" style="display:none;">
+        <span>Varış</span>
+        <input type="time" id="targetTimeInput" class="target-time-input tabular" value="09:00" />
+      </div>
+    </section>
+
+    <!-- Main Hero Action Card -->
+    <section class="hero-card liquid-glass" id="heroCard">
+      <div class="hero-top">
+        <div>
+          <div class="hero-kicker-row">
+            <span class="hero-label" id="heroLabel">Evden Çıkış</span>
+            <span class="source-tag" id="sourceTag">Moovit Sıklık Bazlı</span>
+          </div>
+          <div class="hero-action tabular" id="heroAction">-- dk içinde çık</div>
+          <div class="hero-sub" id="heroSub">Bilgi Sk. 2 durağına 5 dk yürüyüş</div>
+        </div>
+        <div class="hero-vehicle-stage">
+          <div class="hero-vehicle-icon" id="heroVehicleIcon"></div>
+        </div>
+      </div>
+
+      <!-- End-of-Service Banner -->
+      <div class="eos-banner" id="eosBanner" style="display:none;"></div>
+
+      <!-- Liquid-Glass Countdown Progress Track -->
+      <div class="progress-section">
+        <div class="progress-meta">
+          <span id="trackLeftLabel">Sıradaki araca yaklaşım</span>
+          <span id="trackRightLabel" class="tabular">Çıkış --:--</span>
+        </div>
+        <div class="glass-track">
+          <div class="glass-track-fill" id="glassTrackFill" style="width: 35%;"></div>
+          <div class="track-vehicle" id="trackVehicle" style="left: 35%;"></div>
+        </div>
+      </div>
+
+      <!-- Key Metrics -->
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <span class="stat-pill-label" id="stat1Label">Bölüme Varış</span>
+          <span class="stat-pill-val tabular" id="stat1Val">--:-- <span class="stat-pill-sub">-- dk</span></span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-pill-label" id="stat2Label">Seçili İlk Araç</span>
+          <span class="stat-pill-val tabular" id="stat2Val">-- <span class="stat-pill-sub">--:--</span></span>
+        </div>
+      </div>
+
+      <!-- Upcoming Departure Chips -->
+      <div class="chips-block">
+        <div class="chips-label">
+          <span id="chipsTitle">Yaklaşan Seferler</span>
+          <span style="font-weight:500;color:var(--text-muted);">Dokunarak seç</span>
+        </div>
+        <div class="chips-row" id="departureChips">
+          <div class="chips-gooey-track" id="chipsGooeyTrack">
+            <div class="gooey-liquid-layer goo-gold" aria-hidden="true">
+              <div class="gooey-blob blob-main" id="depBlobMain"></div>
+              <div class="gooey-blob blob-bridge" id="depBlobBridge"></div>
+              <div class="gooey-blob blob-drop" id="depBlobDrop"></div>
+            </div>
+            <div class="gooey-specular-cap cap-gold" id="depSpecCap" aria-hidden="true"></div>
+            <div class="chips-btn-group" id="chipsBtnGroup"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vertical Route Timeline Card -->
+    <section class="timeline-card liquid-glass">
+      <div class="section-head">
+        <span class="section-title" id="timelineTitle">Okula Gidiş Akışı</span>
+        <span class="section-badge tabular" id="timelineTotalBadge">-- dk toplam</span>
+      </div>
+      <div class="timeline-list" id="timelineList"></div>
+    </section>
+  </main>
+
+  <!-- Liquid Glass Settings Sheet -->
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <aside class="settings-sheet" id="settingsSheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <span class="sheet-title">Süre ve Tarife Ayarları</span>
+      <button class="sheet-close" id="closeSettingsBtn" aria-label="Kapat" type="button">&times;</button>
+    </div>
+    <div class="sheet-tabs-wrap">
+      <div class="sheet-tabs" id="settingsTabs">
+        <div class="gooey-liquid-layer goo-sheet" aria-hidden="true">
+          <div class="gooey-blob blob-main" id="sheetBlobMain"></div>
+          <div class="gooey-blob blob-bridge" id="sheetBlobBridge"></div>
+          <div class="gooey-blob blob-drop" id="sheetBlobDrop"></div>
+        </div>
+        <div class="gooey-specular-cap cap-sheet" id="sheetSpecCap" aria-hidden="true"></div>
+        <button class="sheet-tab-btn active" data-stab="durations" type="button">Süreler</button>
+        <button class="sheet-tab-btn" data-stab="offsets" type="button">Ofsetler</button>
+        <button class="sheet-tab-btn" data-stab="tables" type="button">Tarifeler</button>
+      </div>
+    </div>
+    <div class="sheet-body" id="settingsBody"></div>
+  </aside>
+
+  <div class="toast-pill" id="toastPill">Kaydedildi</div>
+
+  <script>
+    /*************************************************************************
+     * 1. SIDE-VIEW ANIMATED SOFT-3D PASTEL ICONS
+     *************************************************************************/
+    let _iconUid = 0;
+
+    const ICONS = {
+      busSide3D(w = 56, h = 34, active = false) {
+        const id = ++_iconUid;
+        return `
+          <svg class="${active ? 'veh-bus-active' : ''}" width="${w}" height="${h}" viewBox="0 0 68 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="busBody_${id}" x1="10" y1="6" x2="54" y2="30" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF2B8"/>
+                <stop offset="48%" stop-color="#F5DF8D"/>
+                <stop offset="100%" stop-color="#C9A84C"/>
+              </linearGradient>
+              <linearGradient id="busGlass_${id}" x1="14" y1="11" x2="56" y2="21" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#27364B"/>
+                <stop offset="55%" stop-color="#172231"/>
+                <stop offset="100%" stop-color="#0F1722"/>
+              </linearGradient>
+              <linearGradient id="busRim_${id}" x1="10" y1="7" x2="58" y2="7" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.75)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0.12)"/>
+              </linearGradient>
+            </defs>
+            <!-- Ground contact shadow -->
+            <ellipse cx="35" cy="35.5" rx="25" ry="2.4" fill="rgba(0,0,0,0.45)"/>
+            ${active ? `
+              <!-- Subtle motion streaks behind bus -->
+              <line class="motion-streak" x1="2" y1="15" x2="8" y2="15" stroke="rgba(245,223,141,0.55)" stroke-width="1.6" stroke-linecap="round"/>
+              <line class="motion-streak" x1="4" y1="21" x2="9" y2="21" stroke="rgba(245,223,141,0.35)" stroke-width="1.4" stroke-linecap="round"/>
+            ` : ''}
+            <g class="bus-chassis">
+              <!-- Roof AC pod -->
+              <rect x="22" y="5.2" width="18" height="3.2" rx="1.6" fill="#E8D07A"/>
+              <!-- Main rounded soft-3D body -->
+              <path d="M11 11.5C11 8.8 13.2 7 16 7H53.5C57.6 7 60.4 9.6 61.2 13.6L62.4 20.5C62.8 22.8 62.6 25.5 61.6 27.6C60.9 29 59.5 29.8 57.8 29.8H14.5C12.2 29.8 11 28.4 11 26V11.5Z" fill="url(#busBody_${id})"/>
+              <!-- Soft specular roof highlight -->
+              <path d="M15.5 8.2H53C56.2 8.2 58.6 10 59.3 13" stroke="url(#busRim_${id})" stroke-width="1.2" stroke-linecap="round"/>
+              <!-- Side tinted windows + curved windshield -->
+              <rect x="14.5" y="11" width="10.5" height="8.5" rx="2.4" fill="url(#busGlass_${id})"/>
+              <rect x="27" y="11" width="11.5" height="8.5" rx="2.4" fill="url(#busGlass_${id})"/>
+              <rect x="40.5" y="11" width="9" height="8.5" rx="2.4" fill="url(#busGlass_${id})"/>
+              <path d="M51.5 11H56.6C58.2 11 59.3 12 59.7 13.6L60.6 18.2C60.8 19.1 60.1 19.7 59.2 19.7H51.5V11Z" fill="url(#busGlass_${id})"/>
+              <!-- Subtle window reflections -->
+              <path d="M16.2 12.6L19.4 12.6L17.4 17.8" stroke="rgba(255,255,255,0.18)" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M53.2 12.6L56.5 12.6L54.8 17.8" stroke="rgba(255,255,255,0.22)" stroke-width="1.3" stroke-linecap="round"/>
+              <!-- Lower accent belt & headlight -->
+              <rect x="11.5" y="23.4" width="50.5" height="2" rx="1" fill="rgba(130, 98, 28, 0.28)"/>
+              <rect x="58.6" y="23.8" width="3.6" height="2.6" rx="1.2" fill="#FFFBE0"/>
+              <rect x="11.2" y="23.8" width="2.4" height="2.6" rx="1" fill="#F2A7A0"/>
+            </g>
+            <!-- Rear wheel -->
+            <g class="wheel-spin">
+              <circle cx="22" cy="30.2" r="4.6" fill="#141923" stroke="#364152" stroke-width="1.2"/>
+              <circle cx="22" cy="30.2" r="2" fill="#B5C2D6"/>
+              <line x1="22" y1="28.3" x2="22" y2="32.1" stroke="#141923" stroke-width="0.9"/>
+            </g>
+            <!-- Front wheel -->
+            <g class="wheel-spin">
+              <circle cx="51" cy="30.2" r="4.6" fill="#141923" stroke="#364152" stroke-width="1.2"/>
+              <circle cx="51" cy="30.2" r="2" fill="#B5C2D6"/>
+              <line x1="51" y1="28.3" x2="51" y2="32.1" stroke="#141923" stroke-width="0.9"/>
+            </g>
+          </svg>
+        `;
+      },
+
+      metroSide3D(w = 58, h = 34, active = false) {
+        const id = ++_iconUid;
+        return `
+          <svg class="${active ? 'veh-metro-active' : ''}" width="${w}" height="${h}" viewBox="0 0 70 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="metroBody_${id}" x1="8" y1="9" x2="62" y2="31" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#D7FAEA"/>
+                <stop offset="46%" stop-color="#9CE3C5"/>
+                <stop offset="100%" stop-color="#58AF8C"/>
+              </linearGradient>
+              <linearGradient id="metroGlass_${id}" x1="12" y1="14" x2="60" y2="23" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1E3040"/>
+                <stop offset="100%" stop-color="#0E1722"/>
+              </linearGradient>
+              <clipPath id="metroWinClip_${id}">
+                <path d="M12 14.5H54.2C56.8 14.5 59.1 16 60.6 18.4L62.1 21.2C62.5 21.9 62 22.7 61.2 22.7H12C10.9 22.7 10 21.8 10 20.7V16.5C10 15.4 10.9 14.5 12 14.5Z"/>
+              </clipPath>
+            </defs>
+            <!-- Sleek rail line & shadow -->
+            <rect x="6" y="34.5" width="58" height="2" rx="1" fill="rgba(156, 227, 197, 0.28)"/>
+            <ellipse cx="36" cy="35.5" rx="25" ry="2" fill="rgba(0,0,0,0.42)"/>
+            <g class="metro-body-group">
+              <!-- Minimalist pantograph -->
+              <path d="M26 10.5L31 5.5H41L37 10.5" stroke="#B7EED6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="28.5" y1="5.5" x2="43.5" y2="5.5" stroke="#E4FCF1" stroke-width="1.7" stroke-linecap="round"/>
+              <!-- Aerodynamic rounded train body -->
+              <path d="M8 14.2C8 11.6 10.1 10 12.8 10H52.2C56.4 10 60.1 12.4 62.3 16.2L65.4 22.4C66.6 24.8 66.2 27.6 64.5 29.4C63.4 30.6 61.8 31.2 60 31.2H11.5C9.4 31.2 8 29.8 8 27.7V14.2Z" fill="url(#metroBody_${id})"/>
+              <!-- Top specular rim -->
+              <path d="M12.5 11.3H51.6C55.1 11.3 58.3 13.2 60.3 16.3" stroke="rgba(255,255,255,0.72)" stroke-width="1.2" stroke-linecap="round"/>
+              <!-- Continuous panoramic metro glass strip -->
+              <path d="M12 14.5H54.2C56.8 14.5 59.1 16 60.6 18.4L62.1 21.2C62.5 21.9 62 22.7 61.2 22.7H12C10.9 22.7 10 21.8 10 20.7V16.5C10 15.4 10.9 14.5 12 14.5Z" fill="url(#metroGlass_${id})"/>
+              <!-- Door dividers -->
+              <line x1="23" y1="14.5" x2="23" y2="22.7" stroke="rgba(156,227,197,0.35)" stroke-width="1.4"/>
+              <line x1="38" y1="14.5" x2="38" y2="22.7" stroke="rgba(156,227,197,0.35)" stroke-width="1.4"/>
+              <line x1="50" y1="14.5" x2="50" y2="22.7" stroke="rgba(156,227,197,0.35)" stroke-width="1.4"/>
+              ${active ? `
+                <!-- Sliding reflection sheen across panoramic glass -->
+                <g clip-path="url(#metroWinClip_${id})">
+                  <polygon class="metro-sheen" points="16,13 24,13 18,24 10,24" fill="rgba(255,255,255,0.35)"/>
+                </g>
+              ` : ''}
+              <!-- Lower dark skirt & LED headlight -->
+              <rect x="10" y="27.2" width="52" height="2.4" rx="1.2" fill="rgba(18, 42, 34, 0.34)"/>
+              <rect x="59.2" y="25.2" width="5" height="2.3" rx="1.15" fill="#E9FFF5"/>
+              <!-- Bogies -->
+              <rect x="16" y="30.6" width="11" height="3.2" rx="1.6" fill="#17202C"/>
+              <rect x="44" y="30.6" width="11" height="3.2" rx="1.6" fill="#17202C"/>
+            </g>
+          </svg>
+        `;
+      },
+
+      walk3D(size = 22) {
+        const id = ++_iconUid;
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="walkGrad_${id}" x1="7" y1="3" x2="21" y2="25" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#D7E4F5"/>
+                <stop offset="100%" stop-color="#8FA8C8"/>
+              </linearGradient>
+            </defs>
+            <circle cx="15" cy="6.2" r="2.7" fill="url(#walkGrad_${id})"/>
+            <path d="M13.6 10.6L11.5 16.2L15.4 18.6L14.4 24.2" stroke="url(#walkGrad_${id})" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11.6 16.4L9 23.6" stroke="url(#walkGrad_${id})" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M9.6 14.5L13.5 11.4L17.6 13.8L20 12.2" stroke="url(#walkGrad_${id})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `;
+      },
+
+      pin3D(size = 22) {
+        const id = ++_iconUid;
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="pinGrad_${id}" x1="6" y1="3" x2="22" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#CFF5E5"/>
+                <stop offset="55%" stop-color="#9CE3C5"/>
+                <stop offset="100%" stop-color="#5EB591"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="14" cy="24.5" rx="5.5" ry="1.5" fill="rgba(0,0,0,0.38)"/>
+            <path d="M14 3.5C9.4 3.5 6 7 6 11.4C6 16.8 12.1 22.1 13.5 23.2C13.8 23.4 14.2 23.4 14.5 23.2C15.9 22.1 22 16.8 22 11.4C22 7 18.6 3.5 14 3.5Z" fill="url(#pinGrad_${id})"/>
+            <circle cx="14" cy="11.3" r="3.1" fill="#0E151D"/>
+            <circle cx="13.2" cy="10.4" r="1" fill="rgba(255,255,255,0.45)"/>
+          </svg>
+        `;
+      }
+    };
+
+    /*************************************************************************
+     * 2. REAL MOOVIT BURULAŞ SCHEDULE DATA & PERSISTENCE (v5)
+     *************************************************************************/
+    const STORAGE_KEY = 'bursa_rota_state_v5';
+
+    function safeNum(val, fallback) {
+      const n = Number(val);
+      return Number.isFinite(n) ? n : fallback;
+    }
+
+    function deepCopy(obj) {
+      try {
+        return typeof structuredClone === 'function' ? structuredClone(obj) : JSON.parse(JSON.stringify(obj));
+      } catch {
+        return JSON.parse(JSON.stringify(obj));
+      }
+    }
+
+    const DEFAULT_SETTINGS = {
+      durations: {
+        walkHomeToBilgi2: 5,
+        busBilgiToTransfer: 10,
+        walkOrdekliToMetro: 1,
+        walkT1ToMetro: 3,
+        metroRide: 37,
+        walkMetroToPeron2: 1,
+        campusRingRide: 5,
+        walkLibToDept: 5,
+        walkOsmangaziToKent2: 5,
+        busKent2ToBilgi1: 15,
+        walkBilgi1ToHome: 5,
+        e12DirectRide: 70,
+        e13ToHeykelRide: 70,
+        walkHeykelTransfer: 1,
+        heykelToBilgi1Ride: 15
+      },
+      // Pre-calculated Moovit terminal-to-stop passage offsets (minutes)
+      offsets: {
+        S1_gidis: 17,
+        '3I_gidis': 7,
+        '15A_gidis': 6,
+        '3C_gidis': 14,
+        '35R_donus': 10,
+        '4G_donus': 10,
+        '15A_kent': 17,
+        '15A_heykel': 23,
+        '3C_heykel': 20,
+        '3I_kent': 15,
+        '3I_heykel': 21,
+        S2_kent: 12,
+        S2_heykel: 18
+      },
+      exactTables: {
+        // Verified Moovit weekday U.Ü. Kütüphanesi 1 departures (offset 0 dk)
+        E12: '06:41, 07:46, 08:46, 09:16, 09:56, 10:46, 11:46, 12:41, 13:46, 14:46, 17:06, 18:31, 19:51, 21:31, 22:31',
+        E13: '06:46, 07:16, 08:16, 09:01, 09:31, 10:16, 11:16, 12:16, 13:16, 14:16, 15:16, 15:46, 16:31, 17:51, 19:11, 20:31'
+      }
+    };
+
+    const DEFAULT_STATE = {
+      mode: 'gidis',        // Persisted last direction
+      returnTab: 'metro',   // Persisted last return sub-tab
+      calcMode: 'now',      // 'now' | 'target'
+      targetTime: '09:00',
+      selectedDepIndex: 0,
+      settingsTab: 'durations',
+      settings: deepCopy(DEFAULT_SETTINGS)
+    };
+
+    function sanitizeNumericMap(rawMap, defaults) {
+      const clean = {};
+      for (const key of Object.keys(defaults)) {
+        clean[key] = safeNum(rawMap && rawMap[key], defaults[key]);
+      }
+      return clean;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return deepCopy(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...deepCopy(DEFAULT_STATE),
+          mode: parsed.mode === 'donus' ? 'donus' : 'gidis',
+          returnTab: ['metro', 'e12', 'e13'].includes(parsed.returnTab) ? parsed.returnTab : 'metro',
+          calcMode: parsed.calcMode === 'target' ? 'target' : 'now',
+          targetTime: typeof parsed.targetTime === 'string' && /^\d{1,2}:\d{2}$/.test(parsed.targetTime) ? parsed.targetTime : '09:00',
+          selectedDepIndex: Math.max(0, Math.floor(safeNum(parsed.selectedDepIndex, 0))),
+          settingsTab: ['durations', 'offsets', 'tables'].includes(parsed.settingsTab) ? parsed.settingsTab : 'durations',
+          settings: {
+            durations: sanitizeNumericMap(parsed.settings && parsed.settings.durations, DEFAULT_SETTINGS.durations),
+            offsets: sanitizeNumericMap(parsed.settings && parsed.settings.offsets, DEFAULT_SETTINGS.offsets),
+            exactTables: {
+              E12: typeof (parsed.settings && parsed.settings.exactTables && parsed.settings.exactTables.E12) === 'string' && parsed.settings.exactTables.E12.trim()
+                ? parsed.settings.exactTables.E12
+                : DEFAULT_SETTINGS.exactTables.E12,
+              E13: typeof (parsed.settings && parsed.settings.exactTables && parsed.settings.exactTables.E13) === 'string' && parsed.settings.exactTables.E13.trim()
+                ? parsed.settings.exactTables.E13
+                : DEFAULT_SETTINGS.exactTables.E13
+            }
+          }
+        };
+      } catch {
+        return deepCopy(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    /*************************************************************************
+     * 3. SCHEDULE GENERATORS (MOOVIT EXACT + FREQUENCY MODELS)
+     *************************************************************************/
+    function toMin(hhmm) {
+      if (typeof hhmm !== 'string') return 0;
+      const trimmed = hhmm.trim();
+      if (!/^\d{1,2}:\d{2}$/.test(trimmed)) return 0;
+      const parts = trimmed.split(':').map(Number);
+      const h = parts[0];
+      const m = parts[1];
+      if (!Number.isFinite(h) || !Number.isFinite(m)) return 0;
+      return h * 60 + m;
+    }
+
+    function fmtMin(totalMin) {
+      if (!Number.isFinite(totalMin)) return '--:--';
+      const norm = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+      const h = Math.floor(norm / 60);
+      const m = norm % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function fmtMinWithDay(totalMin) {
+      if (!Number.isFinite(totalMin)) return '--:--';
+      const base = fmtMin(totalMin);
+      return totalMin >= 1440 ? `${base} +1g` : base;
+    }
+
+    function fmtDur(min) {
+      if (!Number.isFinite(min)) return '0 dk';
+      const m = Math.max(0, Math.round(min));
+      if (m < 60) return `${m} dk`;
+      const h = Math.floor(m / 60);
+      const r = m % 60;
+      return r === 0 ? `${h} sa` : `${h} sa ${r} dk`;
+    }
+
+    function getNowMinutes() {
+      const d = new Date();
+      return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
+    }
+
+    function parseCommaTimes(str) {
+      return (str || '')
+        .split(',')
+        .map(s => s.trim())
+        .filter(s => /^\d{1,2}:\d{2}$/.test(s))
+        .map(toMin)
+        .sort((a, b) => a - b);
+    }
+
+    function buildRange(startStr, endStr, stepMin, offsetMin = 0) {
+      const list = [];
+      const start = toMin(startStr) + offsetMin;
+      const end = toMin(endStr) + offsetMin;
+      for (let t = start; t <= end; t += stepMin) list.push(t);
+      return list;
+    }
+
+    function buildPeakRange(startStr, endStr, peakStep, offPeakStep, offsetMin = 0) {
+      const list = [];
+      let t = toMin(startStr);
+      const end = toMin(endStr);
+      while (t <= end) {
+        list.push(t + offsetMin);
+        const isPeak = (t >= 420 && t <= 570) || (t >= 990 && t <= 1170);
+        t += isPeak ? peakStep : offPeakStep;
+      }
+      return list;
+    }
+
+    function getLineDepartures(lineCode, context = 'gidis') {
+      const off = state.settings.offsets;
+
+      // --- OUTBOUND (Bilgi Sk. 2) ---
+      if (lineCode === 'S1' && context === 'gidis') {
+        const delta = safeNum(off.S1_gidis, 17) - 17;
+        const morning = ['06:33', '06:50', '06:55', '07:07', '07:17', '07:25', '07:35']
+          .map(s => ({ time: toMin(s) + delta, exact: true }));
+        const rest = buildPeakRange('07:45', '23:50', 11, 15, delta)
+          .map(t => ({ time: t, exact: false }));
+        return morning.concat(rest);
+      }
+
+      if (lineCode === '3İ' && context === 'gidis') {
+        return buildRange('06:40', '23:15', 20, safeNum(off['3I_gidis'], 7))
+          .map(t => ({ time: t, exact: false }));
+      }
+
+      if (lineCode === '15A' && context === 'gidis') {
+        return buildPeakRange('06:48', '22:05', 17, 23, safeNum(off['15A_gidis'], 6))
+          .map(t => ({ time: t, exact: false }));
+      }
+
+      if (lineCode === '3C' && context === 'gidis') {
+        const o = safeNum(off['3C_gidis'], 14);
+        const early = ['06:30', '06:40', '06:55', '07:10', '07:20']
+          .map(s => ({ time: toMin(s) + o, exact: true }));
+        const rest = buildPeakRange('07:35', '23:00', 17, 27, o)
+          .map(t => ({ time: t, exact: false }));
+        return early.concat(rest);
+      }
+
+      // --- BURSARAY HAT 2 ---
+      if (lineCode === 'M2') {
+        return buildPeakRange('05:32', '24:00', 7, 11, 0)
+          .map(t => ({ time: t, exact: false }));
+      }
+
+      // --- CAMPUS RINGS (35R & 4G) ---
+      if (lineCode === '35R') {
+        if (context === 'donus') {
+          const delta = safeNum(off['35R_donus'], 10) - 10;
+          const morning = ['06:48', '07:11', '07:31', '07:51', '08:11', '08:31', '08:51', '09:21', '09:31']
+            .map(s => ({ time: toMin(s) + delta, exact: true }));
+          const rest = buildPeakRange('09:41', '23:40', 11, 16, delta)
+            .map(t => ({ time: t, exact: false }));
+          return morning.concat(rest);
+        }
+        return buildPeakRange('06:40', '23:40', 11, 16, 0)
+          .map(t => ({ time: t, exact: false }));
+      }
+
+      if (lineCode === '4G') {
+        const o = context === 'donus' ? safeNum(off['4G_donus'], 10) : 0;
+        return buildPeakRange('06:40', '23:32', 13, 16, o)
+          .map(t => ({ time: t, exact: false }));
+      }
+
+      // --- EXACT RETURN EXPRESS LINES (U.Ü. Kütüphanesi 1, offset 0 dk) ---
+      if (lineCode === 'E12') {
+        return parseCommaTimes(state.settings.exactTables.E12)
+          .map(t => ({ time: t, exact: true }));
+      }
+
+      if (lineCode === 'E13') {
+        return parseCommaTimes(state.settings.exactTables.E13)
+          .map(t => ({ time: t, exact: true }));
+      }
+
+      // --- RETURN CITY TRANSFER BUSES (Kent Meydanı 2 / T1-Heykel -> Bilgi Sk. 1) ---
+      if (lineCode === '15A' && (context === 'donus_kent' || context === 'donus_heykel')) {
+        const o = context === 'donus_kent' ? safeNum(off['15A_kent'], 17) : safeNum(off['15A_heykel'], 23);
+        return buildPeakRange('06:40', '22:05', 17, 23, o)
+          .map(t => ({ time: t, exact: false }));
+      }
+
+      if (lineCode === '3C' && context === 'donus_heykel') {
+        const delta = safeNum(off['3C_heykel'], 20) - 20;
+        const early = ['07:01', '07:20', '07:40', '07:55', '08:15', '08:30']
+          .map(s => ({ time: toMin(s) + delta, exact: true }));
+        const rest = buildPeakRange('08:50', '23:15', 17, 27, delta)
+          .map(t => ({ time: t, exact: false }));
+        return early.concat(rest);
+      }
+
+      if (lineCode === '3İ' && (context === 'donus_kent' || context === 'donus_heykel')) {
+        const o = context === 'donus_kent' ? safeNum(off['3I_kent'], 15) : safeNum(off['3I_heykel'], 21);
+        return buildPeakRange('06:40', '23:15', 18, 25, o)
+          .map(t => ({ time: t, exact: false }));
+      }
+
+      if (lineCode === 'S2' && (context === 'donus_kent' || context === 'donus_heykel')) {
+        const o = context === 'donus_kent' ? safeNum(off.S2_kent, 12) : safeNum(off.S2_heykel, 18);
+        return buildPeakRange('06:20', '23:50', 8, 11, o)
+          .map(t => ({ time: t, exact: false }));
+      }
+
+      return [];
+    }
+
+    function getMergedDepartures(lineCodes, minTime, count = 6, context = 'gidis') {
+      const all = [];
+      lineCodes.forEach(code => {
+        getLineDepartures(code, context).forEach(entry => {
+          if (Number.isFinite(entry.time)) {
+            all.push({ line: code, time: entry.time, exact: !!entry.exact });
+          }
+        });
+      });
+      all.sort((a, b) => a.time - b.time);
+
+      const todayUpcoming = all.filter(item => item.time >= minTime);
+      const endedToday = todayUpcoming.length === 0;
+      let upcoming = todayUpcoming.slice(0, count);
+
+      if (upcoming.length < count && all.length > 0) {
+        const needed = count - upcoming.length;
+        const nextDay = all.slice(0, needed).map(item => ({
+          line: item.line,
+          time: item.time + 1440,
+          exact: item.exact,
+          isTomorrow: true
+        }));
+        upcoming = upcoming.concat(nextDay);
+      }
+
+      if (upcoming.length === 0) {
+        upcoming.push({ line: lineCodes[0], time: Math.ceil(minTime) + 5, exact: false, isTomorrow: false });
+      }
+
+      return { list: upcoming, endedToday, firstTomorrow: all[0] ? all[0].time : 400 };
+    }
+
+    function getNextSingle(lineCodes, earliestTime, context = 'gidis') {
+      const safeEarliest = safeNum(earliestTime, getNowMinutes());
+      const res = getMergedDepartures(lineCodes, safeEarliest, 1, context);
+      if (res.list && res.list.length > 0 && Number.isFinite(res.list[0].time)) {
+        return res.list[0];
+      }
+      return { line: lineCodes[0], time: safeEarliest + 5, exact: false, isTomorrow: safeEarliest >= 1440 };
+    }
+
+    function getLatestBefore(lineCodes, latestTime, context = 'gidis') {
+      const safeLatest = safeNum(latestTime, 540);
+      const all = [];
+      lineCodes.forEach(code => {
+        getLineDepartures(code, context).forEach(entry => {
+          if (Number.isFinite(entry.time)) {
+            all.push({ line: code, time: entry.time, exact: !!entry.exact });
+          }
+        });
+      });
+      all.sort((a, b) => a.time - b.time);
+      const valid = all.filter(item => item.time <= safeLatest);
+      if (valid.length > 0) return valid[valid.length - 1];
+      if (all.length > 0) return all[0];
+      return { line: lineCodes[0], time: Math.max(0, safeLatest), exact: false };
+    }
+
+    /*************************************************************************
+     * 4. EXACT ROUTE COMPUTATION (GIDIŞ & 3 DÖNÜŞ ROTALARI)
+     *************************************************************************/
+    function computeGidis(nowMin, calcMode, targetMin, selectedIdx = 0) {
+      const d = state.settings.durations;
+      const firstLines = ['3İ', 'S1', '15A', '3C'];
+
+      let depResult;
+      if (calcMode === 'now') {
+        depResult = getMergedDepartures(firstLines, Math.ceil(nowMin + d.walkHomeToBilgi2), 6, 'gidis');
+      } else {
+        const approxAfterBus = d.busBilgiToTransfer + 2 + 4 + d.metroRide + d.walkMetroToPeron2 + 4 + d.campusRingRide + d.walkLibToDept;
+        const idealBus = targetMin - approxAfterBus;
+        const latest = getLatestBefore(firstLines, idealBus, 'gidis');
+        depResult = getMergedDepartures(firstLines, Math.max(0, latest.time - 22), 6, 'gidis');
+      }
+
+      const candidates = depResult.list;
+      const safeIdx = Math.min(Math.max(0, selectedIdx), candidates.length - 1);
+      const chosen = candidates[safeIdx];
+      const leaveTime = chosen.time - d.walkHomeToBilgi2;
+
+      const isOrdekli = chosen.line === '3İ' || chosen.line === '3C';
+      const transferStop = isOrdekli ? 'Ördekli' : 'T1-Demirtaşpaşa';
+      const transferWalk = isOrdekli ? d.walkOrdekliToMetro : d.walkT1ToMetro;
+
+      const alightBus = chosen.time + d.busBilgiToTransfer;
+      const arriveMetroSt = alightBus + transferWalk;
+      const nextMetro = getNextSingle(['M2'], arriveMetroSt, 'gidis');
+      const arriveUniMetro = nextMetro.time + d.metroRide;
+      const arrivePeron2 = arriveUniMetro + d.walkMetroToPeron2;
+      const nextRing = getNextSingle(['35R', '4G'], arrivePeron2, 'gidis');
+      const arriveLib2 = nextRing.time + d.campusRingRide;
+      const arriveDept = arriveLib2 + d.walkLibToDept;
+
+      return {
+        primaryVehicle: 'bus',
+        sourceLabel: chosen.exact ? 'Moovit Birebir Tarife' : 'Moovit Sıklık Bazlı',
+        isExactTable: !!chosen.exact,
+        endedToday: depResult.endedToday,
+        firstTomorrow: depResult.firstTomorrow,
+        leaveTime,
+        firstBoardTime: chosen.time,
+        firstLine: chosen.line,
+        firstStopName: 'Bilgi Sk. 2',
+        arrivalTime: arriveDept,
+        totalDuration: Math.round(arriveDept - leaveTime),
+        candidates,
+        selectedIdx: safeIdx,
+        steps: [
+          { type: 'walk', title: 'Bilgi Sk. 2 Durağına Yürü', sub: 'Evden ilk durağa yürüyüş', clock: fmtMin(leaveTime), dur: d.walkHomeToBilgi2 },
+          { type: 'bus', active: true, tag: chosen.line, title: `Bilgi Sk. 2 → ${transferStop}`, sub: isOrdekli ? 'Ördekli’de in · Demirtaşpaşa’ya 1 dk' : 'T1-Demirtaşpaşa’da in · metroya 3 dk', clock: fmtMin(chosen.time), dur: d.busBilgiToTransfer },
+          { type: 'walk', title: `${transferStop} → Demirtaşpaşa Metro`, sub: 'Metro istasyonuna aktarma yürüyüşü', clock: fmtMin(alightBus), dur: transferWalk },
+          { type: 'metro', tag: 'BursaRay Hat 2', title: 'Demirtaşpaşa → Üniversite', sub: `Bekleme ~${Math.max(0, Math.round(nextMetro.time - arriveMetroSt))} dk`, clock: fmtMin(nextMetro.time), dur: d.metroRide },
+          { type: 'walk', title: 'U.Ü. İç Peron 2’ye Yürü', sub: 'Üniversite metro çıkışından', clock: fmtMin(arriveUniMetro), dur: d.walkMetroToPeron2 },
+          { type: 'bus', tag: nextRing.line, title: 'İç Peron 2 → U.Ü. Kütüphanesi 2', sub: `35R / 4G ring · Bekleme ~${Math.max(0, Math.round(nextRing.time - arrivePeron2))} dk`, clock: fmtMin(nextRing.time), dur: d.campusRingRide },
+          { type: 'pin', title: 'Bölüm Binasına Varış', sub: 'U.Ü. Kütüphanesi 2’den yürüyüş', clock: fmtMin(arriveDept), dur: d.walkLibToDept }
+        ]
+      };
+    }
+
+    function computeDonusRoute(routeKey, nowMin, calcMode, targetMin, selectedIdx = 0) {
+      const d = state.settings.durations;
+
+      if (routeKey === 'metro') {
+        const firstLines = ['35R', '4G'];
+        let depResult;
+        if (calcMode === 'now') {
+          depResult = getMergedDepartures(firstLines, Math.ceil(nowMin + d.walkLibToDept), 6, 'donus');
+        } else {
+          const approxAfter = d.campusRingRide + d.walkMetroToPeron2 + 4 + d.metroRide + d.walkOsmangaziToKent2 + 5 + d.busKent2ToBilgi1 + d.walkBilgi1ToHome;
+          const latest = getLatestBefore(firstLines, targetMin - approxAfter, 'donus');
+          depResult = getMergedDepartures(firstLines, Math.max(0, latest.time - 18), 6, 'donus');
+        }
+        const candidates = depResult.list;
+        const safeIdx = Math.min(Math.max(0, selectedIdx), candidates.length - 1);
+        const chosen = candidates[safeIdx];
+        const leaveTime = chosen.time - d.walkLibToDept;
+
+        const arrivePeron2 = chosen.time + d.campusRingRide;
+        const arriveUniMetro = arrivePeron2 + d.walkMetroToPeron2;
+        const nextMetro = getNextSingle(['M2'], arriveUniMetro, 'donus');
+        const arriveOsmangazi = nextMetro.time + d.metroRide;
+        const arriveKent2 = arriveOsmangazi + d.walkOsmangaziToKent2;
+        const nextBus = getNextSingle(['3İ', 'S2', '15A'], arriveKent2, 'donus_kent');
+        const arriveBilgi1 = nextBus.time + d.busKent2ToBilgi1;
+        const arriveHome = arriveBilgi1 + d.walkBilgi1ToHome;
+
+        return {
+          primaryVehicle: 'metro',
+          sourceLabel: chosen.exact ? 'Moovit Birebir Tarife' : 'Moovit Sıklık Bazlı',
+          isExactTable: !!chosen.exact,
+          endedToday: depResult.endedToday,
+          firstTomorrow: depResult.firstTomorrow,
+          leaveTime,
+          firstBoardTime: chosen.time,
+          firstLine: chosen.line,
+          firstStopName: 'U.Ü. Kütüphanesi 1',
+          arrivalTime: arriveHome,
+          totalDuration: Math.round(arriveHome - leaveTime),
+          candidates,
+          selectedIdx: safeIdx,
+          steps: [
+            { type: 'walk', title: 'U.Ü. Kütüphanesi 1’e Yürü', sub: 'Bölüm binasından çıkış', clock: fmtMin(leaveTime), dur: d.walkLibToDept },
+            { type: 'bus', tag: chosen.line, title: 'U.Ü. Kütüphanesi 1 → İç Peron 2', sub: '35R / 4G kampüs ringi', clock: fmtMin(chosen.time), dur: d.campusRingRide },
+            { type: 'walk', title: 'Üniversite Metroya Yürü', sub: 'İç Peron 2’den istasyona', clock: fmtMin(arrivePeron2), dur: d.walkMetroToPeron2 },
+            { type: 'metro', active: true, tag: 'BursaRay Hat 2', title: 'Üniversite → Osmangazi', sub: `Bekleme ~${Math.max(0, Math.round(nextMetro.time - arriveUniMetro))} dk`, clock: fmtMin(nextMetro.time), dur: d.metroRide },
+            { type: 'walk', title: 'Kent Meydanı 2 Durağına Yürü', sub: 'Osmangazi istasyon çıkışı', clock: fmtMin(arriveOsmangazi), dur: d.walkOsmangaziToKent2 },
+            { type: 'bus', tag: nextBus.line, title: 'Kent Meydanı 2 → Bilgi Sk. 1', sub: `3İ / S2 / 15A · Bekleme ~${Math.max(0, Math.round(nextBus.time - arriveKent2))} dk`, clock: fmtMin(nextBus.time), dur: d.busKent2ToBilgi1 },
+            { type: 'pin', title: 'Eve Varış', sub: 'Bilgi Sk. 1’den yürüyüş', clock: fmtMin(arriveHome), dur: d.walkBilgi1ToHome }
+          ]
+        };
+      }
+
+      if (routeKey === 'e12') {
+        let depResult;
+        if (calcMode === 'now') {
+          depResult = getMergedDepartures(['E12'], Math.ceil(nowMin + d.walkLibToDept), 6, 'donus');
+        } else {
+          const latest = getLatestBefore(['E12'], targetMin - (d.e12DirectRide + d.walkBilgi1ToHome), 'donus');
+          depResult = getMergedDepartures(['E12'], Math.max(0, latest.time - 60), 6, 'donus');
+        }
+        const candidates = depResult.list;
+        const safeIdx = Math.min(Math.max(0, selectedIdx), candidates.length - 1);
+        const chosen = candidates[safeIdx];
+        const leaveTime = chosen.time - d.walkLibToDept;
+        const arriveBilgi1 = chosen.time + d.e12DirectRide;
+        const arriveHome = arriveBilgi1 + d.walkBilgi1ToHome;
+
+        return {
+          primaryVehicle: 'bus',
+          sourceLabel: 'Moovit Birebir Tarife',
+          isExactTable: true,
+          endedToday: depResult.endedToday,
+          firstTomorrow: depResult.firstTomorrow,
+          leaveTime,
+          firstBoardTime: chosen.time,
+          firstLine: 'E12',
+          firstStopName: 'U.Ü. Kütüphanesi 1',
+          arrivalTime: arriveHome,
+          totalDuration: Math.round(arriveHome - leaveTime),
+          candidates,
+          selectedIdx: safeIdx,
+          steps: [
+            { type: 'walk', title: 'U.Ü. Kütüphanesi 1’e Yürü', sub: 'Bölüm binasından çıkış', clock: fmtMin(leaveTime), dur: d.walkLibToDept },
+            { type: 'bus', active: true, tag: 'E12 Direkt', title: 'U.Ü. Kütüphanesi 1 → Bilgi Sk. 1', sub: 'Aktarmasız direkt hat (Hafta içi birebir)', clock: fmtMin(chosen.time), dur: d.e12DirectRide },
+            { type: 'pin', title: 'Eve Varış', sub: 'Bilgi Sk. 1’den yürüyüş', clock: fmtMin(arriveHome), dur: d.walkBilgi1ToHome }
+          ]
+        };
+      }
+
+      // E13 (Heykel Aktarmalı)
+      let depResult;
+      if (calcMode === 'now') {
+        depResult = getMergedDepartures(['E13'], Math.ceil(nowMin + d.walkLibToDept), 6, 'donus');
+      } else {
+        const latest = getLatestBefore(['E13'], targetMin - (d.e13ToHeykelRide + d.walkHeykelTransfer + 5 + d.heykelToBilgi1Ride + d.walkBilgi1ToHome), 'donus');
+        depResult = getMergedDepartures(['E13'], Math.max(0, latest.time - 60), 6, 'donus');
+      }
+      const candidates = depResult.list;
+      const safeIdx = Math.min(Math.max(0, selectedIdx), candidates.length - 1);
+      const chosen = candidates[safeIdx];
+      const leaveTime = chosen.time - d.walkLibToDept;
+      const arriveHeykel = chosen.time + d.e13ToHeykelRide;
+      const readyHeykel = arriveHeykel + d.walkHeykelTransfer;
+      const nextHeykelBus = getNextSingle(['3C', '3İ', '15A', 'S2'], readyHeykel, 'donus_heykel');
+      const arriveBilgi1 = nextHeykelBus.time + d.heykelToBilgi1Ride;
+      const arriveHome = arriveBilgi1 + d.walkBilgi1ToHome;
+
+      return {
+        primaryVehicle: 'bus',
+        sourceLabel: 'Moovit Birebir Tarife',
+        isExactTable: true,
+        endedToday: depResult.endedToday,
+        firstTomorrow: depResult.firstTomorrow,
+        leaveTime,
+        firstBoardTime: chosen.time,
+        firstLine: 'E13',
+        firstStopName: 'U.Ü. Kütüphanesi 1',
+        arrivalTime: arriveHome,
+        totalDuration: Math.round(arriveHome - leaveTime),
+        candidates,
+        selectedIdx: safeIdx,
+        steps: [
+          { type: 'walk', title: 'U.Ü. Kütüphanesi 1’e Yürü', sub: 'Bölüm binasından çıkış', clock: fmtMin(leaveTime), dur: d.walkLibToDept },
+          { type: 'bus', active: true, tag: 'E13', title: 'U.Ü. Kütüphanesi 1 → T1-Heykel', sub: 'Heykel aktarma bacağı (Hafta içi birebir)', clock: fmtMin(chosen.time), dur: d.e13ToHeykelRide },
+          { type: 'walk', title: 'T1-Heykel Durak Aktarması', sub: 'Aktarma yürüyüşü', clock: fmtMin(arriveHeykel), dur: d.walkHeykelTransfer },
+          { type: 'bus', tag: nextHeykelBus.line, title: 'T1-Heykel → Bilgi Sk. 1', sub: `3C / 3İ / 15A / S2 · Bekleme ~${Math.max(0, Math.round(nextHeykelBus.time - readyHeykel))} dk`, clock: fmtMin(nextHeykelBus.time), dur: d.heykelToBilgi1Ride },
+          { type: 'pin', title: 'Eve Varış', sub: 'Bilgi Sk. 1’den yürüyüş', clock: fmtMin(arriveHome), dur: d.walkBilgi1ToHome }
+        ]
+      };
+    }
+
+    /*************************************************************************
+     * 5. UNIVERSAL GOOEY METABALL LIQUID POSITIONING CONTROLLER
+     *************************************************************************/
+    function positionGooeyToActive(containerId, activeSelector, blobIds, capId, padOffset = 5) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const activeEl = container.querySelector(activeSelector);
+      if (!activeEl) return;
+
+      const cRect = container.getBoundingClientRect();
+      const aRect = activeEl.getBoundingClientRect();
+      if (aRect.width <= 0) return;
+
+      const x = aRect.left - cRect.left - padOffset;
+      const segW = aRect.width;
+
+      const main = document.getElementById(blobIds[0]);
+      const bridge = document.getElementById(blobIds[1]);
+      const drop = document.getElementById(blobIds[2]);
+      const cap = document.getElementById(capId);
+
+      if (main) {
+        main.style.width = `${segW}px`;
+        main.style.transform = `translate3d(${x}px, 0, 0)`;
+      }
+      if (bridge) {
+        const bw = Math.max(18, segW * 0.62);
+        bridge.style.width = `${bw}px`;
+        bridge.style.transform = `translate3d(${x + (segW - bw) / 2}px, 0, 0)`;
+      }
+      if (drop) {
+        const dw = Math.max(14, segW * 0.34);
+        drop.style.width = `${dw}px`;
+        drop.style.transform = `translate3d(${x + (segW - dw) / 2}px, 0, 0)`;
+      }
+      if (cap) {
+        cap.style.width = `${segW}px`;
+        cap.style.transform = `translate3d(${x}px, 0, 0)`;
+      }
+    }
+
+    function syncDepChipsGooey() {
+      positionGooeyToActive('chipsGooeyTrack', '.dep-chip.active', ['depBlobMain', 'depBlobBridge', 'depBlobDrop'], 'depSpecCap', 3);
+    }
+
+    function syncSettingsTabGooey() {
+      positionGooeyToActive('settingsTabs', '.sheet-tab-btn.active', ['sheetBlobMain', 'sheetBlobBridge', 'sheetBlobDrop'], 'sheetSpecCap', 4);
+    }
+
+    function syncAllGooeyIndicators() {
+      positionGooeyToActive('modeSwitcher', '.seg-btn.active', ['modeBlobMain', 'modeBlobBridge', 'modeBlobDrop'], 'modeSpecCap', 5);
+      if (state.mode === 'donus') {
+        positionGooeyToActive('returnTabs', '.ret-tab-btn.active', ['retBlobMain', 'retBlobBridge', 'retBlobDrop'], 'retSpecCap', 5);
+      }
+      positionGooeyToActive('calcPills', '.calc-pill.active', ['calcBlobMain', 'calcBlobBridge', 'calcBlobDrop'], 'calcSpecCap', 3);
+      syncDepChipsGooey();
+      syncSettingsTabGooey();
+    }
+
+    /*************************************************************************
+     * 6. RENDERING UI
+     *************************************************************************/
+    const els = {
+      headerSubtitle: document.getElementById('headerSubtitle'),
+      modeSwitcher: document.getElementById('modeSwitcher'),
+      returnTabsWrap: document.getElementById('returnTabsWrap'),
+      returnTabs: document.getElementById('returnTabs'),
+      liveClockWrap: document.getElementById('liveClockWrap'),
+      targetTimeWrap: document.getElementById('targetTimeWrap'),
+      targetTimeInput: document.getElementById('targetTimeInput'),
+      heroLabel: document.getElementById('heroLabel'),
+      sourceTag: document.getElementById('sourceTag'),
+      heroAction: document.getElementById('heroAction'),
+      heroSub: document.getElementById('heroSub'),
+      heroVehicleIcon: document.getElementById('heroVehicleIcon'),
+      eosBanner: document.getElementById('eosBanner'),
+      trackLeftLabel: document.getElementById('trackLeftLabel'),
+      trackRightLabel: document.getElementById('trackRightLabel'),
+      glassTrackFill: document.getElementById('glassTrackFill'),
+      trackVehicle: document.getElementById('trackVehicle'),
+      stat1Label: document.getElementById('stat1Label'),
+      stat1Val: document.getElementById('stat1Val'),
+      stat2Label: document.getElementById('stat2Label'),
+      stat2Val: document.getElementById('stat2Val'),
+      departureChips: document.getElementById('departureChips'),
+      chipsBtnGroup: document.getElementById('chipsBtnGroup'),
+      timelineTitle: document.getElementById('timelineTitle'),
+      timelineTotalBadge: document.getElementById('timelineTotalBadge'),
+      timelineList: document.getElementById('timelineList'),
+      settingsSheet: document.getElementById('settingsSheet'),
+      settingsTabs: document.getElementById('settingsTabs'),
+      sheetBackdrop: document.getElementById('sheetBackdrop'),
+      settingsBody: document.getElementById('settingsBody'),
+      toastPill: document.getElementById('toastPill')
+    };
+
+    let lastVehicleKey = '';
+    let lastChipsSig = '';
+
+    function showToast(msg) {
+      els.toastPill.textContent = msg;
+      els.toastPill.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => els.toastPill.classList.remove('show'), 2100);
+    }
+
+    function render(animateVehicle = false) {
+      const nowMin = getNowMinutes();
+      const targetMin = toMin(state.targetTime);
+      const nowDate = new Date();
+      els.liveClockWrap.textContent = nowDate.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+      // Active button states
+      document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
+      document.querySelectorAll('.calc-pill').forEach(p => p.classList.toggle('active', p.dataset.calc === state.calcMode));
+      els.liveClockWrap.style.display = state.calcMode === 'now' ? 'block' : 'none';
+      els.targetTimeWrap.style.display = state.calcMode === 'target' ? 'flex' : 'none';
+      if (els.targetTimeInput.value !== state.targetTime) els.targetTimeInput.value = state.targetTime;
+
+      let data;
+      if (state.mode === 'gidis') {
+        els.headerSubtitle.textContent = 'Ev → Bursa Uludağ Üniversitesi';
+        els.returnTabsWrap.classList.remove('visible');
+        data = computeGidis(nowMin, state.calcMode, targetMin, state.selectedDepIndex);
+      } else {
+        els.headerSubtitle.textContent = 'Bursa Uludağ Üniversitesi → Ev';
+        els.returnTabsWrap.classList.add('visible');
+        document.querySelectorAll('.ret-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.route === state.returnTab));
+
+        const allRet = {
+          metro: computeDonusRoute('metro', nowMin, state.calcMode, targetMin, state.returnTab === 'metro' ? state.selectedDepIndex : 0),
+          e12: computeDonusRoute('e12', nowMin, state.calcMode, targetMin, state.returnTab === 'e12' ? state.selectedDepIndex : 0),
+          e13: computeDonusRoute('e13', nowMin, state.calcMode, targetMin, state.returnTab === 'e13' ? state.selectedDepIndex : 0)
+        };
+
+        const earliest = Math.min(allRet.metro.arrivalTime, allRet.e12.arrivalTime, allRet.e13.arrivalTime);
+        ['metro', 'e12', 'e13'].forEach(k => {
+          document.getElementById(`eta-${k}`).textContent = fmtMinWithDay(allRet[k].arrivalTime);
+          document.querySelector(`.ret-tab-btn[data-route="${k}"]`).classList.toggle('fastest', allRet[k].arrivalTime === earliest);
+        });
+
+        data = allRet[state.returnTab];
+      }
+
+      // Source Tag
+      els.sourceTag.textContent = data.sourceLabel;
+      els.sourceTag.classList.toggle('exact', data.isExactTable);
+
+      // End of service notice
+      if (data.endedToday && state.calcMode === 'now') {
+        els.eosBanner.style.display = 'block';
+        els.eosBanner.textContent = `Bugünlük sefer bitti — ilk sefer yarın ${fmtMin(data.firstTomorrow)}`;
+      } else {
+        els.eosBanner.style.display = 'none';
+      }
+
+      // Hero Action Text
+      const isMetroHero = data.primaryVehicle === 'metro';
+      const accentClass = isMetroHero ? 'accent-green' : 'accent-yellow';
+      const diffLeave = Math.round(data.leaveTime - nowMin);
+
+      if (state.calcMode === 'now') {
+        els.heroLabel.textContent = state.mode === 'gidis' ? 'Evden Çıkış' : 'Bölümden Çıkış';
+        if (data.endedToday) {
+          els.heroAction.innerHTML = `Yarın <span class="${accentClass}">${fmtMin(data.leaveTime)}</span>`;
+        } else if (diffLeave <= 0) {
+          els.heroAction.innerHTML = `<span class="${accentClass}">Hemen çık</span>`;
+        } else if (diffLeave === 1) {
+          els.heroAction.innerHTML = `<span class="${accentClass}">1 dk</span> içinde çık`;
+        } else {
+          els.heroAction.innerHTML = `<span class="${accentClass}">${diffLeave} dk</span> içinde çık`;
+        }
+        els.heroSub.innerHTML = `<strong>${data.firstLine}</strong> · ${data.firstStopName} kalkış <strong>${fmtMin(data.firstBoardTime)}</strong>`;
+      } else {
+        els.heroLabel.textContent = `Hedef ${state.targetTime} için`;
+        els.heroAction.innerHTML = `En geç <span class="${accentClass}">${fmtMin(data.leaveTime)}</span>`;
+        els.heroSub.innerHTML = `<strong>${data.firstLine}</strong> (${fmtMin(data.firstBoardTime)}) için çıkış saati`;
+      }
+
+      // Spot 3: Hero Side-View Vehicle with smooth horizontal glide-in on tab switch
+      const vKey = `${state.mode}-${state.returnTab}-${data.primaryVehicle}`;
+      if (animateVehicle || lastVehicleKey !== vKey) {
+        els.heroVehicleIcon.classList.remove('glide-enter');
+        void els.heroVehicleIcon.offsetWidth;
+        els.heroVehicleIcon.innerHTML = isMetroHero ? ICONS.metroSide3D(64, 38, true) : ICONS.busSide3D(62, 38, true);
+        els.heroVehicleIcon.classList.add('glide-enter');
+        lastVehicleKey = vKey;
+      }
+
+      // Spot 1: Liquid-Glass Countdown Progress Track
+      const windowMin = 25;
+      const pct = state.calcMode === 'now'
+        ? (data.endedToday ? 16 : Math.min(90, Math.max(14, 100 - (Math.max(0, diffLeave) / windowMin) * 82)))
+        : 78;
+      els.glassTrackFill.classList.toggle('metro-fill', isMetroHero);
+      els.glassTrackFill.style.width = `${pct}%`;
+      els.trackVehicle.style.left = `${pct}%`;
+      if (els.trackVehicle.dataset.type !== data.primaryVehicle) {
+        els.trackVehicle.dataset.type = data.primaryVehicle;
+        els.trackVehicle.innerHTML = isMetroHero ? ICONS.metroSide3D(42, 24, true) : ICONS.busSide3D(40, 24, true);
+      }
+
+      els.trackLeftLabel.textContent = state.calcMode === 'now' ? 'Sıradaki araca yaklaşım' : 'Hedef saat planı';
+      els.trackRightLabel.textContent = `Çıkış ${fmtMinWithDay(data.leaveTime)}`;
+
+      // Stats Pills
+      els.stat1Label.textContent = state.mode === 'gidis' ? 'Bölüme Varış' : 'Eve Varış';
+      els.stat1Val.innerHTML = `${fmtMinWithDay(data.arrivalTime)} <span class="stat-pill-sub">${fmtDur(data.totalDuration)}</span>`;
+      els.stat2Label.textContent = 'Seçili İlk Araç';
+      els.stat2Val.innerHTML = `${data.firstLine} <span class="stat-pill-sub">${fmtMin(data.firstBoardTime)}</span>`;
+
+      // Upcoming Departure Chips (preserve DOM when list unchanged so molten liquid glides smoothly)
+      const chipsSig = data.candidates.map(c => `${c.line}:${c.time}:${c.isTomorrow ? 1 : 0}`).join('|');
+      if (chipsSig !== lastChipsSig) {
+        lastChipsSig = chipsSig;
+        els.chipsBtnGroup.innerHTML = data.candidates.map((c, idx) => `
+          <button class="dep-chip ${idx === data.selectedIdx ? 'active' : ''}" data-idx="${idx}" type="button">
+            <span class="line-badge">${c.line}</span>
+            <span class="tabular">${fmtMin(c.time)}${c.isTomorrow ? ' (Yrn)' : ''}</span>
+          </button>
+        `).join('');
+      } else {
+        els.chipsBtnGroup.querySelectorAll('.dep-chip').forEach((btn, idx) => {
+          btn.classList.toggle('active', idx === data.selectedIdx);
+        });
+      }
+
+      // Sync all Molten Gooey Liquid capsules
+      syncAllGooeyIndicators();
+
+      // Spot 2: Vertical Timeline (only active vehicle animates)
+      els.timelineTitle.textContent = state.mode === 'gidis'
+        ? 'Okula Gidiş Akışı'
+        : (state.returnTab === 'metro' ? 'Metro ile Dönüş' : state.returnTab === 'e12' ? 'E12 Direkt Dönüş' : 'E13 Heykel Aktarmalı');
+      els.timelineTotalBadge.textContent = `${fmtDur(data.totalDuration)} toplam`;
+
+      els.timelineList.innerHTML = data.steps.map(step => {
+        const iconSvg = step.type === 'bus' ? ICONS.busSide3D(40, 24, !!step.active)
+          : step.type === 'metro' ? ICONS.metroSide3D(42, 24, !!step.active)
+          : step.type === 'pin' ? ICONS.pin3D(22)
+          : ICONS.walk3D(22);
+
+        const boxClass = step.type === 'bus' ? 'bus' : step.type === 'metro' ? 'metro' : '';
+        const lineClass = step.type === 'bus' ? 'bus' : step.type === 'metro' ? 'metro' : '';
+        const tagHtml = step.tag ? `<span class="t-tag ${boxClass}">${step.tag}</span>` : '';
+
+        return `
+          <div class="t-step ${step.active ? 'active-step' : ''}">
+            <div class="t-rail">
+              <div class="t-icon-box ${boxClass}">${iconSvg}</div>
+              <div class="t-line ${lineClass}"></div>
+            </div>
+            <div class="t-content">
+              <div class="t-title">${step.title} ${tagHtml}</div>
+              <div class="t-sub">${step.sub}</div>
+            </div>
+            <div class="t-time-col tabular">
+              <span class="t-clock">${step.clock}</span>
+              <span class="t-dur">${step.dur} dk</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /*************************************************************************
+     * 7. SETTINGS SHEET BUILDER (TABBED: Süreler | Ofsetler | Tarifeler)
+     *************************************************************************/
+    const DURATION_LABELS = [
+      { key: 'busBilgiToTransfer', name: 'Bilgi Sk. 2 → Aktarma', desc: '3İ, S1, 15A, 3C araç içi süre' },
+      { key: 'metroRide', name: 'BursaRay Hat 2 Süresi', desc: 'Demirtaşpaşa ↔ Üniversite / Osmangazi' },
+      { key: 'campusRingRide', name: 'Kampüs Ringi (35R / 4G)', desc: 'İç Peron 2 ↔ U.Ü. Kütüphanesi' },
+      { key: 'busKent2ToBilgi1', name: 'Kent Meydanı 2 → Bilgi Sk. 1', desc: 'Dönüş 3İ, S2, 15A süresi' },
+      { key: 'e12DirectRide', name: 'E12 Direkt Süresi', desc: 'U.Ü. Kütüphanesi 1 → Bilgi Sk. 1' },
+      { key: 'e13ToHeykelRide', name: 'E13 → T1-Heykel Süresi', desc: 'İlk bacak araç içi süre' },
+      { key: 'heykelToBilgi1Ride', name: 'T1-Heykel → Bilgi Sk. 1', desc: '3C, 3İ, 15A, S2 ikinci bacak' }
+    ];
+
+    const OFFSET_LABELS = [
+      { key: 'S1_gidis', name: 'S1 (Bilgi Sk. 2)', desc: 'İlk duraktan Bilgi Sk. 2’ye geliş' },
+      { key: '3I_gidis', name: '3İ (Bilgi Sk. 2)', desc: 'Harmanyeri Cami 1 → Bilgi Sk. 2' },
+      { key: '15A_gidis', name: '15A (Bilgi Sk. 2)', desc: 'Teferrüç 1 → Bilgi Sk. 2' },
+      { key: '3C_gidis', name: '3C (Bilgi Sk. 2)', desc: 'Musababa 1 → Bilgi Sk. 2' },
+      { key: '35R_donus', name: '35R (Kütüphane 1)', desc: 'İç Peron 2 → U.Ü. Kütüphanesi 1' },
+      { key: '4G_donus', name: '4G (Kütüphane 1)', desc: 'İç Peron 2 → U.Ü. Kütüphanesi 1' },
+      { key: '15A_kent', name: '15A (Kent Meydanı 2)', desc: 'Dönüş Kent Meydanı 2 geliş payı' },
+      { key: '3C_heykel', name: '3C (T1-Heykel)', desc: 'Dönüş T1-Heykel geliş payı' },
+      { key: 'S2_kent', name: 'S2 (Kent Meydanı 2)', desc: 'Dönüş Kent Meydanı 2 geliş payı' }
+    ];
+
+    function renderSettingsSheet() {
+      const d = state.settings.durations;
+      const off = state.settings.offsets;
+      const exact = state.settings.exactTables;
+      const activeTab = state.settingsTab || 'durations';
+
+      els.settingsTabs.querySelectorAll('.sheet-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.stab === activeTab);
+      });
+
+      const durHtml = DURATION_LABELS.map(item => `
+        <div class="stepper-row">
+          <div class="stepper-info">
+            <span class="stepper-name">${item.name}</span>
+            <span class="stepper-desc">${item.desc}</span>
+          </div>
+          <div class="stepper-ctrl">
+            <button class="step-btn" data-group="durations" data-key="${item.key}" data-delta="-1" type="button">−</button>
+            <span class="step-val tabular" id="dur-${item.key}">${d[item.key]} dk</span>
+            <button class="step-btn" data-group="durations" data-key="${item.key}" data-delta="1" type="button">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      const offHtml = OFFSET_LABELS.map(item => `
+        <div class="stepper-row">
+          <div class="stepper-info">
+            <span class="stepper-name">${item.name}</span>
+            <span class="stepper-desc">${item.desc}</span>
+          </div>
+          <div class="stepper-ctrl">
+            <button class="step-btn" data-group="offsets" data-key="${item.key}" data-delta="-1" type="button">−</button>
+            <span class="step-val tabular" id="off-${item.key}">+${off[item.key]} dk</span>
+            <button class="step-btn" data-group="offsets" data-key="${item.key}" data-delta="1" type="button">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      let tabContent = '';
+      if (activeTab === 'durations') {
+        tabContent = `
+          <div class="settings-group">
+            <div class="settings-group-title">Araç İçi Süreler</div>
+            ${durHtml}
+          </div>
+        `;
+      } else if (activeTab === 'offsets') {
+        tabContent = `
+          <div class="info-notice">
+            <strong>Ofset nedir?</strong> Otobüsün ilk kalkış durağından senin bineceğin durağa gelme süresidir. Tüm değerler Moovit verilerinden önceden hesaplanmıştır; sahada 1-2 dk sapma görürsen buradan ince ayar yapabilirsin.
+          </div>
+          <div class="settings-group">
+            <div class="settings-group-title">Durak Geliş Ofsetleri</div>
+            ${offHtml}
+          </div>
+        `;
+      } else {
+        tabContent = `
+          <div class="info-notice">
+            E12 ve E13 saatleri doğrudan <strong>U.Ü. Kütüphanesi 1</strong> durağına göre (0 dk ofset) girilmiştir.
+          </div>
+          <div class="settings-group">
+            <div class="settings-group-title">Birebir Kalkış Saatleri (U.Ü. Kütüphanesi 1)</div>
+            <div class="line-edit-card">
+              <div class="line-edit-top"><span>E12 Direkt</span><span style="font-size:11px;color:var(--pastel-green);">Moovit Birebir</span></div>
+              <div class="mini-field">
+                <label>Virgülle ayrılmış HH:MM saatleri</label>
+                <textarea class="mini-textarea tabular" data-exact="E12">${exact.E12}</textarea>
+              </div>
+            </div>
+            <div class="line-edit-card">
+              <div class="line-edit-top"><span>E13 Heykel</span><span style="font-size:11px;color:var(--pastel-green);">Moovit Birebir</span></div>
+              <div class="mini-field">
+                <label>Virgülle ayrılmış HH:MM saatleri</label>
+                <textarea class="mini-textarea tabular" data-exact="E13">${exact.E13}</textarea>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      els.settingsBody.innerHTML = `
+        ${tabContent}
+        <div class="sheet-actions">
+          <button class="save-btn" id="saveSettingsBtn" type="button">Kaydet</button>
+          <button class="reset-btn" id="resetDefaultsBtn" type="button">Moovit Varsayılanları</button>
+        </div>
+      `;
+
+      syncSettingsTabGooey();
+    }
+
+    function openSettings() {
+      renderSettingsSheet();
+      els.sheetBackdrop.classList.add('open');
+      els.settingsSheet.classList.add('open');
+      els.settingsSheet.setAttribute('aria-hidden', 'false');
+      requestAnimationFrame(syncSettingsTabGooey);
+    }
+
+    function closeSettings() {
+      els.sheetBackdrop.classList.remove('open');
+      els.settingsSheet.classList.remove('open');
+      els.settingsSheet.setAttribute('aria-hidden', 'true');
+    }
+
+    /*************************************************************************
+     * 8. EVENT LISTENERS
+     *************************************************************************/
+    els.modeSwitcher.addEventListener('click', (e) => {
+      const btn = e.target.closest('.seg-btn');
+      if (!btn || btn.dataset.mode === state.mode) return;
+      state.mode = btn.dataset.mode;
+      state.selectedDepIndex = 0;
+      saveState();
+      render(true);
+    });
+
+    els.returnTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.ret-tab-btn');
+      if (!btn || btn.dataset.route === state.returnTab) return;
+      state.returnTab = btn.dataset.route;
+      state.selectedDepIndex = 0;
+      saveState();
+      render(true);
+    });
+
+    document.getElementById('calcPills').addEventListener('click', (e) => {
+      const pill = e.target.closest('.calc-pill');
+      if (!pill || pill.dataset.calc === state.calcMode) return;
+      state.calcMode = pill.dataset.calc;
+      state.selectedDepIndex = 0;
+      saveState();
+      render(false);
+    });
+
+    els.targetTimeInput.addEventListener('change', (e) => {
+      if (e.target.value) {
+        state.targetTime = e.target.value;
+        state.selectedDepIndex = 0;
+        saveState();
+        render(false);
+      }
+    });
+
+    els.departureChips.addEventListener('click', (e) => {
+      const chip = e.target.closest('.dep-chip');
+      if (!chip) return;
+      state.selectedDepIndex = Number(chip.dataset.idx) || 0;
+      saveState();
+      render(false);
+      chip.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+    });
+
+    els.settingsTabs.addEventListener('click', (e) => {
+      const stabBtn = e.target.closest('.sheet-tab-btn');
+      if (!stabBtn || stabBtn.dataset.stab === state.settingsTab) return;
+      state.settingsTab = stabBtn.dataset.stab;
+      renderSettingsSheet();
+    });
+
+    document.getElementById('openSettingsBtn').addEventListener('click', openSettings);
+    document.getElementById('closeSettingsBtn').addEventListener('click', closeSettings);
+    els.sheetBackdrop.addEventListener('click', closeSettings);
+
+    let resetArmed = false;
+    els.settingsBody.addEventListener('click', (e) => {
+      const saveBtn = e.target.closest('#saveSettingsBtn');
+      if (saveBtn) {
+        saveState();
+        render(false);
+        closeSettings();
+        showToast('Ayarlar kaydedildi');
+        return;
+      }
+
+      const stepBtn = e.target.closest('.step-btn');
+      if (stepBtn) {
+        const group = stepBtn.dataset.group;
+        const key = stepBtn.dataset.key;
+        const delta = Number(stepBtn.dataset.delta);
+        const minVal = group === 'offsets' ? 0 : 1;
+        const nextVal = Math.max(minVal, Math.min(180, (state.settings[group][key] || 0) + delta));
+        state.settings[group][key] = nextVal;
+        const valEl = document.getElementById(`${group === 'offsets' ? 'off' : 'dur'}-${key}`);
+        if (valEl) valEl.textContent = group === 'offsets' ? `+${nextVal} dk` : `${nextVal} dk`;
+        saveState();
+        render(false);
+        return;
+      }
+
+      const resetBtn = e.target.closest('#resetDefaultsBtn');
+      if (resetBtn) {
+        if (!resetArmed) {
+          resetArmed = true;
+          resetBtn.textContent = 'Onayla (Tekrar Dokun)';
+          setTimeout(() => {
+            resetArmed = false;
+            if (resetBtn) resetBtn.textContent = 'Moovit Varsayılanları';
+          }, 3500);
+        } else {
+          resetArmed = false;
+          state.settings = deepCopy(DEFAULT_SETTINGS);
+          saveState();
+          renderSettingsSheet();
+          render(true);
+          showToast('Moovit varsayılanları geri yüklendi');
+        }
+      }
+    });
+
+    els.settingsBody.addEventListener('change', (e) => {
+      const ta = e.target.closest('.mini-textarea');
+      if (!ta) return;
+      const line = ta.dataset.exact;
+      state.settings.exactTables[line] = ta.value.trim();
+      saveState();
+      render(false);
+      showToast(`${line} saatleri güncellendi`);
+    });
+
+    // Subtle specular sheen tracking
+    function updateLightSheen(x, y) {
+      document.documentElement.style.setProperty('--pointer-x', `${Math.round((x / window.innerWidth) * 100)}%`);
+      document.documentElement.style.setProperty('--pointer-y', `${Math.round((y / window.innerHeight) * 100)}%`);
+    }
+
+    window.addEventListener('pointermove', (e) => updateLightSheen(e.clientX, e.clientY), { passive: true });
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches[0]) updateLightSheen(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    window.addEventListener('resize', syncAllGooeyIndicators);
+
+    // Boot cleanly on window load
+    window.addEventListener('load', () => {
+      render(true);
+      requestAnimationFrame(syncAllGooeyIndicators);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncAllGooeyIndicators);
+      }
+      setInterval(() => render(false), 1000);
+    });
+  </script>
+</body>
+</html>

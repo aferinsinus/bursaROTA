@@ -24,15 +24,13 @@
       --pastel-coral: #F2A7A0;
       --pastel-blue: #A8C7EB;
 
-      /* Liquid Glass Optics */
-      --glass-fill: rgba(20, 25, 36, 0.46);
+      /* Liquid Glass Optics (Android WebView 120Hz optimized) */
+      --glass-fill: rgba(20, 25, 36, 0.56);
       --glass-border: rgba(255, 255, 255, 0.14);
-      --glass-blur: blur(28px) saturate(185%);
-      --glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --glass-blur: blur(14px) saturate(150%);
+      --glass-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 
       --radius-xl: 26px;
-      --pointer-x: 50%;
-      --pointer-y: 18%;
     }
 
     * {
@@ -73,7 +71,7 @@
     }
 
     /* =====================================================================
-       AMBIENT DRIFTING PASTEL LIGHT ORBS (BEHIND LIQUID GLASS)
+       AMBIENT PASTEL LIGHT ORBS (STATIC GPU-CACHED FOR SMOOTH BACKDROP BLUR)
        ===================================================================== */
     .ambient-stage {
       position: fixed;
@@ -81,67 +79,44 @@
       overflow: hidden;
       pointer-events: none;
       z-index: 0;
+      contain: strict;
     }
 
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(76px);
-      will-change: transform;
     }
 
     .orb-sage {
-      width: 340px;
-      height: 340px;
-      background: radial-gradient(circle, rgba(156, 227, 197, 0.34) 0%, rgba(156, 227, 197, 0) 70%);
-      top: -60px;
-      right: -90px;
-      animation: orbFloatA 24s ease-in-out infinite alternate;
+      width: 440px;
+      height: 440px;
+      background: radial-gradient(circle, rgba(156, 227, 197, 0.24) 0%, rgba(156, 227, 197, 0.08) 38%, rgba(156, 227, 197, 0) 70%);
+      top: -110px;
+      right: -130px;
     }
 
     .orb-yellow {
-      width: 310px;
-      height: 310px;
-      background: radial-gradient(circle, rgba(245, 223, 141, 0.28) 0%, rgba(245, 223, 141, 0) 72%);
-      top: 18%;
-      left: -100px;
-      animation: orbFloatB 28s ease-in-out infinite alternate;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(245, 223, 141, 0.20) 0%, rgba(245, 223, 141, 0.06) 40%, rgba(245, 223, 141, 0) 72%);
+      top: 14%;
+      left: -145px;
     }
 
     .orb-slate {
-      width: 380px;
-      height: 380px;
-      background: radial-gradient(circle, rgba(143, 168, 200, 0.30) 0%, rgba(143, 168, 200, 0) 72%);
-      bottom: -110px;
-      left: 12%;
-      animation: orbFloatC 32s ease-in-out infinite alternate;
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(143, 168, 200, 0.22) 0%, rgba(143, 168, 200, 0.07) 40%, rgba(143, 168, 200, 0) 72%);
+      bottom: -160px;
+      left: 6%;
     }
 
     .orb-mist {
-      width: 240px;
-      height: 240px;
-      background: radial-gradient(circle, rgba(180, 206, 232, 0.16) 0%, rgba(180, 206, 232, 0) 70%);
-      top: 52%;
-      right: 8%;
-      animation: orbFloatB 22s ease-in-out infinite alternate-reverse;
-    }
-
-    @keyframes orbFloatA {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(-48px, 42px, 0) scale(1.08); }
-      100% { transform: translate3d(-18px, 86px, 0) scale(0.94); }
-    }
-
-    @keyframes orbFloatB {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(52px, -30px, 0) scale(1.1); }
-      100% { transform: translate3d(24px, 56px, 0) scale(0.95); }
-    }
-
-    @keyframes orbFloatC {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(40px, -44px, 0) scale(1.12); }
-      100% { transform: translate3d(-34px, -18px, 0) scale(0.96); }
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(180, 206, 232, 0.13) 0%, rgba(180, 206, 232, 0.04) 40%, rgba(180, 206, 232, 0) 70%);
+      top: 48%;
+      right: -40px;
     }
 
     @keyframes fadeSlideIn {
@@ -172,6 +147,7 @@
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       overflow: hidden;
+      contain: layout style;
     }
 
     .liquid-glass::before {
@@ -180,7 +156,7 @@
       inset: 0;
       border-radius: inherit;
       padding: 1px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.04) 38%, rgba(255, 255, 255, 0.14) 100%);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.04) 38%, rgba(255, 255, 255, 0.14) 100%);
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
@@ -192,7 +168,7 @@
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      background: radial-gradient(circle at var(--pointer-x) var(--pointer-y), rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 55%);
+      background: radial-gradient(circle at 26% 12%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 55%);
       pointer-events: none;
     }
 
@@ -288,33 +264,37 @@
       filter: url(#goo-liquid);
       pointer-events: none;
       z-index: 1;
+      transform: translateZ(0);
+      contain: layout style;
     }
 
     .gooey-blob {
       position: absolute;
       top: 0;
       left: 0;
+      width: 100px;
       height: 100%;
       border-radius: 999px;
       background: #cbd5e1;
-      will-change: transform, width;
+      transform-origin: left center;
+      will-change: transform;
     }
 
-    /* 3-blob metaball physics: slower molten viscous liquid glass feel */
+    /* 3-blob metaball physics: GPU transform-only molten viscous liquid glass feel */
     .gooey-blob.blob-main {
-      transition: transform 0.64s cubic-bezier(0.28, 1.18, 0.42, 1), width 0.56s cubic-bezier(0.28, 1, 0.42, 1);
+      transition: transform 0.64s cubic-bezier(0.28, 1.18, 0.42, 1);
     }
 
     .gooey-blob.blob-bridge {
       height: 76%;
       top: 12%;
-      transition: transform 0.70s cubic-bezier(0.22, 1.02, 0.38, 1) 88ms, width 0.60s ease 88ms;
+      transition: transform 0.70s cubic-bezier(0.22, 1.02, 0.38, 1) 88ms;
     }
 
     .gooey-blob.blob-drop {
       height: 58%;
       top: 21%;
-      transition: transform 0.76s cubic-bezier(0.18, 1.08, 0.36, 1) 155ms, width 0.62s ease 155ms;
+      transition: transform 0.76s cubic-bezier(0.18, 1.08, 0.36, 1) 155ms;
     }
 
     /* Crisp un-blurred specular glass rim overlay riding over the active pill */
@@ -1059,13 +1039,11 @@
     .sheet-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 5, 10, 0.64);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
+      background: rgba(3, 5, 10, 0.72);
       z-index: 40;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.28s ease;
+      transition: opacity 0.26s ease;
     }
 
     .sheet-backdrop.open {
@@ -1085,13 +1063,14 @@
       z-index: 50;
       display: flex;
       flex-direction: column;
-      background: linear-gradient(160deg, rgba(20, 25, 36, 0.88) 0%, rgba(10, 13, 19, 0.94) 100%);
-      -webkit-backdrop-filter: blur(34px) saturate(180%);
-      backdrop-filter: blur(34px) saturate(180%);
+      background: linear-gradient(160deg, rgba(20, 25, 36, 0.90) 0%, rgba(10, 13, 19, 0.96) 100%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      backdrop-filter: blur(18px) saturate(150%);
       border-top: 1px solid rgba(255, 255, 255, 0.22);
       box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.78);
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
       padding-bottom: env(safe-area-inset-bottom, 16px);
+      will-change: transform;
     }
 
     .settings-sheet.open {
@@ -1379,38 +1358,38 @@
   </style>
 </head>
 <body>
-  <!-- SVG Gooey / Metaball Liquid Filters (uniform alpha prevents white center hotspots) -->
+  <!-- SVG Gooey / Metaball Liquid Filters (sRGB for fast Android WebView rasterization) -->
   <svg class="svg-defs-only" aria-hidden="true">
     <defs>
-      <filter id="goo-liquid">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
-        <feColorMatrix in="blur" mode="matrix"
-          values="1 0 0 0 0
-                  0 1 0 0 0
-                  0 0 1 0 0
-                  0 0 0 24 -11" result="goo" />
-        <feComponentTransfer in="goo" result="translucentGoo">
-          <feFuncA type="linear" slope="0.16" />
-        </feComponentTransfer>
-      </filter>
-      <filter id="goo-liquid-sm">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="5.5" result="blur" />
-        <feColorMatrix in="blur" mode="matrix"
-          values="1 0 0 0 0
-                  0 1 0 0 0
-                  0 0 1 0 0
-                  0 0 0 20 -9" result="goo" />
-        <feComponentTransfer in="goo" result="translucentGoo">
-          <feFuncA type="linear" slope="0.18" />
-        </feComponentTransfer>
-      </filter>
-      <filter id="goo-liquid-gold">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+      <filter id="goo-liquid" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="6.5" result="blur" />
         <feColorMatrix in="blur" mode="matrix"
           values="1 0 0 0 0
                   0 1 0 0 0
                   0 0 1 0 0
                   0 0 0 22 -10" result="goo" />
+        <feComponentTransfer in="goo" result="translucentGoo">
+          <feFuncA type="linear" slope="0.16" />
+        </feComponentTransfer>
+      </filter>
+      <filter id="goo-liquid-sm" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="4.8" result="blur" />
+        <feColorMatrix in="blur" mode="matrix"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  0 0 0 19 -8.5" result="goo" />
+        <feComponentTransfer in="goo" result="translucentGoo">
+          <feFuncA type="linear" slope="0.18" />
+        </feComponentTransfer>
+      </filter>
+      <filter id="goo-liquid-gold" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="5.2" result="blur" />
+        <feColorMatrix in="blur" mode="matrix"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  0 0 0 20 -9" result="goo" />
         <feComponentTransfer in="goo" result="translucentGoo">
           <feFuncA type="linear" slope="0.21" />
         </feComponentTransfer>
@@ -2318,19 +2297,17 @@
       const drop = document.getElementById(blobIds[2]);
       const cap = document.getElementById(capId);
 
+      // Use GPU-only transform (translate3d + scaleX) to avoid per-frame layout reflows
       if (main) {
-        main.style.width = `${segW}px`;
-        main.style.transform = `translate3d(${x}px, 0, 0)`;
+        main.style.transform = `translate3d(${x}px, 0, 0) scaleX(${(segW / 100).toFixed(4)})`;
       }
       if (bridge) {
         const bw = Math.max(18, segW * 0.62);
-        bridge.style.width = `${bw}px`;
-        bridge.style.transform = `translate3d(${x + (segW - bw) / 2}px, 0, 0)`;
+        bridge.style.transform = `translate3d(${x + (segW - bw) / 2}px, 0, 0) scaleX(${(bw / 100).toFixed(4)})`;
       }
       if (drop) {
         const dw = Math.max(14, segW * 0.34);
-        drop.style.width = `${dw}px`;
-        drop.style.transform = `translate3d(${x + (segW - dw) / 2}px, 0, 0)`;
+        drop.style.transform = `translate3d(${x + (segW - dw) / 2}px, 0, 0) scaleX(${(dw / 100).toFixed(4)})`;
       }
       if (cap) {
         cap.style.width = `${segW}px`;
@@ -2395,6 +2372,8 @@
 
     let lastVehicleKey = '';
     let lastChipsSig = '';
+    let lastTimelineSig = '';
+    let lastRenderedMinute = -1;
 
     function showToast(msg) {
       els.toastPill.textContent = msg;
@@ -2407,6 +2386,7 @@
       const nowMin = getNowMinutes();
       const targetMin = toMin(state.targetTime);
       const nowDate = new Date();
+      lastRenderedMinute = nowDate.getHours() * 60 + nowDate.getMinutes();
       els.liveClockWrap.textContent = nowDate.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
       // Active button states
@@ -2533,33 +2513,38 @@
         : (state.returnTab === 'metro' ? 'Metro ile Dönüş' : state.returnTab === 'e12' ? 'E12 Direkt Dönüş' : 'E13 Heykel Aktarmalı');
       els.timelineTotalBadge.textContent = `${fmtDur(data.totalDuration)} toplam`;
 
-      els.timelineList.innerHTML = data.steps.map(step => {
-        const iconSvg = step.type === 'bus' ? ICONS.busSide3D(40, 24, !!step.active)
-          : step.type === 'metro' ? ICONS.metroSide3D(42, 24, !!step.active)
-          : step.type === 'pin' ? ICONS.pin3D(22)
-          : ICONS.walk3D(22);
+      // Only rebuild timeline DOM when route steps actually change (prevents animation jitter)
+      const timelineSig = data.steps.map(s => `${s.type}:${s.active ? 1 : 0}:${s.tag || ''}:${s.title}:${s.sub}:${s.clock}:${s.dur}`).join('|');
+      if (timelineSig !== lastTimelineSig) {
+        lastTimelineSig = timelineSig;
+        els.timelineList.innerHTML = data.steps.map(step => {
+          const iconSvg = step.type === 'bus' ? ICONS.busSide3D(40, 24, !!step.active)
+            : step.type === 'metro' ? ICONS.metroSide3D(42, 24, !!step.active)
+            : step.type === 'pin' ? ICONS.pin3D(22)
+            : ICONS.walk3D(22);
 
-        const boxClass = step.type === 'bus' ? 'bus' : step.type === 'metro' ? 'metro' : '';
-        const lineClass = step.type === 'bus' ? 'bus' : step.type === 'metro' ? 'metro' : '';
-        const tagHtml = step.tag ? `<span class="t-tag ${boxClass}">${step.tag}</span>` : '';
+          const boxClass = step.type === 'bus' ? 'bus' : step.type === 'metro' ? 'metro' : '';
+          const lineClass = step.type === 'bus' ? 'bus' : step.type === 'metro' ? 'metro' : '';
+          const tagHtml = step.tag ? `<span class="t-tag ${boxClass}">${step.tag}</span>` : '';
 
-        return `
-          <div class="t-step ${step.active ? 'active-step' : ''}">
-            <div class="t-rail">
-              <div class="t-icon-box ${boxClass}">${iconSvg}</div>
-              <div class="t-line ${lineClass}"></div>
+          return `
+            <div class="t-step ${step.active ? 'active-step' : ''}">
+              <div class="t-rail">
+                <div class="t-icon-box ${boxClass}">${iconSvg}</div>
+                <div class="t-line ${lineClass}"></div>
+              </div>
+              <div class="t-content">
+                <div class="t-title">${step.title} ${tagHtml}</div>
+                <div class="t-sub">${step.sub}</div>
+              </div>
+              <div class="t-time-col tabular">
+                <span class="t-clock">${step.clock}</span>
+                <span class="t-dur">${step.dur} dk</span>
+              </div>
             </div>
-            <div class="t-content">
-              <div class="t-title">${step.title} ${tagHtml}</div>
-              <div class="t-sub">${step.sub}</div>
-            </div>
-            <div class="t-time-col tabular">
-              <span class="t-clock">${step.clock}</span>
-              <span class="t-dur">${step.dur} dk</span>
-            </div>
-          </div>
-        `;
-      }).join('');
+          `;
+        }).join('');
+      }
     }
 
     /*************************************************************************
@@ -2820,6 +2805,25 @@
     }, { passive: true });
     window.addEventListener('resize', syncAllGooeyIndicators);
 
+    // Lightweight 1-second clock tick: only runs full render when the minute rolls over
+    function tickClock() {
+      const nowDate = new Date();
+      if (state.calcMode === 'now') {
+        els.liveClockWrap.textContent = nowDate.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      }
+      const minuteKey = nowDate.getHours() * 60 + nowDate.getMinutes();
+      if (minuteKey !== lastRenderedMinute) {
+        render(false);
+      }
+    }
+
+    // Refresh immediately when returning to the app on mobile
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        render(false);
+      }
+    });
+
     // Boot cleanly on window load
     window.addEventListener('load', () => {
       render(true);
@@ -2827,7 +2831,7 @@
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(syncAllGooeyIndicators);
       }
-      setInterval(() => render(false), 1000);
+      setInterval(tickClock, 1000);
     });
   </script>
 </body>

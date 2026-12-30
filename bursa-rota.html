@@ -362,6 +362,24 @@
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
+    .gooey-liquid-layer.goo-mint {
+      inset: 3px;
+      filter: url(#goo-liquid-mint);
+    }
+
+    .gooey-liquid-layer.goo-mint .gooey-blob {
+      background: #9CE3C5;
+    }
+
+    .gooey-specular-cap.cap-mint {
+      top: 3px;
+      left: 3px;
+      height: calc(100% - 6px);
+      border-radius: 12px;
+      border-color: rgba(156, 227, 197, 0.44);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(220, 255, 240, 0.3);
+    }
+
     .seg-btn, .ret-tab-btn {
       position: relative;
       z-index: 10;
@@ -523,6 +541,324 @@
     }
 
     /* =====================================================================
+       LOCATION ("ŞU AN BURADAYIM") & BURSARAY STATION PICKER STRIPS
+       ===================================================================== */
+    .location-strip-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      animation: fadeSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .location-strip-wrap.hidden {
+      display: none;
+    }
+
+    .loc-bar {
+      padding: 6px 8px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .loc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .loc-header-accent {
+      color: var(--pastel-green);
+      font-weight: 600;
+    }
+
+    .loc-scroll {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 1px 0;
+    }
+
+    .loc-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .loc-gooey-track {
+      position: relative;
+      display: inline-flex;
+      padding: 3px;
+      isolation: isolate;
+      min-width: max-content;
+    }
+
+    .loc-btn-group {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      gap: 5px;
+    }
+
+    .loc-pill {
+      flex: 0 0 auto;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.25s ease, border-color 0.28s ease, background-color 0.28s ease;
+    }
+
+    .loc-pill.active {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-primary);
+    }
+
+    /* Compact trigger bar shown on main screen when "Metroda" is active */
+    .station-trigger-bar {
+      padding: 10px 13px;
+      border-radius: 17px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-color: rgba(156, 227, 197, 0.28);
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.22s ease;
+      animation: fadeSlideIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .station-trigger-bar.visible {
+      display: flex;
+    }
+
+    .station-trigger-bar:active {
+      transform: scale(0.98);
+    }
+
+    .st-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .st-trigger-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .st-trigger-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .st-trigger-sub {
+      font-size: 11px;
+      color: var(--pastel-green);
+      font-weight: 600;
+    }
+
+    .st-trigger-btn {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--pastel-green);
+      background: rgba(156, 227, 197, 0.12);
+      border: 1px solid rgba(156, 227, 197, 0.3);
+      padding: 6px 11px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* =====================================================================
+       MINI LIQUID GLASS METRO STATION SELECTOR SHEET
+       ===================================================================== */
+    .metro-sheet {
+      max-height: 76dvh;
+    }
+
+    .metro-sheet-sub {
+      font-size: 11.5px;
+      color: var(--pastel-green);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .metro-sheet-body {
+      padding: 14px 20px 28px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .metro-node-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .metro-capsule {
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(20, 26, 38, 0.62) 55%, rgba(255, 255, 255, 0.03) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 16px rgba(0, 0, 0, 0.28);
+      color: var(--text-primary);
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.22s ease, background 0.22s ease, opacity 0.22s ease;
+    }
+
+    .metro-capsule:active {
+      transform: scale(0.975);
+    }
+
+    .metro-capsule.active {
+      background: linear-gradient(135deg, rgba(156, 227, 197, 0.20) 0%, rgba(22, 34, 42, 0.78) 60%, rgba(156, 227, 197, 0.08) 100%);
+      border-color: rgba(156, 227, 197, 0.56);
+      box-shadow: 0 0 22px rgba(156, 227, 197, 0.16), inset 0 1px 0 rgba(220, 255, 240, 0.34);
+    }
+
+    .metro-capsule.is-passed {
+      opacity: 0.48;
+    }
+
+    .metro-capsule.is-dest {
+      background: linear-gradient(135deg, rgba(156, 227, 197, 0.10) 0%, rgba(16, 23, 33, 0.68) 100%);
+      border-color: rgba(156, 227, 197, 0.32);
+      cursor: default;
+    }
+
+    .metro-capsule.is-dest:active {
+      transform: none;
+    }
+
+    .metro-capsule.is-beyond {
+      opacity: 0.34;
+      cursor: default;
+    }
+
+    .metro-capsule.is-beyond:active {
+      transform: none;
+    }
+
+    .metro-cap-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .metro-cap-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.26);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .metro-capsule.active .metro-cap-dot {
+      background: var(--pastel-green);
+      border-color: #E8FFF5;
+      box-shadow: 0 0 10px var(--pastel-green);
+    }
+
+    .metro-capsule.is-dest .metro-cap-dot {
+      background: var(--pastel-yellow);
+      border-color: #FFF6D1;
+      box-shadow: 0 0 8px rgba(245, 223, 141, 0.55);
+    }
+
+    .metro-cap-name {
+      font-size: 13.2px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .metro-capsule.active .metro-cap-name {
+      font-weight: 700;
+      color: #F4FFFA;
+    }
+
+    .metro-cap-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .metro-cap-eta {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .metro-capsule.active .metro-cap-eta {
+      color: #081510;
+      background: var(--pastel-green);
+      border-color: transparent;
+    }
+
+    .metro-capsule.is-dest .metro-cap-eta {
+      color: var(--pastel-yellow);
+      background: rgba(245, 223, 141, 0.14);
+      border-color: rgba(245, 223, 141, 0.34);
+    }
+
+    /* Minimal modern vertical connector line between station capsules */
+    .metro-connector {
+      width: 2px;
+      height: 11px;
+      margin: 2px 0;
+      border-radius: 99px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.24) 50%, rgba(255, 255, 255, 0.14) 100%);
+      transition: background 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .metro-connector.is-route {
+      background: linear-gradient(180deg, rgba(156, 227, 197, 0.42) 0%, rgba(156, 227, 197, 0.85) 50%, rgba(156, 227, 197, 0.42) 100%);
+      box-shadow: 0 0 8px rgba(156, 227, 197, 0.35);
+    }
+
+    /* =====================================================================
        MAIN HERO ACTION CARD
        ===================================================================== */
     .hero-card {
@@ -570,6 +906,26 @@
       color: var(--pastel-green);
       background: rgba(156, 227, 197, 0.11);
       border-color: rgba(156, 227, 197, 0.28);
+    }
+
+    .source-tag.live-trip {
+      color: var(--pastel-green);
+      background: rgba(156, 227, 197, 0.16);
+      border-color: rgba(156, 227, 197, 0.42);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .source-tag.delay-tag {
+      color: var(--pastel-coral);
+      background: rgba(242, 167, 160, 0.14);
+      border-color: rgba(242, 167, 160, 0.34);
+    }
+
+    .hero-card.trip-locked {
+      border-color: rgba(156, 227, 197, 0.28);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52), 0 0 28px rgba(156, 227, 197, 0.08), inset 0 1px 0 rgba(156, 227, 197, 0.22);
     }
 
     .hero-action {
@@ -809,6 +1165,164 @@
     }
 
     /* =====================================================================
+       LIVE JOURNEY LOCK & DELAY / MISSED CONTROL PANEL
+       ===================================================================== */
+    .trip-cta-row {
+      display: flex;
+      gap: 9px;
+      margin-top: 2px;
+    }
+
+    .trip-btn {
+      flex: 1;
+      border-radius: 15px;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .trip-btn:active {
+      transform: scale(0.96);
+    }
+
+    .trip-btn-start {
+      background: linear-gradient(135deg, rgba(156, 227, 197, 0.22) 0%, rgba(156, 227, 197, 0.09) 100%);
+      border: 1px solid rgba(156, 227, 197, 0.38);
+      color: var(--pastel-green);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 20px rgba(0, 0, 0, 0.26);
+    }
+
+    .trip-btn-delay {
+      background: rgba(245, 223, 141, 0.12);
+      border: 1px solid rgba(245, 223, 141, 0.34);
+      color: var(--pastel-yellow);
+    }
+
+    .trip-btn-delay.open {
+      background: rgba(245, 223, 141, 0.22);
+      border-color: rgba(245, 223, 141, 0.56);
+    }
+
+    .trip-btn-stop {
+      flex: 0 0 auto;
+      padding: 11px 15px;
+      background: rgba(242, 167, 160, 0.1);
+      border: 1px solid rgba(242, 167, 160, 0.3);
+      color: var(--pastel-coral);
+    }
+
+    .delay-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 11px;
+      padding: 13px;
+      border-radius: 18px;
+      background: rgba(8, 12, 19, 0.56);
+      border: 1px solid rgba(245, 223, 141, 0.22);
+      animation: fadeSlideIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .delay-drawer.open {
+      display: flex;
+    }
+
+    .delay-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .delay-drawer-sub {
+      font-size: 11.2px;
+      color: var(--text-secondary);
+      line-height: 1.38;
+    }
+
+    .delay-quick-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .delay-quick-btn {
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.055);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .delay-quick-btn:active {
+      transform: scale(0.95);
+    }
+
+    .delay-quick-btn.selected {
+      background: rgba(245, 223, 141, 0.18);
+      border-color: rgba(245, 223, 141, 0.45);
+      color: var(--pastel-yellow);
+    }
+
+    .delay-custom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .delay-apply-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .delay-apply-btn {
+      border: 1px solid rgba(156, 227, 197, 0.4);
+      background: rgba(156, 227, 197, 0.16);
+      color: var(--pastel-green);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .delay-skip-btn {
+      border: 1px solid rgba(242, 167, 160, 0.38);
+      background: rgba(242, 167, 160, 0.13);
+      color: var(--pastel-coral);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .delay-apply-btn:active, .delay-skip-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* =====================================================================
        VERTICAL ROUTE TIMELINE CARD
        ===================================================================== */
     .timeline-card {
@@ -922,6 +1436,45 @@
     .t-step.active-step .t-icon-box.metro {
       box-shadow: 0 0 18px rgba(156, 227, 197, 0.26);
       border-color: rgba(156, 227, 197, 0.5);
+    }
+
+    /* Live locked journey step states */
+    .t-step.step-done {
+      opacity: 0.46;
+      transition: opacity 0.3s ease;
+    }
+
+    .t-step.step-current {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(156, 227, 197, 0.28);
+      border-radius: 16px;
+      padding: 10px 10px 12px;
+      margin: -4px -10px 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .t-done-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(156, 227, 197, 0.2);
+      color: var(--pastel-green);
+      font-size: 10px;
+      font-weight: 800;
+      margin-left: 4px;
+    }
+
+    .t-live-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(156, 227, 197, 0.18);
+      color: var(--pastel-green);
+      border: 1px solid rgba(156, 227, 197, 0.35);
     }
 
     .t-content {
@@ -1398,6 +1951,17 @@
           <feFuncA type="linear" slope="0.21" />
         </feComponentTransfer>
       </filter>
+      <filter id="goo-liquid-mint" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="5.0" result="blur" />
+        <feColorMatrix in="blur" mode="matrix"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  0 0 0 20 -9" result="goo" />
+        <feComponentTransfer in="goo" result="translucentGoo">
+          <feFuncA type="linear" slope="0.20" />
+        </feComponentTransfer>
+      </filter>
     </defs>
   </svg>
 
@@ -1482,6 +2046,42 @@
       </div>
     </section>
 
+    <!-- "Şu An Buradayım" Mid-Route Location & BursaRay Station Picker -->
+    <section class="location-strip-wrap" id="locationStripWrap">
+      <div class="loc-bar liquid-glass">
+        <div class="loc-header">
+          <span>Şu an neredesin?</span>
+          <span class="loc-header-accent" id="locActiveHint">Tam rota</span>
+        </div>
+        <div class="loc-scroll" id="locationScroll">
+          <div class="loc-gooey-track" id="locGooeyTrack">
+            <div class="gooey-liquid-layer goo-sm" aria-hidden="true">
+              <div class="gooey-blob blob-main" id="locBlobMain"></div>
+              <div class="gooey-blob blob-bridge" id="locBlobBridge"></div>
+              <div class="gooey-blob blob-drop" id="locBlobDrop"></div>
+            </div>
+            <div class="gooey-specular-cap cap-sm" id="locSpecCap" aria-hidden="true"></div>
+            <div class="loc-btn-group" id="locBtnGroup"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact BursaRay Station Summary Bar (opens mini bottom sheet) -->
+      <div class="station-trigger-bar liquid-glass" id="stationTriggerBar" role="button" tabindex="0">
+        <div class="st-trigger-left">
+          <span class="live-dot" style="flex-shrink:0;"></span>
+          <div class="st-trigger-info">
+            <span class="st-trigger-name" id="stationTriggerName">Bursaspor / Acemler</span>
+            <span class="st-trigger-sub tabular" id="stationTriggerSub">24 dk kaldı · 12 durak</span>
+          </div>
+        </div>
+        <span class="st-trigger-btn">
+          Durak Seç
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </span>
+      </div>
+    </section>
+
     <!-- Main Hero Action Card -->
     <section class="hero-card liquid-glass" id="heroCard">
       <div class="hero-top">
@@ -1489,6 +2089,7 @@
           <div class="hero-kicker-row">
             <span class="hero-label" id="heroLabel">Evden Çıkış</span>
             <span class="source-tag" id="sourceTag">Moovit Sıklık Bazlı</span>
+            <span class="source-tag delay-tag" id="delayBadge" style="display:none;">+0 dk</span>
           </div>
           <div class="hero-action tabular" id="heroAction">-- dk içinde çık</div>
           <div class="hero-sub" id="heroSub">Bilgi Sk. 2 durağına 5 dk yürüyüş</div>
@@ -1526,7 +2127,7 @@
       </div>
 
       <!-- Upcoming Departure Chips -->
-      <div class="chips-block">
+      <div class="chips-block" id="chipsBlock">
         <div class="chips-label">
           <span id="chipsTitle">Yaklaşan Seferler</span>
           <span style="font-weight:500;color:var(--text-muted);">Dokunarak seç</span>
@@ -1541,6 +2142,52 @@
             <div class="gooey-specular-cap cap-gold" id="depSpecCap" aria-hidden="true"></div>
             <div class="chips-btn-group" id="chipsBtnGroup"></div>
           </div>
+        </div>
+      </div>
+
+      <!-- Live Journey Lock CTA / Active Trip Controls -->
+      <div class="trip-cta-row" id="tripStartRow">
+        <button class="trip-btn trip-btn-start" id="startTripBtn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+          Yola Çıktım — Bu Seferi Kilitle
+        </button>
+      </div>
+
+      <div class="trip-cta-row" id="tripActiveRow" style="display:none;">
+        <button class="trip-btn trip-btn-delay" id="toggleDelayBtn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          Gecikme / Kaçırdım
+        </button>
+        <button class="trip-btn trip-btn-stop" id="stopTripBtn" type="button">
+          Bitir
+        </button>
+      </div>
+
+      <!-- Inline Smart Delay & Missed Vehicle Re-chaining Panel -->
+      <div class="delay-drawer" id="delayDrawer">
+        <div class="delay-drawer-head">
+          <span>Geç Bindim / Aktarma Güncelle</span>
+          <span style="font-size:11px;color:var(--pastel-yellow);" id="delayTargetStepLabel">Kalan rota yeniden hesaplanır</span>
+        </div>
+        <div class="delay-drawer-sub">
+          Kaç dakika geç bindiğini seç; sonraki metro veya ringi kaçırıyorsan UniRota kalan aktarmaları otomatik sıradaki sefere bağlar.
+        </div>
+        <div class="delay-quick-row">
+          <button class="delay-quick-btn" data-qdelay="2" type="button">+2 dk</button>
+          <button class="delay-quick-btn selected" data-qdelay="5" type="button">+5 dk</button>
+          <button class="delay-quick-btn" data-qdelay="10" type="button">+10 dk</button>
+        </div>
+        <div class="delay-custom-row">
+          <span style="font-size:12px;font-weight:600;color:var(--text-secondary);">Özel gecikme süresi</span>
+          <div class="stepper-ctrl">
+            <button class="step-btn" id="delayMinusBtn" type="button">−</button>
+            <span class="step-val tabular" id="delayInputVal">+5 dk</span>
+            <button class="step-btn" id="delayPlusBtn" type="button">+</button>
+          </div>
+        </div>
+        <div class="delay-apply-row">
+          <button class="delay-apply-btn" id="applyDelayBtn" type="button">Gecikmeyi Uygula</button>
+          <button class="delay-skip-btn" id="skipVehicleBtn" type="button">Sıradaki Araca Geç</button>
         </div>
       </div>
     </section>
@@ -1577,6 +2224,19 @@
       </div>
     </div>
     <div class="sheet-body" id="settingsBody"></div>
+  </aside>
+
+  <!-- Mini Liquid Glass BursaRay Hat 2 Station Selector Sheet -->
+  <aside class="settings-sheet metro-sheet" id="metroSheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div>
+        <div class="sheet-title">BursaRay Hat 2 Durakları</div>
+        <div class="metro-sheet-sub" id="metroSheetSub">Demirtaşpaşa → Üniversite · Duraklar arası 2 dk</div>
+      </div>
+      <button class="sheet-close" id="closeMetroSheetBtn" aria-label="Kapat" type="button">&times;</button>
+    </div>
+    <div class="metro-sheet-body" id="metroSheetBody"></div>
   </aside>
 
   <div class="toast-pill" id="toastPill">Kaydedildi</div>
@@ -1742,9 +2402,9 @@
     };
 
     /*************************************************************************
-     * 2. REAL MOOVIT BURULAŞ SCHEDULE DATA & PERSISTENCE (v5)
+     * 2. REAL MOOVIT BURULAŞ EXACT STOP-LEVEL SCHEDULES & PERSISTENCE (v6)
      *************************************************************************/
-    const STORAGE_KEY = 'bursa_rota_state_v5';
+    const STORAGE_KEY = 'bursa_rota_state_v6';
 
     function safeNum(val, fallback) {
       const n = Number(val);
@@ -1777,27 +2437,56 @@
         walkHeykelTransfer: 1,
         heykelToBilgi1Ride: 15
       },
-      // Pre-calculated Moovit terminal-to-stop passage offsets (minutes)
+      // Fine-tuning adjustments (± minutes) on top of exact stop-level Moovit schedules (default 0)
       offsets: {
-        S1_gidis: 17,
-        '3I_gidis': 7,
-        '15A_gidis': 6,
-        '3C_gidis': 14,
-        '35R_donus': 10,
-        '4G_donus': 10,
-        '15A_kent': 17,
-        '15A_heykel': 23,
-        '3C_heykel': 20,
-        '3I_kent': 15,
-        '3I_heykel': 21,
-        S2_kent: 12,
-        S2_heykel: 18
+        S1_gidis: 0,
+        '3I_gidis': 0,
+        '15A_gidis': 0,
+        '3C_gidis': 0,
+        '35R_donus': 0,
+        '4G_donus': 0,
+        '15A_kent': 0,
+        '15A_heykel': 0,
+        '3C_heykel': 0,
+        '3I_kent': 0,
+        '3I_heykel': 0,
+        S2_kent: 0,
+        S2_heykel: 0
       },
       exactTables: {
-        // Verified Moovit weekday U.Ü. Kütüphanesi 1 departures (offset 0 dk)
+        // Verified Moovit weekday U.Ü. Kütüphanesi 1 departures
         E12: '06:41, 07:46, 08:46, 09:16, 09:56, 10:46, 11:46, 12:41, 13:46, 14:46, 17:06, 18:31, 19:51, 21:31, 22:31',
         E13: '06:46, 07:16, 08:16, 09:01, 09:31, 10:16, 11:16, 12:16, 13:16, 14:16, 15:16, 15:46, 16:31, 17:51, 19:11, 20:31'
       }
+    };
+
+    // 100% Verified Weekday Exact Stop-Level Passage Schedules (14/14 Tables)
+    const EXACT_STOP_SCHEDULES = {
+      // --- 1.1 Bilgi Sk. 2 (Okula Gidiş) ---
+      S1_gidis_mon: '06:33, 06:43, 06:55, 07:07, 07:17, 07:25, 07:35, 07:45, 07:55, 08:05, 08:15, 08:25, 08:35, 08:45, 08:55, 09:05, 09:18, 09:31, 09:43, 09:54, 10:05, 10:14, 10:26, 10:37, 10:49, 11:00, 11:12, 11:24, 11:35, 11:47, 11:57, 12:07, 12:17, 12:27, 12:37, 12:47, 12:57, 13:07, 13:17, 13:27, 13:37, 13:47, 13:57, 14:07, 14:17, 14:27, 14:37, 14:47, 14:57, 15:08, 15:20, 15:30, 15:40, 15:50, 16:00, 16:10, 16:20, 16:27, 16:35, 16:45, 16:55, 17:05, 17:12, 17:20, 17:30, 17:40, 17:47, 17:55, 18:05, 18:16, 18:27, 18:38, 18:49, 19:00, 19:11, 19:22, 19:35, 19:47, 19:59, 20:09, 20:18, 20:31, 20:45, 21:00, 21:15, 21:30, 21:45, 22:05, 22:24, 22:44, 23:04, 23:24, 23:44, 00:04',
+      S1_gidis:     '06:33, 06:50, 06:55, 07:07, 07:17, 07:25, 07:35, 07:45, 07:55, 08:05, 08:15, 08:25, 08:35, 08:45, 08:55, 09:05, 09:18, 09:31, 09:43, 09:54, 10:05, 10:14, 10:26, 10:37, 10:49, 11:00, 11:12, 11:24, 11:35, 11:47, 11:57, 12:07, 12:17, 12:27, 12:37, 12:47, 12:57, 13:07, 13:17, 13:27, 13:37, 13:47, 13:57, 14:07, 14:17, 14:27, 14:37, 14:47, 14:57, 15:08, 15:20, 15:30, 15:40, 15:50, 16:00, 16:10, 16:20, 16:27, 16:35, 16:45, 16:55, 17:05, 17:12, 17:20, 17:30, 17:40, 17:47, 17:55, 18:05, 18:16, 18:27, 18:38, 18:49, 19:00, 19:11, 19:22, 19:35, 19:47, 19:59, 20:09, 20:18, 20:31, 20:45, 21:00, 21:15, 21:30, 21:45, 22:05, 22:24, 22:44, 23:04, 23:24, 23:44, 00:04',
+      '3İ_gidis':   '06:45, 07:07, 07:22, 07:37, 07:52, 08:07, 08:22, 08:42, 09:02, 09:22, 09:42, 10:02, 10:21, 10:41, 11:01, 11:21, 11:41, 12:01, 12:21, 12:41, 13:01, 13:21, 13:41, 14:01, 14:21, 14:41, 15:01, 15:22, 15:42, 16:02, 16:22, 16:42, 17:02, 17:22, 17:42, 18:02, 18:22, 18:42, 19:02, 19:22, 19:42, 20:02, 20:20, 20:40, 21:00, 21:20, 21:50, 22:20, 22:50, 23:20',
+      '15A_gidis':  '06:51, 07:08, 07:24, 07:40, 07:58, 08:14, 08:30, 08:46, 09:02, 09:21, 09:38, 09:56, 10:13, 10:31, 10:49, 11:06, 11:23, 11:41, 12:01, 12:19, 12:36, 12:53, 13:12, 13:29, 13:46, 14:04, 14:28, 14:52, 15:13, 15:34, 15:55, 16:16, 16:36, 16:57, 17:26, 17:51, 18:12, 18:36, 19:00, 19:25, 19:52, 20:16, 20:39, 20:52, 21:04, 21:28, 22:08',
+      '3C_gidis':   '06:40, 06:50, 07:06, 07:23, 07:33, 07:43, 07:58, 08:13, 08:33, 08:53, 09:13, 09:33, 09:53, 10:07, 10:21, 10:41, 11:01, 11:21, 11:41, 12:01, 12:21, 12:41, 13:01, 13:21, 13:41, 14:01, 14:21, 14:41, 15:01, 15:23, 15:43, 16:03, 16:23, 16:43, 17:03, 17:28, 17:43, 18:03, 18:23, 18:43, 19:13, 19:43, 20:10, 20:50, 21:30, 22:09, 23:09',
+
+      // --- 1.2 Uludağ Üniversitesi İç Peron 2 (Gidiş Kampüs Ringi) ---
+      '35R_gidis':  '06:40, 07:00, 07:20, 07:40, 08:00, 08:20, 08:40, 09:10, 09:20, 09:30, 09:40, 09:50, 10:10, 10:20, 10:30, 10:40, 10:50, 11:10, 11:20, 11:30, 11:40, 11:50, 12:10, 12:20, 12:30, 12:40, 12:50, 13:10, 13:20, 13:30, 13:40, 13:50, 14:10, 14:20, 14:30, 14:40, 14:50, 15:10, 15:20, 15:30, 15:38, 15:46, 15:54, 16:02, 16:10, 16:18, 16:26, 16:34, 16:42, 16:50, 16:58, 17:06, 17:14, 17:22, 17:30, 17:38, 17:46, 17:54, 18:02, 18:10, 18:18, 18:26, 18:34, 18:42, 18:50, 19:00, 19:10, 19:20, 19:30, 19:40, 19:50, 20:00, 20:10, 20:20, 20:30, 20:40, 20:50, 21:00, 21:10, 21:20, 21:30, 21:40, 21:50, 22:00, 22:10, 22:20, 22:30, 22:40, 22:50, 23:00, 23:10, 23:30, 23:40',
+      '4G_gidis':   '06:40, 06:52, 07:04, 07:16, 07:28, 07:40, 07:55, 08:12, 08:27, 08:42, 08:57, 09:13, 09:28, 09:43, 09:58, 10:13, 10:28, 10:44, 11:02, 11:19, 11:35, 11:52, 12:01, 12:17, 12:26, 12:43, 12:59, 13:16, 13:25, 13:41, 13:58, 14:15, 14:23, 14:41, 14:57, 15:14, 15:32, 15:41, 15:57, 16:12, 16:28, 16:43, 16:58, 17:13, 17:29, 17:44, 17:59, 18:14, 18:30, 18:45, 19:00, 19:15, 19:30, 19:45, 20:00, 20:15, 20:30, 20:45, 21:00, 21:15, 21:30, 21:45, 22:00, 22:20, 22:40, 23:00, 23:13, 23:32',
+
+      // --- 2.1 U.Ü. Kütüphanesi 1 (Dönüş Kampüs Ringi) ---
+      '35R_donus':  '06:48, 07:11, 07:31, 07:51, 08:11, 08:31, 08:51, 09:21, 09:31, 09:41, 09:51, 10:01, 10:19, 10:29, 10:39, 10:49, 10:59, 11:19, 11:29, 11:39, 11:49, 11:59, 12:19, 12:29, 12:39, 12:49, 12:59, 13:19, 13:29, 13:39, 13:49, 13:59, 14:19, 14:29, 14:39, 14:49, 14:59, 15:21, 15:31, 15:41, 15:49, 15:57, 16:05, 16:13, 16:21, 16:29, 16:37, 16:45, 16:53, 17:01, 17:09, 17:17, 17:25, 17:33, 17:41, 17:49, 17:57, 18:05, 18:13, 18:21, 18:29, 18:37, 18:45, 18:53, 19:01, 19:11, 19:21, 19:31, 19:41, 19:51, 20:00, 20:08, 20:18, 20:28, 20:38, 20:48, 20:58, 21:08, 21:18, 21:28, 21:38, 21:48, 21:58, 22:07, 22:17, 22:27, 22:37, 22:47, 22:57, 23:07, 23:17, 23:37, 23:47',
+      '4G_donus':   '07:15, 07:27, 07:45, 07:57, 08:09, 08:21, 08:36, 08:53, 09:08, 09:23, 09:38, 09:54, 10:09, 10:24, 10:39, 10:47, 11:02, 11:18, 11:36, 11:53, 12:09, 12:26, 12:35, 12:51, 13:00, 13:17, 13:33, 13:50, 13:59, 14:15, 14:32, 14:49, 14:57, 15:15, 15:31, 15:55, 16:13, 16:22, 16:38, 16:53, 17:09, 17:24, 17:39, 17:54, 18:10, 18:25, 18:40, 18:55, 19:11, 19:26, 19:41, 19:56, 20:11, 20:26, 20:32, 20:47, 21:02, 21:17, 21:32, 21:47, 22:02, 22:17, 22:29, 22:49, 23:09, 23:29, 23:42, 00:01',
+
+      // --- 2.2 Kent Meydanı 2 (Metro Dönüş Aktarması) ---
+      '3İ_donus_kent':  '06:53, 07:03, 07:23, 07:39, 07:57, 08:17, 08:37, 08:57, 09:17, 09:37, 09:57, 10:14, 10:34, 10:54, 11:14, 11:34, 11:54, 12:14, 12:34, 12:54, 13:14, 13:34, 13:54, 14:14, 14:34, 14:54, 15:17, 15:37, 15:57, 16:17, 16:37, 16:57, 17:17, 17:37, 17:57, 18:17, 18:37, 18:57, 19:17, 19:37, 19:57, 20:13, 20:43, 21:13, 21:43, 22:12, 22:27, 22:42, 23:12, 23:42',
+      '15A_donus_kent': '06:53, 07:12, 07:30, 07:56, 08:12, 08:28, 08:44, 09:02, 09:19, 09:36, 09:54, 10:09, 10:26, 10:43, 11:01, 11:18, 11:36, 11:54, 12:11, 12:28, 12:46, 13:06, 13:24, 13:41, 13:58, 14:19, 14:40, 15:01, 15:25, 15:46, 16:10, 16:31, 16:52, 17:13, 17:37, 18:01, 18:26, 18:54, 19:19, 19:43, 20:03, 20:23, 20:48, 21:01, 21:14, 21:37, 22:17',
+      'S2_donus_kent':  '06:42, 06:54, 07:09, 07:22, 07:32, 07:42, 07:52, 08:02, 08:12, 08:22, 08:32, 08:42, 08:52, 09:04, 09:16, 09:28, 09:40, 09:52, 10:04, 10:14, 10:25, 10:37, 10:49, 11:01, 11:13, 11:25, 11:37, 11:49, 11:59, 12:07, 12:15, 12:23, 12:31, 12:39, 12:47, 12:55, 13:03, 13:11, 13:19, 13:27, 13:35, 13:43, 13:51, 13:59, 14:07, 14:15, 14:23, 14:31, 14:39, 14:47, 14:55, 15:03, 15:13, 15:22, 15:30, 15:38, 15:46, 15:54, 16:02, 16:10, 16:18, 16:26, 16:34, 16:43, 16:51, 16:58, 17:04, 17:11, 17:17, 17:24, 17:31, 17:38, 17:45, 17:52, 17:59, 18:07, 18:14, 18:22, 18:30, 18:38, 18:46, 18:54, 19:03, 19:12, 19:22, 19:32, 19:42, 19:52, 20:02, 20:10, 20:17, 20:29, 20:41, 20:53, 21:05, 21:17, 21:29, 21:42, 21:57, 22:11, 22:26, 22:41, 22:56, 23:11, 23:36, 00:06',
+
+      // --- 2.3 T1-Heykel (E13 Heykel Aktarması) ---
+      '3C_donus_heykel':  '07:01, 07:20, 07:40, 07:55, 08:15, 08:30, 08:45, 09:00, 09:20, 09:35, 09:55, 10:13, 10:32, 10:52, 11:12, 11:32, 11:52, 12:12, 12:32, 12:52, 13:12, 13:32, 13:52, 14:12, 14:32, 14:52, 15:14, 15:35, 15:55, 16:15, 16:35, 16:55, 17:15, 17:35, 17:55, 18:15, 18:40, 18:55, 19:20, 19:50, 20:16, 20:46, 21:16, 21:46, 22:14, 22:44, 23:29',
+      '3İ_donus_heykel':  '06:57, 07:09, 07:28, 07:44, 08:02, 08:22, 08:42, 09:02, 09:22, 09:42, 10:02, 10:19, 10:39, 10:59, 11:19, 11:39, 11:59, 12:19, 12:39, 12:59, 13:19, 13:39, 13:59, 14:19, 14:39, 14:59, 15:22, 15:42, 16:02, 16:22, 16:42, 17:02, 17:22, 17:42, 18:02, 18:22, 18:42, 19:02, 19:22, 19:42, 20:02, 20:17, 20:47, 21:17, 21:47, 22:16, 22:31, 22:46, 23:16, 23:46',
+      '15A_donus_heykel': '06:58, 07:18, 07:36, 08:02, 08:18, 08:34, 08:50, 09:08, 09:25, 09:42, 10:00, 10:14, 10:31, 10:48, 11:06, 11:23, 11:41, 11:59, 12:16, 12:33, 12:51, 13:11, 13:29, 13:46, 14:03, 14:24, 14:45, 15:07, 15:31, 15:52, 16:16, 16:37, 16:58, 17:19, 17:43, 18:07, 18:32, 19:00, 19:25, 19:49, 20:07, 20:28, 20:53, 21:06, 21:19, 21:42, 22:22',
+      'S2_donus_heykel':  '06:50, 07:03, 07:20, 07:33, 07:43, 07:53, 08:03, 08:13, 08:23, 08:33, 08:43, 08:53, 09:03, 09:15, 09:27, 09:39, 09:51, 10:02, 10:12, 10:22, 10:33, 10:45, 10:57, 11:09, 11:21, 11:33, 11:45, 11:57, 12:07, 12:15, 12:23, 12:31, 12:39, 12:47, 12:55, 13:03, 13:11, 13:19, 13:27, 13:35, 13:43, 13:51, 13:59, 14:07, 14:15, 14:23, 14:31, 14:39, 14:47, 14:55, 15:04, 15:13, 15:23, 15:33, 15:41, 15:49, 15:57, 16:05, 16:13, 16:21, 16:29, 16:37, 16:45, 16:54, 17:02, 17:09, 17:15, 17:22, 17:28, 17:35, 17:42, 17:49, 17:56, 18:03, 18:10, 18:18, 18:25, 18:33, 18:41, 18:49, 18:57, 19:05, 19:14, 19:23, 19:33, 19:43, 19:53, 20:02, 20:10, 20:18, 20:25, 20:37, 20:49, 21:01, 21:13, 21:25, 21:37, 21:50, 22:05, 22:19, 22:33, 22:48, 23:03, 23:18, 23:43, 00:13'
     };
 
     const DEFAULT_STATE = {
@@ -1806,8 +2495,58 @@
       calcMode: 'now',      // 'now' | 'target'
       targetTime: '09:00',
       selectedDepIndex: 0,
+      startLocation: 'start', // 'start' | 'stop1' | 'metro_st' | 'metro_in' | 'post_metro'
+      metroStationId: 'acemler', // Default station when picking "Metroda"
+      activeTrip: null,       // Locked live journey snapshot
       settingsTab: 'durations',
       settings: deepCopy(DEFAULT_SETTINGS)
+    };
+
+    // Complete BursaRay Hat 2 station list (Demirtaşpaşa → Uludağ Üniversitesi, 20 stations, fixed 2 dk/stop)
+    const BURSARAY_STATIONS = [
+      { id: 'demirtaspasa', name: 'Demirtaşpaşa / Abdal' },
+      { id: 'sehrekustu',   name: 'Şehreküstü / Ulucami' },
+      { id: 'osmangazi',    name: 'Osmangazi' },
+      { id: 'merinos',      name: 'Merinos' },
+      { id: 'kulturpark',   name: 'Kültürpark' },
+      { id: 'sirameseler',  name: 'Sırameşeler / Kükürtlü' },
+      { id: 'pasaciftligi', name: 'Paşaçiftliği' },
+      { id: 'acemler',      name: 'Bursaspor / Acemler' },
+      { id: 'odunluk',      name: 'Odunluk' },
+      { id: 'nilufer',      name: 'Nilüfer' },
+      { id: 'fsm',          name: 'Fatih Sultan Mehmet' },
+      { id: 'besevler',     name: 'Beşevler / Barış' },
+      { id: 'ataevler',     name: 'Ataevler / 23 Nisan' },
+      { id: 'ksanayi',      name: 'Küçük Sanayi' },
+      { id: 'altinsehir',   name: 'Altınşehir' },
+      { id: 'ertugrul',     name: 'Ertuğrul' },
+      { id: 'ozluce',       name: 'Özlüce / 29 Ekim' },
+      { id: 'yuzuncuyil',   name: 'Yüzüncüyıl' },
+      { id: 'batikent',     name: 'Batıkent / 19 Mayıs' },
+      { id: 'universite',   name: 'Uludağ Üniversitesi' }
+    ];
+
+    const METRO_MIN_PER_STOP = 2;
+    const METRO_DEST_INDEX = {
+      gidis: BURSARAY_STATIONS.length - 1, // Uludağ Üniversitesi (19)
+      donus: 2                              // Osmangazi (2)
+    };
+
+    const LOCATION_OPTIONS = {
+      gidis: [
+        { id: 'start',      label: 'Ev',              hint: 'Tam rota' },
+        { id: 'stop1',      label: 'Bilgi Sk. 2',     hint: 'Durakta bekliyorum' },
+        { id: 'metro_st',   label: 'Demirtaşpaşa M2', hint: 'Metro peronundayım' },
+        { id: 'metro_in',   label: 'Metroda',         hint: 'İstasyon seçin' },
+        { id: 'post_metro', label: 'Üni M2',          hint: 'Ring aktarmasındayım' }
+      ],
+      donus: [
+        { id: 'start',      label: 'Bölüm',           hint: 'Tam rota' },
+        { id: 'stop1',      label: 'Kütüphane 1',     hint: 'Durakta bekliyorum' },
+        { id: 'metro_st',   label: 'Üni M2',          hint: 'Metro peronundayım' },
+        { id: 'metro_in',   label: 'Metroda',         hint: 'İstasyon seçin' },
+        { id: 'post_metro', label: 'Kent M. / Heykel', hint: 'Son otobüs aktarması' }
+      ]
     };
 
     function sanitizeNumericMap(rawMap, defaults) {
@@ -1830,6 +2569,9 @@
           calcMode: parsed.calcMode === 'target' ? 'target' : 'now',
           targetTime: typeof parsed.targetTime === 'string' && /^\d{1,2}:\d{2}$/.test(parsed.targetTime) ? parsed.targetTime : '09:00',
           selectedDepIndex: Math.max(0, Math.floor(safeNum(parsed.selectedDepIndex, 0))),
+          startLocation: ['start', 'stop1', 'metro_st', 'metro_in', 'post_metro'].includes(parsed.startLocation) ? parsed.startLocation : 'start',
+          metroStationId: typeof parsed.metroStationId === 'string' && BURSARAY_STATIONS.some(s => s.id === parsed.metroStationId) ? parsed.metroStationId : 'acemler',
+          activeTrip: parsed.activeTrip && Array.isArray(parsed.activeTrip.steps) && parsed.activeTrip.steps.length > 0 ? parsed.activeTrip : null,
           settingsTab: ['durations', 'offsets', 'tables'].includes(parsed.settingsTab) ? parsed.settingsTab : 'durations',
           settings: {
             durations: sanitizeNumericMap(parsed.settings && parsed.settings.durations, DEFAULT_SETTINGS.durations),
@@ -1858,21 +2600,24 @@
     }
 
     /*************************************************************************
-     * 3. SCHEDULE GENERATORS (MOOVIT EXACT + FREQUENCY MODELS)
+     * 3. TIME UTILITIES & BURULAŞ SCHEDULE ENGINE
      *************************************************************************/
     function toMin(hhmm) {
       if (typeof hhmm !== 'string') return 0;
-      const trimmed = hhmm.trim();
-      if (!/^\d{1,2}:\d{2}$/.test(trimmed)) return 0;
-      const parts = trimmed.split(':').map(Number);
-      const h = parts[0];
-      const m = parts[1];
+      const parts = hhmm.trim().split(':');
+      if (parts.length < 2) return 0;
+      const h = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10);
       if (!Number.isFinite(h) || !Number.isFinite(m)) return 0;
       return h * 60 + m;
     }
 
+    function getNowMinutes() {
+      const now = new Date();
+      return now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+    }
+
     function fmtMin(totalMin) {
-      if (!Number.isFinite(totalMin)) return '--:--';
       const norm = ((Math.round(totalMin) % 1440) + 1440) % 1440;
       const h = Math.floor(norm / 60);
       const m = norm % 60;
@@ -1880,223 +2625,367 @@
     }
 
     function fmtMinWithDay(totalMin) {
-      if (!Number.isFinite(totalMin)) return '--:--';
-      const base = fmtMin(totalMin);
-      return totalMin >= 1440 ? `${base} +1g` : base;
+      return totalMin >= 1440 ? `${fmtMin(totalMin)} (Yrn)` : fmtMin(totalMin);
     }
 
-    function fmtDur(min) {
-      if (!Number.isFinite(min)) return '0 dk';
-      const m = Math.max(0, Math.round(min));
+    function fmtDur(mins) {
+      const m = Math.max(0, Math.round(mins));
       if (m < 60) return `${m} dk`;
       const h = Math.floor(m / 60);
-      const r = m % 60;
-      return r === 0 ? `${h} sa` : `${h} sa ${r} dk`;
+      const rem = m % 60;
+      return rem > 0 ? `${h} sa ${rem} dk` : `${h} sa`;
     }
 
-    function getNowMinutes() {
-      const d = new Date();
-      return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
-    }
-
-    function parseCommaTimes(str) {
-      return (str || '')
-        .split(',')
-        .map(s => s.trim())
-        .filter(s => /^\d{1,2}:\d{2}$/.test(s))
-        .map(toMin)
-        .sort((a, b) => a - b);
-    }
-
-    function buildRange(startStr, endStr, stepMin, offsetMin = 0) {
-      const list = [];
-      const start = toMin(startStr) + offsetMin;
-      const end = toMin(endStr) + offsetMin;
-      for (let t = start; t <= end; t += stepMin) list.push(t);
-      return list;
-    }
-
-    function buildPeakRange(startStr, endStr, peakStep, offPeakStep, offsetMin = 0) {
-      const list = [];
-      let t = toMin(startStr);
-      const end = toMin(endStr);
-      while (t <= end) {
-        list.push(t + offsetMin);
-        const isPeak = (t >= 420 && t <= 570) || (t >= 990 && t <= 1170);
-        t += isPeak ? peakStep : offPeakStep;
-      }
-      return list;
-    }
-
-    function getLineDepartures(lineCode, context = 'gidis') {
-      const off = state.settings.offsets;
-
-      // --- OUTBOUND (Bilgi Sk. 2) ---
-      if (lineCode === 'S1' && context === 'gidis') {
-        const delta = safeNum(off.S1_gidis, 17) - 17;
-        const morning = ['06:33', '06:50', '06:55', '07:07', '07:17', '07:25', '07:35']
-          .map(s => ({ time: toMin(s) + delta, exact: true }));
-        const rest = buildPeakRange('07:45', '23:50', 11, 15, delta)
-          .map(t => ({ time: t, exact: false }));
-        return morning.concat(rest);
-      }
-
-      if (lineCode === '3İ' && context === 'gidis') {
-        return buildRange('06:40', '23:15', 20, safeNum(off['3I_gidis'], 7))
-          .map(t => ({ time: t, exact: false }));
-      }
-
-      if (lineCode === '15A' && context === 'gidis') {
-        return buildPeakRange('06:48', '22:05', 17, 23, safeNum(off['15A_gidis'], 6))
-          .map(t => ({ time: t, exact: false }));
-      }
-
-      if (lineCode === '3C' && context === 'gidis') {
-        const o = safeNum(off['3C_gidis'], 14);
-        const early = ['06:30', '06:40', '06:55', '07:10', '07:20']
-          .map(s => ({ time: toMin(s) + o, exact: true }));
-        const rest = buildPeakRange('07:35', '23:00', 17, 27, o)
-          .map(t => ({ time: t, exact: false }));
-        return early.concat(rest);
-      }
-
-      // --- BURSARAY HAT 2 ---
-      if (lineCode === 'M2') {
-        return buildPeakRange('05:32', '24:00', 7, 11, 0)
-          .map(t => ({ time: t, exact: false }));
-      }
-
-      // --- CAMPUS RINGS (35R & 4G) ---
-      if (lineCode === '35R') {
-        if (context === 'donus') {
-          const delta = safeNum(off['35R_donus'], 10) - 10;
-          const morning = ['06:48', '07:11', '07:31', '07:51', '08:11', '08:31', '08:51', '09:21', '09:31']
-            .map(s => ({ time: toMin(s) + delta, exact: true }));
-          const rest = buildPeakRange('09:41', '23:40', 11, 16, delta)
-            .map(t => ({ time: t, exact: false }));
-          return morning.concat(rest);
+    function parseExactTable(str) {
+      if (typeof str !== 'string') return [];
+      const set = new Set();
+      str.split(/[\s,;]+/).forEach(token => {
+        if (/^\d{1,2}:\d{2}$/.test(token.trim())) {
+          set.add(toMin(token.trim()));
         }
-        return buildPeakRange('06:40', '23:40', 11, 16, 0)
-          .map(t => ({ time: t, exact: false }));
-      }
-
-      if (lineCode === '4G') {
-        const o = context === 'donus' ? safeNum(off['4G_donus'], 10) : 0;
-        return buildPeakRange('06:40', '23:32', 13, 16, o)
-          .map(t => ({ time: t, exact: false }));
-      }
-
-      // --- EXACT RETURN EXPRESS LINES (U.Ü. Kütüphanesi 1, offset 0 dk) ---
-      if (lineCode === 'E12') {
-        return parseCommaTimes(state.settings.exactTables.E12)
-          .map(t => ({ time: t, exact: true }));
-      }
-
-      if (lineCode === 'E13') {
-        return parseCommaTimes(state.settings.exactTables.E13)
-          .map(t => ({ time: t, exact: true }));
-      }
-
-      // --- RETURN CITY TRANSFER BUSES (Kent Meydanı 2 / T1-Heykel -> Bilgi Sk. 1) ---
-      if (lineCode === '15A' && (context === 'donus_kent' || context === 'donus_heykel')) {
-        const o = context === 'donus_kent' ? safeNum(off['15A_kent'], 17) : safeNum(off['15A_heykel'], 23);
-        return buildPeakRange('06:40', '22:05', 17, 23, o)
-          .map(t => ({ time: t, exact: false }));
-      }
-
-      if (lineCode === '3C' && context === 'donus_heykel') {
-        const delta = safeNum(off['3C_heykel'], 20) - 20;
-        const early = ['07:01', '07:20', '07:40', '07:55', '08:15', '08:30']
-          .map(s => ({ time: toMin(s) + delta, exact: true }));
-        const rest = buildPeakRange('08:50', '23:15', 17, 27, delta)
-          .map(t => ({ time: t, exact: false }));
-        return early.concat(rest);
-      }
-
-      if (lineCode === '3İ' && (context === 'donus_kent' || context === 'donus_heykel')) {
-        const o = context === 'donus_kent' ? safeNum(off['3I_kent'], 15) : safeNum(off['3I_heykel'], 21);
-        return buildPeakRange('06:40', '23:15', 18, 25, o)
-          .map(t => ({ time: t, exact: false }));
-      }
-
-      if (lineCode === 'S2' && (context === 'donus_kent' || context === 'donus_heykel')) {
-        const o = context === 'donus_kent' ? safeNum(off.S2_kent, 12) : safeNum(off.S2_heykel, 18);
-        return buildPeakRange('06:20', '23:50', 8, 11, o)
-          .map(t => ({ time: t, exact: false }));
-      }
-
-      return [];
+      });
+      return Array.from(set).sort((a, b) => a - b);
     }
 
-    function getMergedDepartures(lineCodes, minTime, count = 6, context = 'gidis') {
-      const all = [];
-      lineCodes.forEach(code => {
-        getLineDepartures(code, context).forEach(entry => {
-          if (Number.isFinite(entry.time)) {
-            all.push({ line: code, time: entry.time, exact: !!entry.exact });
+    function buildFreqTimes(segments, offsetMin = 0) {
+      const times = [];
+      for (const seg of segments) {
+        const start = toMin(seg.start);
+        const end = toMin(seg.end);
+        const freq = Math.max(1, seg.freq);
+        for (let t = start; t <= end; t += freq) {
+          const val = t + offsetMin;
+          if (!times.length || val > times[times.length - 1]) {
+            times.push(val);
           }
-        });
-      });
-      all.sort((a, b) => a.time - b.time);
+        }
+      }
+      return times;
+    }
 
-      const todayUpcoming = all.filter(item => item.time >= minTime);
-      const endedToday = todayUpcoming.length === 0;
-      let upcoming = todayUpcoming.slice(0, count);
+    const LINE_FREQ_PROFILES = {
+      M2: [
+        { start: '06:00', end: '07:00', freq: 10 },
+        { start: '07:07', end: '09:30', freq: 7 },
+        { start: '09:38', end: '16:30', freq: 8 },
+        { start: '16:37', end: '19:30', freq: 7 },
+        { start: '19:40', end: '23:55', freq: 10 }
+      ],
+      S1: [
+        { start: '06:16', end: '09:30', freq: 15 },
+        { start: '09:50', end: '16:00', freq: 20 },
+        { start: '16:15', end: '20:00', freq: 15 },
+        { start: '20:25', end: '23:15', freq: 25 }
+      ],
+      S2: [
+        { start: '06:20', end: '09:30', freq: 15 },
+        { start: '09:50', end: '16:00', freq: 20 },
+        { start: '16:15', end: '20:00', freq: 15 },
+        { start: '20:25', end: '23:15', freq: 25 }
+      ],
+      '3İ': [
+        { start: '06:30', end: '09:30', freq: 18 },
+        { start: '09:52', end: '16:30', freq: 22 },
+        { start: '16:48', end: '20:00', freq: 18 },
+        { start: '20:28', end: '23:00', freq: 28 }
+      ],
+      '15A': [
+        { start: '06:35', end: '09:30', freq: 20 },
+        { start: '09:55', end: '16:30', freq: 25 },
+        { start: '16:50', end: '20:00', freq: 20 },
+        { start: '20:30', end: '22:45', freq: 30 }
+      ],
+      '3C': [
+        { start: '06:25', end: '09:30', freq: 16 },
+        { start: '09:50', end: '16:30', freq: 20 },
+        { start: '16:46', end: '20:00', freq: 16 },
+        { start: '20:25', end: '23:00', freq: 25 }
+      ],
+      '35R': [
+        { start: '06:50', end: '09:30', freq: 8 },
+        { start: '09:40', end: '17:30', freq: 10 },
+        { start: '17:45', end: '22:30', freq: 15 }
+      ],
+      '4G': [
+        { start: '06:55', end: '09:30', freq: 12 },
+        { start: '09:45', end: '17:30', freq: 15 },
+        { start: '17:50', end: '22:30', freq: 20 }
+      ]
+    };
 
-      if (upcoming.length < count && all.length > 0) {
-        const needed = count - upcoming.length;
-        const nextDay = all.slice(0, needed).map(item => ({
+    function getOffsetForLine(line, context) {
+      const off = state.settings.offsets;
+      if (line === 'S1' && context === 'gidis') return safeNum(off.S1_gidis, 0);
+      if (line === '3İ' && context === 'gidis') return safeNum(off['3I_gidis'], 0);
+      if (line === '15A' && context === 'gidis') return safeNum(off['15A_gidis'], 0);
+      if (line === '3C' && context === 'gidis') return safeNum(off['3C_gidis'], 0);
+      if (line === '35R' && context === 'donus') return safeNum(off['35R_donus'], 0);
+      if (line === '4G' && context === 'donus') return safeNum(off['4G_donus'], 0);
+      if (line === '15A' && context === 'donus_kent') return safeNum(off['15A_kent'], 0);
+      if (line === '15A' && context === 'donus_heykel') return safeNum(off['15A_heykel'], 0);
+      if (line === '3C' && context === 'donus_heykel') return safeNum(off['3C_heykel'], 0);
+      if (line === '3İ' && context === 'donus_kent') return safeNum(off['3I_kent'], 0);
+      if (line === '3İ' && context === 'donus_heykel') return safeNum(off['3I_heykel'], 0);
+      if (line === 'S2' && context === 'donus_kent') return safeNum(off.S2_kent, 0);
+      if (line === 'S2' && context === 'donus_heykel') return safeNum(off.S2_heykel, 0);
+      return 0;
+    }
+
+    // Cache parsed exact schedules for fast lookups
+    const _parsedScheduleCache = {};
+    function getCachedExactList(key) {
+      if (!_parsedScheduleCache[key]) {
+        _parsedScheduleCache[key] = parseExactTable(EXACT_STOP_SCHEDULES[key] || '');
+      }
+      return _parsedScheduleCache[key];
+    }
+
+    function getLineDailyTimes(line, context) {
+      // Editable E12 / E13 exact tables
+      if (line === 'E12' || line === 'E13') {
+        const parsed = parseExactTable(state.settings.exactTables[line]);
+        return { times: parsed.length ? parsed : parseExactTable(DEFAULT_SETTINGS.exactTables[line]), exact: true };
+      }
+
+      // Check 14/14 verified exact stop-level schedules
+      let scheduleKey = `${line}_${context}`;
+      if (line === 'S1' && context === 'gidis' && new Date().getDay() === 1) {
+        scheduleKey = 'S1_gidis_mon'; // Monday-specific 06:43 departure
+      }
+      if (EXACT_STOP_SCHEDULES[scheduleKey]) {
+        const baseTimes = getCachedExactList(scheduleKey);
+        const fineTune = getOffsetForLine(line, context);
+        if (fineTune === 0) {
+          return { times: baseTimes, exact: true };
+        }
+        const shifted = baseTimes
+          .map(t => ((t + fineTune) % 1440 + 1440) % 1440)
+          .sort((a, b) => a - b);
+        return { times: shifted, exact: true };
+      }
+
+      // Fallback for BursaRay Hat 2 (M2) frequency profile
+      const profile = LINE_FREQ_PROFILES[line] || LINE_FREQ_PROFILES.M2;
+      const offset = getOffsetForLine(line, context);
+      return { times: buildFreqTimes(profile, offset), exact: false };
+    }
+
+    function getMergedDepartures(lines, afterMin, count = 6, context = 'gidis') {
+      const dayShift = Math.floor(Math.max(0, afterMin) / 1440) * 1440;
+      const modAfter = afterMin - dayShift;
+
+      const todayAll = [];
+      for (const line of lines) {
+        const { times, exact } = getLineDailyTimes(line, context);
+        for (const t of times) {
+          todayAll.push({ line, time: t, exact });
+        }
+      }
+      todayAll.sort((a, b) => a.time - b.time);
+
+      // First morning service (ignoring 00:00-03:59 post-midnight tail buses)
+      const firstMorningItem = todayAll.find(item => item.time >= 240) || todayAll[0];
+      const firstTomorrow = firstMorningItem ? firstMorningItem.time : 400;
+
+      const remainingToday = todayAll.filter(item => item.time >= modAfter);
+      const list = [];
+      for (const item of remainingToday) {
+        if (list.length >= count) break;
+        list.push({
           line: item.line,
-          time: item.time + 1440,
+          time: item.time + dayShift,
           exact: item.exact,
-          isTomorrow: true
-        }));
-        upcoming = upcoming.concat(nextDay);
-      }
-
-      if (upcoming.length === 0) {
-        upcoming.push({ line: lineCodes[0], time: Math.ceil(minTime) + 5, exact: false, isTomorrow: false });
-      }
-
-      return { list: upcoming, endedToday, firstTomorrow: all[0] ? all[0].time : 400 };
-    }
-
-    function getNextSingle(lineCodes, earliestTime, context = 'gidis') {
-      const safeEarliest = safeNum(earliestTime, getNowMinutes());
-      const res = getMergedDepartures(lineCodes, safeEarliest, 1, context);
-      if (res.list && res.list.length > 0 && Number.isFinite(res.list[0].time)) {
-        return res.list[0];
-      }
-      return { line: lineCodes[0], time: safeEarliest + 5, exact: false, isTomorrow: safeEarliest >= 1440 };
-    }
-
-    function getLatestBefore(lineCodes, latestTime, context = 'gidis') {
-      const safeLatest = safeNum(latestTime, 540);
-      const all = [];
-      lineCodes.forEach(code => {
-        getLineDepartures(code, context).forEach(entry => {
-          if (Number.isFinite(entry.time)) {
-            all.push({ line: code, time: entry.time, exact: !!entry.exact });
-          }
+          isTomorrow: dayShift >= 1440
         });
-      });
+      }
+
+      if (list.length < count) {
+        for (const item of todayAll) {
+          if (list.length >= count) break;
+          const absTime = item.time + dayShift + 1440;
+          // Post-midnight tail buses (e.g. 00:04 at 23:50) shouldn't be tagged as "(Yrn)"
+          const isPostMidnightSoon = item.time < 240 && (absTime - afterMin) <= 120;
+          list.push({
+            line: item.line,
+            time: absTime,
+            exact: item.exact,
+            isTomorrow: !isPostMidnightSoon
+          });
+        }
+      }
+
+      // Only mark service ended for today if no buses remain AND next bus is > 2 hours away
+      const endedToday = remainingToday.length === 0 && dayShift === 0 && (!list.length || (list[0].time - afterMin) > 120);
+
+      return { list, endedToday, firstTomorrow };
+    }
+
+    function getNextSingle(lines, afterMin, context = 'gidis') {
+      const res = getMergedDepartures(lines, Math.ceil(afterMin), 1, context);
+      return res.list[0] || { line: lines[0] || 'M2', time: Math.ceil(afterMin) + 10, exact: false, isTomorrow: false };
+    }
+
+    function getLatestBefore(lines, beforeMin, context = 'gidis') {
+      const all = [];
+      for (const line of lines) {
+        const { times, exact } = getLineDailyTimes(line, context);
+        for (const t of times) {
+          all.push({ line, time: t, exact, isTomorrow: false });
+        }
+      }
       all.sort((a, b) => a.time - b.time);
-      const valid = all.filter(item => item.time <= safeLatest);
-      if (valid.length > 0) return valid[valid.length - 1];
-      if (all.length > 0) return all[0];
-      return { line: lineCodes[0], time: Math.max(0, safeLatest), exact: false };
+      let best = all[0] || { line: lines[0] || 'M2', time: 400, exact: false, isTomorrow: false };
+      for (const item of all) {
+        if (item.time <= beforeMin) {
+          best = item;
+        } else {
+          break;
+        }
+      }
+      return best;
     }
 
     /*************************************************************************
-     * 4. EXACT ROUTE COMPUTATION (GIDIŞ & 3 DÖNÜŞ ROTALARI)
+     * 4. EXACT ROUTE COMPUTATION (GIDIŞ & 3 DÖNÜŞ ROTALARI + MID-ROUTE START)
      *************************************************************************/
-    function computeGidis(nowMin, calcMode, targetMin, selectedIdx = 0) {
+    function getValidMetroStation(mode) {
+      const destIdx = METRO_DEST_INDEX[mode];
+      let idx = BURSARAY_STATIONS.findIndex(s => s.id === state.metroStationId);
+      if (idx < 0) idx = 7; // Bursaspor / Acemler fallback
+      if (mode === 'gidis' && idx >= destIdx) idx = destIdx - 1;
+      if (mode === 'donus' && idx <= destIdx) idx = destIdx + 1;
+      state.metroStationId = BURSARAY_STATIONS[idx].id;
+      return { station: BURSARAY_STATIONS[idx], idx };
+    }
+
+    function getRemainingMetroInfo(mode, stationId) {
+      const destIdx = METRO_DEST_INDEX[mode];
+      const idx = BURSARAY_STATIONS.findIndex(s => s.id === stationId);
+      const safeIdx = idx >= 0 ? idx : 7;
+      const stops = mode === 'gidis' ? Math.max(0, destIdx - safeIdx) : Math.max(0, safeIdx - destIdx);
+      return { stops, minutes: stops * METRO_MIN_PER_STOP };
+    }
+
+    function computeGidis(nowMin, calcMode, targetMin, selectedIdx = 0, startLoc = 'start') {
       const d = state.settings.durations;
+      const effLoc = calcMode === 'now' ? startLoc : 'start';
+
+      // --- MID-ROUTE: Already at Demirtaşpaşa Metro ---
+      if (effLoc === 'metro_st') {
+        const depResult = getMergedDepartures(['M2'], Math.ceil(nowMin), 6, 'gidis');
+        const candidates = depResult.list;
+        const safeIdx = Math.min(Math.max(0, selectedIdx), candidates.length - 1);
+        const nextMetro = candidates[safeIdx];
+        const arriveUniMetro = nextMetro.time + d.metroRide;
+        const arrivePeron2 = arriveUniMetro + d.walkMetroToPeron2;
+        const nextRing = getNextSingle(['35R', '4G'], arrivePeron2, 'gidis');
+        const arriveLib2 = nextRing.time + d.campusRingRide;
+        const arriveDept = arriveLib2 + d.walkLibToDept;
+
+        return {
+          primaryVehicle: 'metro',
+          sourceLabel: 'Demirtaşpaşa M2',
+          isExactTable: false,
+          endedToday: depResult.endedToday,
+          firstTomorrow: depResult.firstTomorrow,
+          leaveTime: nextMetro.time,
+          firstBoardTime: nextMetro.time,
+          firstLine: 'M2',
+          firstStopName: 'Demirtaşpaşa Metro',
+          arrivalTime: arriveDept,
+          totalDuration: Math.round(arriveDept - nowMin),
+          candidates,
+          selectedIdx: safeIdx,
+          steps: [
+            { type: 'metro', active: true, tag: 'BursaRay Hat 2', title: 'Demirtaşpaşa → Üniversite', sub: `Peronda bekleme ~${fmtDur(Math.max(0, Math.round(nextMetro.time - nowMin)))}`, clock: fmtMin(nextMetro.time), dur: d.metroRide, startTime: nextMetro.time, endTime: arriveUniMetro, lineGroup: ['M2'], context: 'gidis' },
+            { type: 'walk', title: 'U.Ü. İç Peron 2’ye Yürü', sub: 'Üniversite metro çıkışından', clock: fmtMin(arriveUniMetro), dur: d.walkMetroToPeron2, startTime: arriveUniMetro, endTime: arrivePeron2 },
+            { type: 'bus', tag: nextRing.line, title: 'İç Peron 2 → U.Ü. Kütüphanesi 2', sub: `35R / 4G ring · Bekleme ~${fmtDur(Math.max(0, Math.round(nextRing.time - arrivePeron2)))}`, clock: fmtMin(nextRing.time), dur: d.campusRingRide, startTime: nextRing.time, endTime: arriveLib2, lineGroup: ['35R', '4G'], context: 'gidis' },
+            { type: 'pin', title: 'Bölüm Binasına Varış', sub: 'U.Ü. Kütüphanesi 2’den yürüyüş', clock: fmtMin(arriveDept), dur: d.walkLibToDept, startTime: arriveLib2, endTime: arriveDept }
+          ]
+        };
+      }
+
+      // --- MID-ROUTE: Already ON BursaRay Hat 2 ---
+      if (effLoc === 'metro_in') {
+        const { station: st } = getValidMetroStation('gidis');
+        const remInfo = getRemainingMetroInfo('gidis', st.id);
+        const remMetro = Math.max(METRO_MIN_PER_STOP, remInfo.minutes);
+        const startNow = Math.round(nowMin);
+        const arriveUniMetro = startNow + remMetro;
+        const arrivePeron2 = arriveUniMetro + d.walkMetroToPeron2;
+        const depResult = getMergedDepartures(['35R', '4G'], Math.ceil(arrivePeron2), 6, 'gidis');
+        const candidates = depResult.list;
+        const safeIdx = Math.min(Math.max(0, selectedIdx), candidates.length - 1);
+        const nextRing = candidates[safeIdx];
+        const arriveLib2 = nextRing.time + d.campusRingRide;
+        const arriveDept = arriveLib2 + d.walkLibToDept;
+
+        return {
+          primaryVehicle: 'metro',
+          sourceLabel: `Metroda · ${st.name}`,
+          isExactTable: true,
+          endedToday: false,
+          firstTomorrow: 400,
+          leaveTime: startNow,
+          firstBoardTime: startNow,
+          firstLine: 'M2',
+          firstStopName: `${st.name} İstasyonu`,
+          inTransitNow: true,
+          inTransitText: `BursaRay Hat 2 · ${st.name} → Üniversite (${fmtDur(remMetro)})`,
+          arrivalTime: arriveDept,
+          totalDuration: Math.round(arriveDept - startNow),
+          candidates,
+          selectedIdx: safeIdx,
+          chipsLabel: 'İnince Yetişeceğin Ringler',
+          steps: [
+            { type: 'metro', active: true, tag: 'BursaRay Hat 2', title: `${st.name} → Üniversite`, sub: `Şu an metrodasın · ${remInfo.stops} durak kaldı (2 dk/durak)`, clock: fmtMin(startNow), dur: remMetro, startTime: startNow, endTime: arriveUniMetro, lineGroup: ['M2'], context: 'gidis' },
+            { type: 'walk', title: 'U.Ü. İç Peron 2’ye Yürü', sub: 'Üniversite metro çıkışından', clock: fmtMin(arriveUniMetro), dur: d.walkMetroToPeron2, startTime: arriveUniMetro, endTime: arrivePeron2 },
+            { type: 'bus', tag: nextRing.line, title: 'İç Peron 2 → U.Ü. Kütüphanesi 2', sub: `35R / 4G ring · Bekleme ~${fmtDur(Math.max(0, Math.round(nextRing.time - arrivePeron2)))}`, clock: fmtMin(nextRing.time), dur: d.campusRingRide, startTime: nextRing.time, endTime: arriveLib2, lineGroup: ['35R', '4G'], context: 'gidis' },
+            { type: 'pin', title: 'Bölüm Binasına Varış', sub: 'U.Ü. Kütüphanesi 2’den yürüyüş', clock: fmtMin(arriveDept), dur: d.walkLibToDept, startTime: arriveLib2, endTime: arriveDept }
+          ]
+        };
+      }
+
+      // --- MID-ROUTE: Already at Üniversite Metro Exit ---
+      if (effLoc === 'post_metro') {
+        const depResult = getMergedDepartures(['35R', '4G'], Math.ceil(nowMin + d.walkMetroToPeron2), 6, 'gidis');
+        const candidates = depResult.list;
+        const safeIdx = Math.min(Math.max(0, selectedIdx), candidates.length - 1);
+        const nextRing = candidates[safeIdx];
+        const leaveTime = nextRing.time - d.walkMetroToPeron2;
+        const arriveLib2 = nextRing.time + d.campusRingRide;
+        const arriveDept = arriveLib2 + d.walkLibToDept;
+
+        return {
+          primaryVehicle: 'bus',
+          sourceLabel: 'Üniversite Metro Çıkışı · Birebir',
+          isExactTable: true,
+          endedToday: depResult.endedToday,
+          firstTomorrow: depResult.firstTomorrow,
+          leaveTime,
+          firstBoardTime: nextRing.time,
+          firstLine: nextRing.line,
+          firstStopName: 'U.Ü. İç Peron 2',
+          arrivalTime: arriveDept,
+          totalDuration: Math.round(arriveDept - leaveTime),
+          candidates,
+          selectedIdx: safeIdx,
+          steps: [
+            { type: 'walk', title: 'U.Ü. İç Peron 2’ye Yürü', sub: 'Üniversite metro çıkışından', clock: fmtMin(leaveTime), dur: d.walkMetroToPeron2, startTime: leaveTime, endTime: nextRing.time },
+            { type: 'bus', active: true, tag: nextRing.line, title: 'İç Peron 2 → U.Ü. Kütüphanesi 2', sub: '35R / 4G kampüs ringi (Birebir tarife)', clock: fmtMin(nextRing.time), dur: d.campusRingRide, startTime: nextRing.time, endTime: arriveLib2, lineGroup: ['35R', '4G'], context: 'gidis' },
+            { type: 'pin', title: 'Bölüm Binasına Varış', sub: 'U.Ü. Kütüphanesi 2’den yürüyüş', clock: fmtMin(arriveDept), dur: d.walkLibToDept, startTime: arriveLib2, endTime: arriveDept }
+          ]
+        };
+      }
+
+      // --- FULL ROUTE (Ev) OR AT FIRST STOP (Bilgi Sk. 2) ---
+      const atStop = effLoc === 'stop1';
+      const initialWalk = atStop ? 0 : d.walkHomeToBilgi2;
       const firstLines = ['3İ', 'S1', '15A', '3C'];
 
       let depResult;
       if (calcMode === 'now') {
-        depResult = getMergedDepartures(firstLines, Math.ceil(nowMin + d.walkHomeToBilgi2), 6, 'gidis');
+        depResult = getMergedDepartures(firstLines, Math.ceil(nowMin + initialWalk), 6, 'gidis');
       } else {
         const approxAfterBus = d.busBilgiToTransfer + 2 + 4 + d.metroRide + d.walkMetroToPeron2 + 4 + d.campusRingRide + d.walkLibToDept;
         const idealBus = targetMin - approxAfterBus;
@@ -2107,7 +2996,7 @@
       const candidates = depResult.list;
       const safeIdx = Math.min(Math.max(0, selectedIdx), candidates.length - 1);
       const chosen = candidates[safeIdx];
-      const leaveTime = chosen.time - d.walkHomeToBilgi2;
+      const leaveTime = chosen.time - initialWalk;
 
       const isOrdekli = chosen.line === '3İ' || chosen.line === '3C';
       const transferStop = isOrdekli ? 'Ördekli' : 'T1-Demirtaşpaşa';
@@ -2122,9 +3011,22 @@
       const arriveLib2 = nextRing.time + d.campusRingRide;
       const arriveDept = arriveLib2 + d.walkLibToDept;
 
+      const steps = [];
+      if (!atStop) {
+        steps.push({ type: 'walk', title: 'Bilgi Sk. 2 Durağına Yürü', sub: 'Evden ilk durağa yürüyüş', clock: fmtMin(leaveTime), dur: d.walkHomeToBilgi2, startTime: leaveTime, endTime: chosen.time });
+      }
+      steps.push(
+        { type: 'bus', active: true, tag: chosen.line, title: `Bilgi Sk. 2 → ${transferStop}`, sub: isOrdekli ? 'Ördekli’de in · Demirtaşpaşa’ya 1 dk' : 'T1-Demirtaşpaşa’da in · metroya 3 dk', clock: fmtMin(chosen.time), dur: d.busBilgiToTransfer, startTime: chosen.time, endTime: alightBus, lineGroup: firstLines, context: 'gidis', isFirstGidisBus: true },
+        { type: 'walk', title: `${transferStop} → Demirtaşpaşa Metro`, sub: 'Metro istasyonuna aktarma yürüyüşü', clock: fmtMin(alightBus), dur: transferWalk, startTime: alightBus, endTime: arriveMetroSt },
+        { type: 'metro', tag: 'BursaRay Hat 2', title: 'Demirtaşpaşa → Üniversite', sub: `Bekleme ~${fmtDur(Math.max(0, Math.round(nextMetro.time - arriveMetroSt)))}`, clock: fmtMin(nextMetro.time), dur: d.metroRide, startTime: nextMetro.time, endTime: arriveUniMetro, lineGroup: ['M2'], context: 'gidis' },
+        { type: 'walk', title: 'U.Ü. İç Peron 2’ye Yürü', sub: 'Üniversite metro çıkışından', clock: fmtMin(arriveUniMetro), dur: d.walkMetroToPeron2, startTime: arriveUniMetro, endTime: arrivePeron2 },
+        { type: 'bus', tag: nextRing.line, title: 'İç Peron 2 → U.Ü. Kütüphanesi 2', sub: `35R / 4G ring · Bekleme ~${fmtDur(Math.max(0, Math.round(nextRing.time - arrivePeron2)))}`, clock: fmtMin(nextRing.time), dur: d.campusRingRide, startTime: nextRing.time, endTime: arriveLib2, lineGroup: ['35R', '4G'], context: 'gidis' },
+        { type: 'pin', title: 'Bölüm Binasına Varış', sub: 'U.Ü. Kütüphanesi 2’den yürüyüş', clock: fmtMin(arriveDept), dur: d.walkLibToDept, startTime: arriveLib2, endTime: arriveDept }
+      );
+
       return {
         primaryVehicle: 'bus',
-        sourceLabel: chosen.exact ? 'Moovit Birebir Tarife' : 'Moovit Sıklık Bazlı',
+        sourceLabel: atStop ? 'Bilgi Sk. 2 Durağı' : (chosen.exact ? 'Moovit Birebir Tarife' : 'Moovit Sıklık Bazlı'),
         isExactTable: !!chosen.exact,
         endedToday: depResult.endedToday,
         firstTomorrow: depResult.firstTomorrow,
@@ -2133,29 +3035,137 @@
         firstLine: chosen.line,
         firstStopName: 'Bilgi Sk. 2',
         arrivalTime: arriveDept,
-        totalDuration: Math.round(arriveDept - leaveTime),
+        totalDuration: Math.round(arriveDept - (atStop ? nowMin : leaveTime)),
         candidates,
         selectedIdx: safeIdx,
-        steps: [
-          { type: 'walk', title: 'Bilgi Sk. 2 Durağına Yürü', sub: 'Evden ilk durağa yürüyüş', clock: fmtMin(leaveTime), dur: d.walkHomeToBilgi2 },
-          { type: 'bus', active: true, tag: chosen.line, title: `Bilgi Sk. 2 → ${transferStop}`, sub: isOrdekli ? 'Ördekli’de in · Demirtaşpaşa’ya 1 dk' : 'T1-Demirtaşpaşa’da in · metroya 3 dk', clock: fmtMin(chosen.time), dur: d.busBilgiToTransfer },
-          { type: 'walk', title: `${transferStop} → Demirtaşpaşa Metro`, sub: 'Metro istasyonuna aktarma yürüyüşü', clock: fmtMin(alightBus), dur: transferWalk },
-          { type: 'metro', tag: 'BursaRay Hat 2', title: 'Demirtaşpaşa → Üniversite', sub: `Bekleme ~${fmtDur(Math.max(0, Math.round(nextMetro.time - arriveMetroSt)))}`, clock: fmtMin(nextMetro.time), dur: d.metroRide },
-          { type: 'walk', title: 'U.Ü. İç Peron 2’ye Yürü', sub: 'Üniversite metro çıkışından', clock: fmtMin(arriveUniMetro), dur: d.walkMetroToPeron2 },
-          { type: 'bus', tag: nextRing.line, title: 'İç Peron 2 → U.Ü. Kütüphanesi 2', sub: `35R / 4G ring · Bekleme ~${fmtDur(Math.max(0, Math.round(nextRing.time - arrivePeron2)))}`, clock: fmtMin(nextRing.time), dur: d.campusRingRide },
-          { type: 'pin', title: 'Bölüm Binasına Varış', sub: 'U.Ü. Kütüphanesi 2’den yürüyüş', clock: fmtMin(arriveDept), dur: d.walkLibToDept }
-        ]
+        steps
       };
     }
 
-    function computeDonusRoute(routeKey, nowMin, calcMode, targetMin, selectedIdx = 0) {
+    function computeDonusRoute(routeKey, nowMin, calcMode, targetMin, selectedIdx = 0, startLoc = 'start') {
       const d = state.settings.durations;
+      const effLoc = calcMode === 'now' ? startLoc : 'start';
+
+      // --- MID-ROUTE: Already at Üniversite Metro ---
+      if (effLoc === 'metro_st') {
+        const depResult = getMergedDepartures(['M2'], Math.ceil(nowMin), 6, 'donus');
+        const candidates = depResult.list;
+        const safeIdx = Math.min(Math.max(0, selectedIdx), candidates.length - 1);
+        const nextMetro = candidates[safeIdx];
+        const arriveOsmangazi = nextMetro.time + d.metroRide;
+        const arriveKent2 = arriveOsmangazi + d.walkOsmangaziToKent2;
+        const nextBus = getNextSingle(['3İ', 'S2', '15A'], arriveKent2, 'donus_kent');
+        const arriveBilgi1 = nextBus.time + d.busKent2ToBilgi1;
+        const arriveHome = arriveBilgi1 + d.walkBilgi1ToHome;
+
+        return {
+          primaryVehicle: 'metro',
+          sourceLabel: 'Üniversite M2 Peronu',
+          isExactTable: false,
+          endedToday: depResult.endedToday,
+          firstTomorrow: depResult.firstTomorrow,
+          leaveTime: nextMetro.time,
+          firstBoardTime: nextMetro.time,
+          firstLine: 'M2',
+          firstStopName: 'Üniversite Metro',
+          arrivalTime: arriveHome,
+          totalDuration: Math.round(arriveHome - nowMin),
+          candidates,
+          selectedIdx: safeIdx,
+          steps: [
+            { type: 'metro', active: true, tag: 'BursaRay Hat 2', title: 'Üniversite → Osmangazi', sub: `Peronda bekleme ~${fmtDur(Math.max(0, Math.round(nextMetro.time - nowMin)))}`, clock: fmtMin(nextMetro.time), dur: d.metroRide, startTime: nextMetro.time, endTime: arriveOsmangazi, lineGroup: ['M2'], context: 'donus' },
+            { type: 'walk', title: 'Kent Meydanı 2 Durağına Yürü', sub: 'Osmangazi istasyon çıkışı', clock: fmtMin(arriveOsmangazi), dur: d.walkOsmangaziToKent2, startTime: arriveOsmangazi, endTime: arriveKent2 },
+            { type: 'bus', tag: nextBus.line, title: 'Kent Meydanı 2 → Bilgi Sk. 1', sub: `3İ / S2 / 15A · Bekleme ~${fmtDur(Math.max(0, Math.round(nextBus.time - arriveKent2)))}`, clock: fmtMin(nextBus.time), dur: d.busKent2ToBilgi1, startTime: nextBus.time, endTime: arriveBilgi1, lineGroup: ['3İ', 'S2', '15A'], context: 'donus_kent' },
+            { type: 'pin', title: 'Eve Varış', sub: 'Bilgi Sk. 1’den yürüyüş', clock: fmtMin(arriveHome), dur: d.walkBilgi1ToHome, startTime: arriveBilgi1, endTime: arriveHome }
+          ]
+        };
+      }
+
+      // --- MID-ROUTE: Already ON BursaRay Hat 2 (Return) ---
+      if (effLoc === 'metro_in') {
+        const { station: st } = getValidMetroStation('donus');
+        const remInfo = getRemainingMetroInfo('donus', st.id);
+        const remMetro = Math.max(METRO_MIN_PER_STOP, remInfo.minutes);
+        const startNow = Math.round(nowMin);
+        const arriveOsmangazi = startNow + remMetro;
+        const arriveKent2 = arriveOsmangazi + d.walkOsmangaziToKent2;
+        const depResult = getMergedDepartures(['3İ', 'S2', '15A'], Math.ceil(arriveKent2), 6, 'donus_kent');
+        const candidates = depResult.list;
+        const safeIdx = Math.min(Math.max(0, selectedIdx), candidates.length - 1);
+        const nextBus = candidates[safeIdx];
+        const arriveBilgi1 = nextBus.time + d.busKent2ToBilgi1;
+        const arriveHome = arriveBilgi1 + d.walkBilgi1ToHome;
+
+        return {
+          primaryVehicle: 'metro',
+          sourceLabel: `Metroda · ${st.name}`,
+          isExactTable: true,
+          endedToday: false,
+          firstTomorrow: 400,
+          leaveTime: startNow,
+          firstBoardTime: startNow,
+          firstLine: 'M2',
+          firstStopName: `${st.name} İstasyonu`,
+          inTransitNow: true,
+          inTransitText: `BursaRay Hat 2 · ${st.name} → Osmangazi (${fmtDur(remMetro)})`,
+          arrivalTime: arriveHome,
+          totalDuration: Math.round(arriveHome - startNow),
+          candidates,
+          selectedIdx: safeIdx,
+          chipsLabel: 'Kent Meydanı 2 Otobüsleri',
+          steps: [
+            { type: 'metro', active: true, tag: 'BursaRay Hat 2', title: `${st.name} → Osmangazi`, sub: `Şu an metrodasın · ${remInfo.stops} durak kaldı (2 dk/durak)`, clock: fmtMin(startNow), dur: remMetro, startTime: startNow, endTime: arriveOsmangazi, lineGroup: ['M2'], context: 'donus' },
+            { type: 'walk', title: 'Kent Meydanı 2 Durağına Yürü', sub: 'Osmangazi istasyon çıkışı', clock: fmtMin(arriveOsmangazi), dur: d.walkOsmangaziToKent2, startTime: arriveOsmangazi, endTime: arriveKent2 },
+            { type: 'bus', tag: nextBus.line, title: 'Kent Meydanı 2 → Bilgi Sk. 1', sub: `3İ / S2 / 15A · Bekleme ~${fmtDur(Math.max(0, Math.round(nextBus.time - arriveKent2)))}`, clock: fmtMin(nextBus.time), dur: d.busKent2ToBilgi1, startTime: nextBus.time, endTime: arriveBilgi1, lineGroup: ['3İ', 'S2', '15A'], context: 'donus_kent' },
+            { type: 'pin', title: 'Eve Varış', sub: 'Bilgi Sk. 1’den yürüyüş', clock: fmtMin(arriveHome), dur: d.walkBilgi1ToHome, startTime: arriveBilgi1, endTime: arriveHome }
+          ]
+        };
+      }
+
+      // --- MID-ROUTE: Already at Kent Meydanı 2 or T1-Heykel ---
+      if (effLoc === 'post_metro') {
+        const isHeykel = routeKey === 'e13';
+        const busLines = isHeykel ? ['3C', '3İ', '15A', 'S2'] : ['3İ', 'S2', '15A'];
+        const ctx = isHeykel ? 'donus_heykel' : 'donus_kent';
+        const rideDur = isHeykel ? d.heykelToBilgi1Ride : d.busKent2ToBilgi1;
+        const stopName = isHeykel ? 'T1-Heykel' : 'Kent Meydanı 2';
+
+        const depResult = getMergedDepartures(busLines, Math.ceil(nowMin), 6, ctx);
+        const candidates = depResult.list;
+        const safeIdx = Math.min(Math.max(0, selectedIdx), candidates.length - 1);
+        const nextBus = candidates[safeIdx];
+        const arriveBilgi1 = nextBus.time + rideDur;
+        const arriveHome = arriveBilgi1 + d.walkBilgi1ToHome;
+
+        return {
+          primaryVehicle: 'bus',
+          sourceLabel: `${stopName} · Birebir`,
+          isExactTable: true,
+          endedToday: depResult.endedToday,
+          firstTomorrow: depResult.firstTomorrow,
+          leaveTime: nextBus.time,
+          firstBoardTime: nextBus.time,
+          firstLine: nextBus.line,
+          firstStopName: stopName,
+          arrivalTime: arriveHome,
+          totalDuration: Math.round(arriveHome - nowMin),
+          candidates,
+          selectedIdx: safeIdx,
+          steps: [
+            { type: 'bus', active: true, tag: nextBus.line, title: `${stopName} → Bilgi Sk. 1`, sub: `${busLines.join(' / ')} · Bekleme ~${fmtDur(Math.max(0, Math.round(nextBus.time - nowMin)))}`, clock: fmtMin(nextBus.time), dur: rideDur, startTime: nextBus.time, endTime: arriveBilgi1, lineGroup: busLines, context: ctx },
+            { type: 'pin', title: 'Eve Varış', sub: 'Bilgi Sk. 1’den yürüyüş', clock: fmtMin(arriveHome), dur: d.walkBilgi1ToHome, startTime: arriveBilgi1, endTime: arriveHome }
+          ]
+        };
+      }
+
+      const atStop = effLoc === 'stop1';
+      const initialWalk = atStop ? 0 : d.walkLibToDept;
 
       if (routeKey === 'metro') {
         const firstLines = ['35R', '4G'];
         let depResult;
         if (calcMode === 'now') {
-          depResult = getMergedDepartures(firstLines, Math.ceil(nowMin + d.walkLibToDept), 6, 'donus');
+          depResult = getMergedDepartures(firstLines, Math.ceil(nowMin + initialWalk), 6, 'donus');
         } else {
           const approxAfter = d.campusRingRide + d.walkMetroToPeron2 + 4 + d.metroRide + d.walkOsmangaziToKent2 + 5 + d.busKent2ToBilgi1 + d.walkBilgi1ToHome;
           const latest = getLatestBefore(firstLines, targetMin - approxAfter, 'donus');
@@ -2164,7 +3174,7 @@
         const candidates = depResult.list;
         const safeIdx = Math.min(Math.max(0, selectedIdx), candidates.length - 1);
         const chosen = candidates[safeIdx];
-        const leaveTime = chosen.time - d.walkLibToDept;
+        const leaveTime = chosen.time - initialWalk;
 
         const arrivePeron2 = chosen.time + d.campusRingRide;
         const arriveUniMetro = arrivePeron2 + d.walkMetroToPeron2;
@@ -2175,9 +3185,22 @@
         const arriveBilgi1 = nextBus.time + d.busKent2ToBilgi1;
         const arriveHome = arriveBilgi1 + d.walkBilgi1ToHome;
 
+        const steps = [];
+        if (!atStop) {
+          steps.push({ type: 'walk', title: 'U.Ü. Kütüphanesi 1’e Yürü', sub: 'Bölüm binasından çıkış', clock: fmtMin(leaveTime), dur: d.walkLibToDept, startTime: leaveTime, endTime: chosen.time });
+        }
+        steps.push(
+          { type: 'bus', tag: chosen.line, title: 'U.Ü. Kütüphanesi 1 → İç Peron 2', sub: '35R / 4G kampüs ringi', clock: fmtMin(chosen.time), dur: d.campusRingRide, startTime: chosen.time, endTime: arrivePeron2, lineGroup: firstLines, context: 'donus' },
+          { type: 'walk', title: 'Üniversite Metroya Yürü', sub: 'İç Peron 2’den istasyona', clock: fmtMin(arrivePeron2), dur: d.walkMetroToPeron2, startTime: arrivePeron2, endTime: arriveUniMetro },
+          { type: 'metro', active: true, tag: 'BursaRay Hat 2', title: 'Üniversite → Osmangazi', sub: `Bekleme ~${fmtDur(Math.max(0, Math.round(nextMetro.time - arriveUniMetro)))}`, clock: fmtMin(nextMetro.time), dur: d.metroRide, startTime: nextMetro.time, endTime: arriveOsmangazi, lineGroup: ['M2'], context: 'donus' },
+          { type: 'walk', title: 'Kent Meydanı 2 Durağına Yürü', sub: 'Osmangazi istasyon çıkışı', clock: fmtMin(arriveOsmangazi), dur: d.walkOsmangaziToKent2, startTime: arriveOsmangazi, endTime: arriveKent2 },
+          { type: 'bus', tag: nextBus.line, title: 'Kent Meydanı 2 → Bilgi Sk. 1', sub: `3İ / S2 / 15A · Bekleme ~${fmtDur(Math.max(0, Math.round(nextBus.time - arriveKent2)))}`, clock: fmtMin(nextBus.time), dur: d.busKent2ToBilgi1, startTime: nextBus.time, endTime: arriveBilgi1, lineGroup: ['3İ', 'S2', '15A'], context: 'donus_kent' },
+          { type: 'pin', title: 'Eve Varış', sub: 'Bilgi Sk. 1’den yürüyüş', clock: fmtMin(arriveHome), dur: d.walkBilgi1ToHome, startTime: arriveBilgi1, endTime: arriveHome }
+        );
+
         return {
           primaryVehicle: 'metro',
-          sourceLabel: chosen.exact ? 'Moovit Birebir Tarife' : 'Moovit Sıklık Bazlı',
+          sourceLabel: atStop ? 'Kütüphane 1 Durağı' : (chosen.exact ? 'Moovit Birebir Tarife' : 'Moovit Sıklık Bazlı'),
           isExactTable: !!chosen.exact,
           endedToday: depResult.endedToday,
           firstTomorrow: depResult.firstTomorrow,
@@ -2186,25 +3209,17 @@
           firstLine: chosen.line,
           firstStopName: 'U.Ü. Kütüphanesi 1',
           arrivalTime: arriveHome,
-          totalDuration: Math.round(arriveHome - leaveTime),
+          totalDuration: Math.round(arriveHome - (atStop ? nowMin : leaveTime)),
           candidates,
           selectedIdx: safeIdx,
-          steps: [
-            { type: 'walk', title: 'U.Ü. Kütüphanesi 1’e Yürü', sub: 'Bölüm binasından çıkış', clock: fmtMin(leaveTime), dur: d.walkLibToDept },
-            { type: 'bus', tag: chosen.line, title: 'U.Ü. Kütüphanesi 1 → İç Peron 2', sub: '35R / 4G kampüs ringi', clock: fmtMin(chosen.time), dur: d.campusRingRide },
-            { type: 'walk', title: 'Üniversite Metroya Yürü', sub: 'İç Peron 2’den istasyona', clock: fmtMin(arrivePeron2), dur: d.walkMetroToPeron2 },
-            { type: 'metro', active: true, tag: 'BursaRay Hat 2', title: 'Üniversite → Osmangazi', sub: `Bekleme ~${fmtDur(Math.max(0, Math.round(nextMetro.time - arriveUniMetro)))}`, clock: fmtMin(nextMetro.time), dur: d.metroRide },
-            { type: 'walk', title: 'Kent Meydanı 2 Durağına Yürü', sub: 'Osmangazi istasyon çıkışı', clock: fmtMin(arriveOsmangazi), dur: d.walkOsmangaziToKent2 },
-            { type: 'bus', tag: nextBus.line, title: 'Kent Meydanı 2 → Bilgi Sk. 1', sub: `3İ / S2 / 15A · Bekleme ~${fmtDur(Math.max(0, Math.round(nextBus.time - arriveKent2)))}`, clock: fmtMin(nextBus.time), dur: d.busKent2ToBilgi1 },
-            { type: 'pin', title: 'Eve Varış', sub: 'Bilgi Sk. 1’den yürüyüş', clock: fmtMin(arriveHome), dur: d.walkBilgi1ToHome }
-          ]
+          steps
         };
       }
 
       if (routeKey === 'e12') {
         let depResult;
         if (calcMode === 'now') {
-          depResult = getMergedDepartures(['E12'], Math.ceil(nowMin + d.walkLibToDept), 6, 'donus');
+          depResult = getMergedDepartures(['E12'], Math.ceil(nowMin + initialWalk), 6, 'donus');
         } else {
           const latest = getLatestBefore(['E12'], targetMin - (d.e12DirectRide + d.walkBilgi1ToHome), 'donus');
           depResult = getMergedDepartures(['E12'], Math.max(0, latest.time - 60), 6, 'donus');
@@ -2212,13 +3227,22 @@
         const candidates = depResult.list;
         const safeIdx = Math.min(Math.max(0, selectedIdx), candidates.length - 1);
         const chosen = candidates[safeIdx];
-        const leaveTime = chosen.time - d.walkLibToDept;
+        const leaveTime = chosen.time - initialWalk;
         const arriveBilgi1 = chosen.time + d.e12DirectRide;
         const arriveHome = arriveBilgi1 + d.walkBilgi1ToHome;
 
+        const steps = [];
+        if (!atStop) {
+          steps.push({ type: 'walk', title: 'U.Ü. Kütüphanesi 1’e Yürü', sub: 'Bölüm binasından çıkış', clock: fmtMin(leaveTime), dur: d.walkLibToDept, startTime: leaveTime, endTime: chosen.time });
+        }
+        steps.push(
+          { type: 'bus', active: true, tag: 'E12 Direkt', title: 'U.Ü. Kütüphanesi 1 → Bilgi Sk. 1', sub: 'Aktarmasız direkt hat (Hafta içi birebir)', clock: fmtMin(chosen.time), dur: d.e12DirectRide, startTime: chosen.time, endTime: arriveBilgi1, lineGroup: ['E12'], context: 'donus' },
+          { type: 'pin', title: 'Eve Varış', sub: 'Bilgi Sk. 1’den yürüyüş', clock: fmtMin(arriveHome), dur: d.walkBilgi1ToHome, startTime: arriveBilgi1, endTime: arriveHome }
+        );
+
         return {
           primaryVehicle: 'bus',
-          sourceLabel: 'Moovit Birebir Tarife',
+          sourceLabel: atStop ? 'Kütüphane 1 · Birebir' : 'Moovit Birebir Tarife',
           isExactTable: true,
           endedToday: depResult.endedToday,
           firstTomorrow: depResult.firstTomorrow,
@@ -2227,21 +3251,17 @@
           firstLine: 'E12',
           firstStopName: 'U.Ü. Kütüphanesi 1',
           arrivalTime: arriveHome,
-          totalDuration: Math.round(arriveHome - leaveTime),
+          totalDuration: Math.round(arriveHome - (atStop ? nowMin : leaveTime)),
           candidates,
           selectedIdx: safeIdx,
-          steps: [
-            { type: 'walk', title: 'U.Ü. Kütüphanesi 1’e Yürü', sub: 'Bölüm binasından çıkış', clock: fmtMin(leaveTime), dur: d.walkLibToDept },
-            { type: 'bus', active: true, tag: 'E12 Direkt', title: 'U.Ü. Kütüphanesi 1 → Bilgi Sk. 1', sub: 'Aktarmasız direkt hat (Hafta içi birebir)', clock: fmtMin(chosen.time), dur: d.e12DirectRide },
-            { type: 'pin', title: 'Eve Varış', sub: 'Bilgi Sk. 1’den yürüyüş', clock: fmtMin(arriveHome), dur: d.walkBilgi1ToHome }
-          ]
+          steps
         };
       }
 
       // E13 (Heykel Aktarmalı)
       let depResult;
       if (calcMode === 'now') {
-        depResult = getMergedDepartures(['E13'], Math.ceil(nowMin + d.walkLibToDept), 6, 'donus');
+        depResult = getMergedDepartures(['E13'], Math.ceil(nowMin + initialWalk), 6, 'donus');
       } else {
         const latest = getLatestBefore(['E13'], targetMin - (d.e13ToHeykelRide + d.walkHeykelTransfer + 5 + d.heykelToBilgi1Ride + d.walkBilgi1ToHome), 'donus');
         depResult = getMergedDepartures(['E13'], Math.max(0, latest.time - 60), 6, 'donus');
@@ -2249,16 +3269,27 @@
       const candidates = depResult.list;
       const safeIdx = Math.min(Math.max(0, selectedIdx), candidates.length - 1);
       const chosen = candidates[safeIdx];
-      const leaveTime = chosen.time - d.walkLibToDept;
+      const leaveTime = chosen.time - initialWalk;
       const arriveHeykel = chosen.time + d.e13ToHeykelRide;
       const readyHeykel = arriveHeykel + d.walkHeykelTransfer;
       const nextHeykelBus = getNextSingle(['3C', '3İ', '15A', 'S2'], readyHeykel, 'donus_heykel');
       const arriveBilgi1 = nextHeykelBus.time + d.heykelToBilgi1Ride;
       const arriveHome = arriveBilgi1 + d.walkBilgi1ToHome;
 
+      const steps = [];
+      if (!atStop) {
+        steps.push({ type: 'walk', title: 'U.Ü. Kütüphanesi 1’e Yürü', sub: 'Bölüm binasından çıkış', clock: fmtMin(leaveTime), dur: d.walkLibToDept, startTime: leaveTime, endTime: chosen.time });
+      }
+      steps.push(
+        { type: 'bus', active: true, tag: 'E13', title: 'U.Ü. Kütüphanesi 1 → T1-Heykel', sub: 'Heykel aktarma bacağı (Hafta içi birebir)', clock: fmtMin(chosen.time), dur: d.e13ToHeykelRide, startTime: chosen.time, endTime: arriveHeykel, lineGroup: ['E13'], context: 'donus' },
+        { type: 'walk', title: 'T1-Heykel Durak Aktarması', sub: 'Aktarma yürüyüşü', clock: fmtMin(arriveHeykel), dur: d.walkHeykelTransfer, startTime: arriveHeykel, endTime: readyHeykel },
+        { type: 'bus', tag: nextHeykelBus.line, title: 'T1-Heykel → Bilgi Sk. 1', sub: `3C / 3İ / 15A / S2 · Bekleme ~${fmtDur(Math.max(0, Math.round(nextHeykelBus.time - readyHeykel)))}`, clock: fmtMin(nextHeykelBus.time), dur: d.heykelToBilgi1Ride, startTime: nextHeykelBus.time, endTime: arriveBilgi1, lineGroup: ['3C', '3İ', '15A', 'S2'], context: 'donus_heykel' },
+        { type: 'pin', title: 'Eve Varış', sub: 'Bilgi Sk. 1’den yürüyüş', clock: fmtMin(arriveHome), dur: d.walkBilgi1ToHome, startTime: arriveBilgi1, endTime: arriveHome }
+      );
+
       return {
         primaryVehicle: 'bus',
-        sourceLabel: 'Moovit Birebir Tarife',
+        sourceLabel: atStop ? 'Kütüphane 1 · Birebir' : 'Moovit Birebir Tarife',
         isExactTable: true,
         endedToday: depResult.endedToday,
         firstTomorrow: depResult.firstTomorrow,
@@ -2267,17 +3298,110 @@
         firstLine: 'E13',
         firstStopName: 'U.Ü. Kütüphanesi 1',
         arrivalTime: arriveHome,
-        totalDuration: Math.round(arriveHome - leaveTime),
+        totalDuration: Math.round(arriveHome - (atStop ? nowMin : leaveTime)),
         candidates,
         selectedIdx: safeIdx,
-        steps: [
-          { type: 'walk', title: 'U.Ü. Kütüphanesi 1’e Yürü', sub: 'Bölüm binasından çıkış', clock: fmtMin(leaveTime), dur: d.walkLibToDept },
-          { type: 'bus', active: true, tag: 'E13', title: 'U.Ü. Kütüphanesi 1 → T1-Heykel', sub: 'Heykel aktarma bacağı (Hafta içi birebir)', clock: fmtMin(chosen.time), dur: d.e13ToHeykelRide },
-          { type: 'walk', title: 'T1-Heykel Durak Aktarması', sub: 'Aktarma yürüyüşü', clock: fmtMin(arriveHeykel), dur: d.walkHeykelTransfer },
-          { type: 'bus', tag: nextHeykelBus.line, title: 'T1-Heykel → Bilgi Sk. 1', sub: `3C / 3İ / 15A / S2 · Bekleme ~${fmtDur(Math.max(0, Math.round(nextHeykelBus.time - readyHeykel)))}`, clock: fmtMin(nextHeykelBus.time), dur: d.heykelToBilgi1Ride },
-          { type: 'pin', title: 'Eve Varış', sub: 'Bilgi Sk. 1’den yürüyüş', clock: fmtMin(arriveHome), dur: d.walkBilgi1ToHome }
-        ]
+        steps
       };
+    }
+
+    /*************************************************************************
+     * 4B. LIVE LOCKED TRIP RE-CHAINING ENGINE (DELAY & MISSED VEHICLE)
+     *************************************************************************/
+    function cascadeStepsFrom(steps, startIdx) {
+      const d = state.settings.durations;
+      for (let i = startIdx; i < steps.length; i++) {
+        const prev = steps[i - 1];
+        const cur = steps[i];
+        if (!prev) continue;
+
+        if (cur.type === 'walk' || cur.type === 'pin') {
+          cur.startTime = prev.endTime;
+          cur.endTime = cur.startTime + cur.dur;
+          cur.clock = fmtMin(cur.type === 'pin' ? cur.endTime : cur.startTime);
+        } else if (cur.type === 'bus' || cur.type === 'metro') {
+          const nextDep = getNextSingle(cur.lineGroup || ['M2'], prev.endTime, cur.context || 'gidis');
+          cur.startTime = nextDep.time;
+          cur.endTime = nextDep.time + cur.dur;
+          cur.clock = fmtMin(nextDep.time);
+          if (cur.type === 'bus' && nextDep.line && cur.lineGroup && cur.lineGroup.length > 1) {
+            cur.tag = nextDep.line;
+          }
+          const wait = Math.max(0, Math.round(nextDep.time - prev.endTime));
+          if (cur.type === 'metro') {
+            cur.sub = `Güncel aktarma · Bekleme ~${fmtDur(wait)}`;
+          } else if (cur.lineGroup && cur.lineGroup.length > 1) {
+            cur.sub = `${cur.lineGroup.join(' / ')} · Bekleme ~${fmtDur(wait)}`;
+          }
+        }
+      }
+    }
+
+    function applyDelayToActiveTrip(extraMin) {
+      const trip = state.activeTrip;
+      if (!trip || !trip.steps.length) return;
+      const nowMin = getNowMinutes();
+
+      // Find current or next unfinished step
+      let anchorIdx = trip.steps.findIndex(s => s.endTime > nowMin);
+      if (anchorIdx === -1) anchorIdx = trip.steps.length - 1;
+
+      const anchor = trip.steps[anchorIdx];
+      if (nowMin < anchor.startTime) {
+        anchor.startTime += extraMin;
+      }
+      anchor.endTime += extraMin;
+      anchor.clock = fmtMin(anchor.type === 'pin' ? anchor.endTime : anchor.startTime);
+
+      cascadeStepsFrom(trip.steps, anchorIdx + 1);
+
+      const lastStep = trip.steps[trip.steps.length - 1];
+      trip.arrivalTime = lastStep.endTime;
+      trip.totalDuration = Math.max(1, Math.round(trip.arrivalTime - trip.leaveTime));
+      trip.delayMinutes = (trip.delayMinutes || 0) + extraMin;
+      saveState();
+    }
+
+    function skipCurrentTransitInActiveTrip() {
+      const trip = state.activeTrip;
+      if (!trip || !trip.steps.length) return false;
+      const nowMin = getNowMinutes();
+
+      // Find the current or upcoming transit step (bus or metro)
+      let tIdx = trip.steps.findIndex(s => (s.type === 'bus' || s.type === 'metro') && s.endTime > nowMin);
+      if (tIdx === -1) return false;
+
+      const step = trip.steps[tIdx];
+      const searchAfter = Math.max(step.startTime + 1, Math.ceil(nowMin));
+      const nextDep = getNextSingle(step.lineGroup || ['M2'], searchAfter, step.context || 'gidis');
+      const addedWait = Math.max(1, Math.round(nextDep.time - step.startTime));
+
+      step.startTime = nextDep.time;
+      step.endTime = nextDep.time + step.dur;
+      step.clock = fmtMin(nextDep.time);
+
+      if (step.type === 'bus' && nextDep.line && step.lineGroup && step.lineGroup.length > 1) {
+        step.tag = nextDep.line;
+        if (step.isFirstGidisBus) {
+          const isOrdekli = nextDep.line === '3İ' || nextDep.line === '3C';
+          const transferStop = isOrdekli ? 'Ördekli' : 'T1-Demirtaşpaşa';
+          step.title = `Bilgi Sk. 2 → ${transferStop}`;
+          step.sub = isOrdekli ? 'Ördekli’de in · Demirtaşpaşa’ya 1 dk' : 'T1-Demirtaşpaşa’da in · metroya 3 dk';
+          if (trip.steps[tIdx + 1] && trip.steps[tIdx + 1].type === 'walk') {
+            trip.steps[tIdx + 1].title = `${transferStop} → Demirtaşpaşa Metro`;
+            trip.steps[tIdx + 1].dur = isOrdekli ? state.settings.durations.walkOrdekliToMetro : state.settings.durations.walkT1ToMetro;
+          }
+        }
+      }
+
+      cascadeStepsFrom(trip.steps, tIdx + 1);
+
+      const lastStep = trip.steps[trip.steps.length - 1];
+      trip.arrivalTime = lastStep.endTime;
+      trip.totalDuration = Math.max(1, Math.round(trip.arrivalTime - trip.leaveTime));
+      trip.delayMinutes = (trip.delayMinutes || 0) + addedWait;
+      saveState();
+      return { line: nextDep.line || step.tag, time: fmtMin(nextDep.time) };
     }
 
     /*************************************************************************
@@ -2327,12 +3451,19 @@
       positionGooeyToActive('settingsTabs', '.sheet-tab-btn.active', ['sheetBlobMain', 'sheetBlobBridge', 'sheetBlobDrop'], 'sheetSpecCap', 4);
     }
 
+    function syncLocationGooey() {
+      positionGooeyToActive('locGooeyTrack', '.loc-pill.active', ['locBlobMain', 'locBlobBridge', 'locBlobDrop'], 'locSpecCap', 3);
+    }
+
     function syncAllGooeyIndicators() {
       positionGooeyToActive('modeSwitcher', '.seg-btn.active', ['modeBlobMain', 'modeBlobBridge', 'modeBlobDrop'], 'modeSpecCap', 5);
       if (state.mode === 'donus') {
         positionGooeyToActive('returnTabs', '.ret-tab-btn.active', ['retBlobMain', 'retBlobBridge', 'retBlobDrop'], 'retSpecCap', 5);
       }
       positionGooeyToActive('calcPills', '.calc-pill.active', ['calcBlobMain', 'calcBlobBridge', 'calcBlobDrop'], 'calcSpecCap', 3);
+      if (!state.activeTrip && state.calcMode === 'now') {
+        syncLocationGooey();
+      }
       syncDepChipsGooey();
       syncSettingsTabGooey();
     }
@@ -2348,8 +3479,19 @@
       liveClockWrap: document.getElementById('liveClockWrap'),
       targetTimeWrap: document.getElementById('targetTimeWrap'),
       targetTimeInput: document.getElementById('targetTimeInput'),
+      locationStripWrap: document.getElementById('locationStripWrap'),
+      locActiveHint: document.getElementById('locActiveHint'),
+      locBtnGroup: document.getElementById('locBtnGroup'),
+      stationTriggerBar: document.getElementById('stationTriggerBar'),
+      stationTriggerName: document.getElementById('stationTriggerName'),
+      stationTriggerSub: document.getElementById('stationTriggerSub'),
+      metroSheet: document.getElementById('metroSheet'),
+      metroSheetSub: document.getElementById('metroSheetSub'),
+      metroSheetBody: document.getElementById('metroSheetBody'),
+      heroCard: document.getElementById('heroCard'),
       heroLabel: document.getElementById('heroLabel'),
       sourceTag: document.getElementById('sourceTag'),
+      delayBadge: document.getElementById('delayBadge'),
       heroAction: document.getElementById('heroAction'),
       heroSub: document.getElementById('heroSub'),
       heroVehicleIcon: document.getElementById('heroVehicleIcon'),
@@ -2362,8 +3504,17 @@
       stat1Val: document.getElementById('stat1Val'),
       stat2Label: document.getElementById('stat2Label'),
       stat2Val: document.getElementById('stat2Val'),
+      chipsBlock: document.getElementById('chipsBlock'),
+      chipsTitle: document.getElementById('chipsTitle'),
       departureChips: document.getElementById('departureChips'),
       chipsBtnGroup: document.getElementById('chipsBtnGroup'),
+      tripStartRow: document.getElementById('tripStartRow'),
+      startTripBtn: document.getElementById('startTripBtn'),
+      tripActiveRow: document.getElementById('tripActiveRow'),
+      toggleDelayBtn: document.getElementById('toggleDelayBtn'),
+      stopTripBtn: document.getElementById('stopTripBtn'),
+      delayDrawer: document.getElementById('delayDrawer'),
+      delayInputVal: document.getElementById('delayInputVal'),
       timelineTitle: document.getElementById('timelineTitle'),
       timelineTotalBadge: document.getElementById('timelineTotalBadge'),
       timelineList: document.getElementById('timelineList'),
@@ -2376,14 +3527,300 @@
 
     let lastVehicleKey = '';
     let lastChipsSig = '';
+    let lastLocSig = '';
     let lastTimelineSig = '';
     let lastRenderedMinute = -1;
+    let lastComputedRoute = null;
+    let delayDrawerOpen = false;
+    let pendingDelayMin = 5;
 
     function showToast(msg) {
       els.toastPill.textContent = msg;
       els.toastPill.classList.add('show');
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => els.toastPill.classList.remove('show'), 2100);
+      showToast._t = setTimeout(() => {
+        els.toastPill.classList.remove('show');
+      }, 2400);
+    }
+
+    function renderLocationControls() {
+      const showStrip = !state.activeTrip && state.calcMode === 'now';
+      els.locationStripWrap.classList.toggle('hidden', !showStrip);
+      if (!showStrip) return;
+
+      const opts = LOCATION_OPTIONS[state.mode] || LOCATION_OPTIONS.gidis;
+      const activeOpt = opts.find(o => o.id === state.startLocation) || opts[0];
+      els.locActiveHint.textContent = activeOpt.hint;
+
+      const locSig = `${state.mode}|${opts.map(o => o.id).join(',')}`;
+      if (locSig !== lastLocSig) {
+        lastLocSig = locSig;
+        els.locBtnGroup.innerHTML = opts.map(o => `
+          <button class="loc-pill ${o.id === state.startLocation ? 'active' : ''}" data-loc="${o.id}" type="button">${o.label}</button>
+        `).join('');
+      } else {
+        els.locBtnGroup.querySelectorAll('.loc-pill').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.loc === state.startLocation);
+        });
+      }
+
+      // Compact BursaRay Station Summary Trigger Bar
+      const showStations = state.startLocation === 'metro_in';
+      els.stationTriggerBar.classList.toggle('visible', showStations);
+      if (showStations) {
+        const { station: activeSt } = getValidMetroStation(state.mode);
+        const remInfo = getRemainingMetroInfo(state.mode, activeSt.id);
+        const destName = state.mode === 'gidis' ? 'Üniversite' : 'Osmangazi';
+        els.stationTriggerName.textContent = activeSt.name;
+        els.stationTriggerSub.textContent = `${fmtDur(remInfo.minutes)} kaldı · ${remInfo.stops} durak (${destName})`;
+      }
+    }
+
+    function renderMetroSheet() {
+      const mode = state.mode;
+      const destIdx = METRO_DEST_INDEX[mode];
+      const { station: activeSt, idx: activeIdx } = getValidMetroStation(mode);
+
+      els.metroSheetSub.textContent = mode === 'gidis'
+        ? 'Demirtaşpaşa → Uludağ Üniversitesi · Duraklar arası 2 dk'
+        : 'Uludağ Üniversitesi → Demirtaşpaşa · Duraklar arası 2 dk';
+
+      // Order all 20 stations along the current direction of travel
+      const ordered = mode === 'gidis'
+        ? BURSARAY_STATIONS.map((s, origIdx) => ({ ...s, origIdx }))
+        : BURSARAY_STATIONS.map((s, origIdx) => ({ ...s, origIdx })).reverse();
+
+      els.metroSheetBody.innerHTML = ordered.map((st, listPos) => {
+        const isDest = st.origIdx === destIdx;
+        const isActive = st.id === activeSt.id;
+        const isBeyond = mode === 'donus' && st.origIdx < destIdx;
+        const isPassed = mode === 'gidis'
+          ? st.origIdx < activeIdx
+          : st.origIdx > activeIdx;
+
+        const remInfo = getRemainingMetroInfo(mode, st.id);
+        let etaText = `${remInfo.minutes} dk`;
+        if (isDest) etaText = mode === 'gidis' ? 'İniş · Üni' : 'İniş · Kent M.';
+        else if (isBeyond) etaText = 'Sonrası';
+
+        const classes = [
+          'metro-capsule',
+          isActive ? 'active' : '',
+          isDest ? 'is-dest' : '',
+          isBeyond ? 'is-beyond' : '',
+          !isActive && !isDest && !isBeyond && isPassed ? 'is-passed' : ''
+        ].filter(Boolean).join(' ');
+
+        const clickable = !isDest && !isBeyond;
+        const showConnector = listPos < ordered.length - 1;
+
+        // Highlight connectors strictly between the active station and destination
+        let connectorIsRoute = false;
+        if (showConnector) {
+          const nextSt = ordered[listPos + 1];
+          if (mode === 'gidis') {
+            connectorIsRoute = st.origIdx >= activeIdx && nextSt.origIdx <= destIdx;
+          } else {
+            connectorIsRoute = st.origIdx <= activeIdx && nextSt.origIdx >= destIdx;
+          }
+        }
+
+        return `
+          <div class="metro-node-wrap">
+            <button class="${classes}" ${clickable ? `data-stid="${st.id}"` : 'disabled'} type="button">
+              <span class="metro-cap-left">
+                <span class="metro-cap-dot"></span>
+                <span class="metro-cap-name">${st.name}</span>
+              </span>
+              <span class="metro-cap-right">
+                <span class="metro-cap-eta tabular">${etaText}</span>
+              </span>
+            </button>
+            ${showConnector ? `<div class="metro-connector ${connectorIsRoute ? 'is-route' : ''}" aria-hidden="true"></div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openMetroSheet() {
+      closeSettings();
+      renderMetroSheet();
+      els.sheetBackdrop.classList.add('open');
+      els.metroSheet.classList.add('open');
+      els.metroSheet.setAttribute('aria-hidden', 'false');
+      requestAnimationFrame(() => {
+        const activeCap = els.metroSheetBody.querySelector('.metro-capsule.active');
+        if (activeCap) {
+          activeCap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    }
+
+    function closeMetroSheet() {
+      els.metroSheet.classList.remove('open');
+      els.metroSheet.setAttribute('aria-hidden', 'true');
+      if (!els.settingsSheet.classList.contains('open')) {
+        els.sheetBackdrop.classList.remove('open');
+      }
+    }
+
+    function renderLockedTrip(nowMin, animateVehicle) {
+      const trip = state.activeTrip;
+      els.heroCard.classList.add('trip-locked');
+      els.chipsBlock.style.display = 'none';
+      els.tripStartRow.style.display = 'none';
+      els.tripActiveRow.style.display = 'flex';
+      els.eosBanner.style.display = 'none';
+      els.delayDrawer.classList.toggle('open', delayDrawerOpen);
+      els.toggleDelayBtn.classList.toggle('open', delayDrawerOpen);
+
+      // Show delay badge if any delay accumulated
+      if (trip.delayMinutes > 0) {
+        els.delayBadge.style.display = 'inline-flex';
+        els.delayBadge.textContent = `+${trip.delayMinutes} dk gecikme`;
+      } else {
+        els.delayBadge.style.display = 'none';
+      }
+
+      // Evaluate current live phase
+      const steps = trip.steps;
+      let currentIdx = -1;
+      let waitingForIdx = -1;
+      for (let i = 0; i < steps.length; i++) {
+        if (nowMin >= steps[i].startTime && nowMin < steps[i].endTime) {
+          currentIdx = i;
+          break;
+        }
+        if (nowMin < steps[i].startTime) {
+          waitingForIdx = i;
+          break;
+        }
+      }
+
+      const remToArrival = Math.max(0, Math.round(trip.arrivalTime - nowMin));
+      const arrived = nowMin >= trip.arrivalTime;
+
+      // Determine active vehicle for Hero icon & progress track
+      let curVehicle = trip.primaryVehicle;
+      if (currentIdx >= 0) {
+        if (steps[currentIdx].type === 'metro') curVehicle = 'metro';
+        else if (steps[currentIdx].type === 'bus') curVehicle = 'bus';
+      } else if (waitingForIdx >= 0) {
+        if (steps[waitingForIdx].type === 'metro') curVehicle = 'metro';
+        else if (steps[waitingForIdx].type === 'bus') curVehicle = 'bus';
+      }
+      const isMetroHero = curVehicle === 'metro';
+      const accentClass = isMetroHero ? 'accent-green' : 'accent-yellow';
+
+      els.heroLabel.textContent = trip.mode === 'gidis' ? 'Canlı Gidiş' : 'Canlı Dönüş';
+      els.sourceTag.className = 'source-tag live-trip';
+      els.sourceTag.innerHTML = `<span class="live-dot" style="width:6px;height:6px;"></span> Sefer Kilitli`;
+
+      els.heroAction.classList.toggle('is-long', !arrived && remToArrival >= 60);
+      if (arrived) {
+        els.heroAction.innerHTML = `<span class="accent-green">Hedefe Vardın!</span>`;
+        els.heroSub.innerHTML = `Planlanan varış saati <strong>${fmtMin(trip.arrivalTime)}</strong> tamamlandı.`;
+      } else {
+        els.heroAction.innerHTML = `Varışa <span class="${accentClass}" style="white-space:nowrap;">${fmtDur(remToArrival)}</span>`;
+        if (currentIdx >= 0) {
+          const cs = steps[currentIdx];
+          const stepRem = Math.max(1, Math.round(cs.endTime - nowMin));
+          if (cs.type === 'bus') {
+            els.heroSub.innerHTML = `<strong>${cs.tag || 'Otobüs'}</strong> içindesin · İnmeye <strong>${fmtDur(stepRem)}</strong>`;
+          } else if (cs.type === 'metro') {
+            els.heroSub.innerHTML = `<strong>BursaRay Hat 2</strong>’desin · İnmeye <strong>${fmtDur(stepRem)}</strong>`;
+          } else {
+            els.heroSub.innerHTML = `Yürüyorsun · <strong>${cs.title}</strong> (${fmtDur(stepRem)})`;
+          }
+        } else if (waitingForIdx >= 0) {
+          const ws = steps[waitingForIdx];
+          const waitRem = Math.max(1, Math.round(ws.startTime - nowMin));
+          if (waitingForIdx === 0 && ws.type === 'walk') {
+            els.heroSub.innerHTML = `Çıkışa <strong>${fmtDur(waitRem)}</strong> · ${ws.title}`;
+          } else {
+            els.heroSub.innerHTML = `Durakta bekliyorsun · <strong>${ws.tag || ws.title}</strong> kalkışına <strong>${fmtDur(waitRem)}</strong>`;
+          }
+        }
+      }
+
+      // Hero Vehicle Stage
+      const vKey = `locked-${curVehicle}`;
+      if (animateVehicle || lastVehicleKey !== vKey) {
+        els.heroVehicleIcon.classList.remove('glide-enter');
+        void els.heroVehicleIcon.offsetWidth;
+        els.heroVehicleIcon.innerHTML = isMetroHero ? ICONS.metroSide3D(64, 38, true) : ICONS.busSide3D(62, 38, true);
+        els.heroVehicleIcon.classList.add('glide-enter');
+        lastVehicleKey = vKey;
+      }
+
+      // Overall Journey Progress Track
+      const totalSpan = Math.max(1, trip.arrivalTime - trip.leaveTime);
+      const elapsed = Math.max(0, Math.min(totalSpan, nowMin - trip.leaveTime));
+      const pct = arrived ? 94 : Math.min(92, Math.max(12, 12 + (elapsed / totalSpan) * 80));
+      els.glassTrackFill.classList.toggle('metro-fill', isMetroHero);
+      els.glassTrackFill.style.width = `${pct}%`;
+      els.trackVehicle.style.left = `${pct}%`;
+      if (els.trackVehicle.dataset.type !== curVehicle) {
+        els.trackVehicle.dataset.type = curVehicle;
+        els.trackVehicle.innerHTML = isMetroHero ? ICONS.metroSide3D(42, 24, true) : ICONS.busSide3D(40, 24, true);
+      }
+
+      const pctText = Math.round((elapsed / totalSpan) * 100);
+      els.trackLeftLabel.textContent = arrived ? 'Yolculuk tamamlandı' : `Yolculuk ilerlemesi · %${pctText}`;
+      els.trackRightLabel.textContent = `Varış ${fmtMinWithDay(trip.arrivalTime)}`;
+
+      // Stats Pills
+      els.stat1Label.textContent = trip.mode === 'gidis' ? 'Bölüme Varış' : 'Eve Varış';
+      els.stat1Val.innerHTML = `${fmtMinWithDay(trip.arrivalTime)} <span class="stat-pill-sub">${fmtDur(trip.totalDuration)}</span>`;
+
+      const nextStepIdx = currentIdx >= 0 ? Math.min(steps.length - 1, currentIdx + 1) : (waitingForIdx >= 0 ? waitingForIdx : steps.length - 1);
+      const nextStep = steps[nextStepIdx];
+      els.stat2Label.textContent = arrived ? 'Durum' : 'Sıradaki Adım';
+      els.stat2Val.innerHTML = arrived
+        ? `Tamamlandı`
+        : `${nextStep.tag || (nextStep.type === 'pin' ? 'Varış' : 'Yürüyüş')} <span class="stat-pill-sub">${nextStep.clock}</span>`;
+
+      // Live Timeline with Done / Current / Upcoming visual feedback
+      els.timelineTitle.textContent = trip.mode === 'gidis' ? 'Kilitli Gidiş Akışı' : 'Kilitli Dönüş Akışı';
+      els.timelineTotalBadge.textContent = arrived ? 'Tamamlandı' : `${fmtDur(remToArrival)} kaldı`;
+
+      const timelineSig = `locked|${currentIdx}|${waitingForIdx}|${steps.map(s => `${s.type}:${s.tag || ''}:${s.title}:${s.sub}:${s.clock}:${s.dur}`).join('|')}`;
+      if (timelineSig !== lastTimelineSig) {
+        lastTimelineSig = timelineSig;
+        els.timelineList.innerHTML = steps.map((step, idx) => {
+          const isDone = nowMin >= step.endTime;
+          const isCurrent = idx === currentIdx || (currentIdx === -1 && idx === waitingForIdx);
+          const iconSvg = step.type === 'bus' ? ICONS.busSide3D(40, 24, isCurrent)
+            : step.type === 'metro' ? ICONS.metroSide3D(42, 24, isCurrent)
+            : step.type === 'pin' ? ICONS.pin3D(22)
+            : ICONS.walk3D(22);
+
+          const boxClass = step.type === 'bus' ? 'bus' : step.type === 'metro' ? 'metro' : '';
+          const lineClass = step.type === 'bus' ? 'bus' : step.type === 'metro' ? 'metro' : '';
+          const tagHtml = step.tag ? `<span class="t-tag ${boxClass}">${step.tag}</span>` : '';
+          const liveBadge = isCurrent ? `<span class="t-live-pill">${idx === currentIdx ? 'Şu an' : 'Sıradaki'}</span>` : '';
+          const doneCheck = isDone ? `<span class="t-done-badge">✓</span>` : '';
+
+          return `
+            <div class="t-step ${isCurrent ? 'active-step step-current' : ''} ${isDone ? 'step-done' : ''}">
+              <div class="t-rail">
+                <div class="t-icon-box ${boxClass}">${iconSvg}</div>
+                <div class="t-line ${lineClass}"></div>
+              </div>
+              <div class="t-content">
+                <div class="t-title">${step.title} ${tagHtml} ${liveBadge}</div>
+                <div class="t-sub">${step.sub}</div>
+              </div>
+              <div class="t-time-col tabular">
+                <span class="t-clock">${step.clock}${doneCheck}</span>
+                <span class="t-dur">${fmtDur(step.dur)}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      syncAllGooeyIndicators();
     }
 
     function render(animateVehicle = false) {
@@ -2400,20 +3837,41 @@
       els.targetTimeWrap.style.display = state.calcMode === 'target' ? 'flex' : 'none';
       if (els.targetTimeInput.value !== state.targetTime) els.targetTimeInput.value = state.targetTime;
 
+      // Render Location & Metro Station Strips
+      renderLocationControls();
+
+      // If a journey is locked, render the Live Journey Cockpit
+      if (state.activeTrip) {
+        els.headerSubtitle.textContent = state.activeTrip.mode === 'gidis' ? 'Ev → Bursa Uludağ Üniversitesi' : 'Bursa Uludağ Üniversitesi → Ev';
+        els.returnTabsWrap.classList.remove('visible');
+        renderLockedTrip(nowMin, animateVehicle);
+        return;
+      }
+
+      // Normal Planning Mode UI resets
+      els.heroCard.classList.remove('trip-locked');
+      els.chipsBlock.style.display = 'flex';
+      els.tripStartRow.style.display = state.calcMode === 'now' ? 'flex' : 'none';
+      els.tripActiveRow.style.display = 'none';
+      els.delayDrawer.classList.remove('open');
+      els.delayBadge.style.display = 'none';
+      els.sourceTag.className = 'source-tag';
+
       let data;
       if (state.mode === 'gidis') {
         els.headerSubtitle.textContent = 'Ev → Bursa Uludağ Üniversitesi';
         els.returnTabsWrap.classList.remove('visible');
-        data = computeGidis(nowMin, state.calcMode, targetMin, state.selectedDepIndex);
+        data = computeGidis(nowMin, state.calcMode, targetMin, state.selectedDepIndex, state.startLocation);
       } else {
         els.headerSubtitle.textContent = 'Bursa Uludağ Üniversitesi → Ev';
-        els.returnTabsWrap.classList.add('visible');
+        const hideRetTabs = state.calcMode === 'now' && (state.startLocation === 'metro_st' || state.startLocation === 'metro_in');
+        els.returnTabsWrap.classList.toggle('visible', !hideRetTabs);
         document.querySelectorAll('.ret-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.route === state.returnTab));
 
         const allRet = {
-          metro: computeDonusRoute('metro', nowMin, state.calcMode, targetMin, state.returnTab === 'metro' ? state.selectedDepIndex : 0),
-          e12: computeDonusRoute('e12', nowMin, state.calcMode, targetMin, state.returnTab === 'e12' ? state.selectedDepIndex : 0),
-          e13: computeDonusRoute('e13', nowMin, state.calcMode, targetMin, state.returnTab === 'e13' ? state.selectedDepIndex : 0)
+          metro: computeDonusRoute('metro', nowMin, state.calcMode, targetMin, state.returnTab === 'metro' ? state.selectedDepIndex : 0, state.startLocation),
+          e12: computeDonusRoute('e12', nowMin, state.calcMode, targetMin, state.returnTab === 'e12' ? state.selectedDepIndex : 0, state.startLocation),
+          e13: computeDonusRoute('e13', nowMin, state.calcMode, targetMin, state.returnTab === 'e13' ? state.selectedDepIndex : 0, state.startLocation)
         };
 
         const earliest = Math.min(allRet.metro.arrivalTime, allRet.e12.arrivalTime, allRet.e13.arrivalTime);
@@ -2424,6 +3882,8 @@
 
         data = allRet[state.returnTab];
       }
+
+      lastComputedRoute = data;
 
       // Source Tag
       els.sourceTag.textContent = data.sourceLabel;
@@ -2442,18 +3902,28 @@
       const accentClass = isMetroHero ? 'accent-green' : 'accent-yellow';
       const diffLeave = Math.round(data.leaveTime - nowMin);
       const isLongCountdown = state.calcMode === 'now' && !data.endedToday && diffLeave >= 60;
-      els.heroAction.classList.toggle('is-long', isLongCountdown);
+      els.heroAction.classList.toggle('is-long', isLongCountdown || !!data.inTransitNow);
 
       if (state.calcMode === 'now') {
-        els.heroLabel.textContent = state.mode === 'gidis' ? 'Evden Çıkış' : 'Bölümden Çıkış';
-        if (data.endedToday) {
-          els.heroAction.innerHTML = `Yarın <span class="${accentClass}">${fmtMin(data.leaveTime)}</span>`;
-        } else if (diffLeave <= 0) {
-          els.heroAction.innerHTML = `<span class="${accentClass}">Hemen çık</span>`;
+        if (data.inTransitNow) {
+          const remArr = Math.max(1, Math.round(data.arrivalTime - nowMin));
+          els.heroLabel.textContent = 'Yoldasın (Metro)';
+          els.heroAction.innerHTML = `Varışa <span class="${accentClass}" style="white-space:nowrap;">${fmtDur(remArr)}</span>`;
+          els.heroSub.innerHTML = `<strong>${data.inTransitText}</strong>`;
         } else {
-          els.heroAction.innerHTML = `<span class="${accentClass}" style="white-space:nowrap;">${fmtDur(diffLeave)}</span> içinde çık`;
+          const isMidWait = state.startLocation === 'stop1' || state.startLocation === 'metro_st' || state.startLocation === 'post_metro';
+          els.heroLabel.textContent = isMidWait
+            ? `${data.firstStopName} Kalkış`
+            : (state.mode === 'gidis' ? 'Evden Çıkış' : 'Bölümden Çıkış');
+          if (data.endedToday) {
+            els.heroAction.innerHTML = `Yarın <span class="${accentClass}">${fmtMin(data.leaveTime)}</span>`;
+          } else if (diffLeave <= 0) {
+            els.heroAction.innerHTML = `<span class="${accentClass}">${isMidWait ? 'Araç geliyor' : 'Hemen çık'}</span>`;
+          } else {
+            els.heroAction.innerHTML = `<span class="${accentClass}" style="white-space:nowrap;">${fmtDur(diffLeave)}</span> ${isMidWait ? 'sonra kalkış' : 'içinde çık'}`;
+          }
+          els.heroSub.innerHTML = `<strong>${data.firstLine}</strong> · ${data.firstStopName} kalkış <strong>${fmtMin(data.firstBoardTime)}</strong>`;
         }
-        els.heroSub.innerHTML = `<strong>${data.firstLine}</strong> · ${data.firstStopName} kalkış <strong>${fmtMin(data.firstBoardTime)}</strong>`;
       } else {
         els.heroLabel.textContent = `Hedef ${state.targetTime} için`;
         els.heroAction.innerHTML = `En geç <span class="${accentClass}">${fmtMin(data.leaveTime)}</span>`;
@@ -2461,7 +3931,7 @@
       }
 
       // Spot 3: Hero Side-View Vehicle with smooth horizontal glide-in on tab switch
-      const vKey = `${state.mode}-${state.returnTab}-${data.primaryVehicle}`;
+      const vKey = `${state.mode}-${state.returnTab}-${state.startLocation}-${data.primaryVehicle}`;
       if (animateVehicle || lastVehicleKey !== vKey) {
         els.heroVehicleIcon.classList.remove('glide-enter');
         void els.heroVehicleIcon.offsetWidth;
@@ -2473,7 +3943,7 @@
       // Spot 1: Liquid-Glass Countdown Progress Track
       const windowMin = 25;
       const pct = state.calcMode === 'now'
-        ? (data.endedToday ? 16 : Math.min(90, Math.max(14, 100 - (Math.max(0, diffLeave) / windowMin) * 82)))
+        ? (data.inTransitNow ? 52 : (data.endedToday ? 16 : Math.min(90, Math.max(14, 100 - (Math.max(0, diffLeave) / windowMin) * 82))))
         : 78;
       els.glassTrackFill.classList.toggle('metro-fill', isMetroHero);
       els.glassTrackFill.style.width = `${pct}%`;
@@ -2483,16 +3953,22 @@
         els.trackVehicle.innerHTML = isMetroHero ? ICONS.metroSide3D(42, 24, true) : ICONS.busSide3D(40, 24, true);
       }
 
-      els.trackLeftLabel.textContent = state.calcMode === 'now' ? 'Sıradaki araca yaklaşım' : 'Hedef saat planı';
-      els.trackRightLabel.textContent = `Çıkış ${fmtMinWithDay(data.leaveTime)}`;
+      els.trackLeftLabel.textContent = data.inTransitNow ? 'Metro seyir hâlinde' : (state.calcMode === 'now' ? 'Sıradaki araca yaklaşım' : 'Hedef saat planı');
+      els.trackRightLabel.textContent = data.inTransitNow ? `Varış ${fmtMinWithDay(data.arrivalTime)}` : `Çıkış ${fmtMinWithDay(data.leaveTime)}`;
 
       // Stats Pills
       els.stat1Label.textContent = state.mode === 'gidis' ? 'Bölüme Varış' : 'Eve Varış';
       els.stat1Val.innerHTML = `${fmtMinWithDay(data.arrivalTime)} <span class="stat-pill-sub">${fmtDur(data.totalDuration)}</span>`;
-      els.stat2Label.textContent = 'Seçili İlk Araç';
-      els.stat2Val.innerHTML = `${data.firstLine} <span class="stat-pill-sub">${fmtMin(data.firstBoardTime)}</span>`;
+      els.stat2Label.textContent = data.inTransitNow ? 'Sıradaki Aktarma' : 'Seçili İlk Araç';
+      if (data.inTransitNow && data.candidates[data.selectedIdx]) {
+        const nextC = data.candidates[data.selectedIdx];
+        els.stat2Val.innerHTML = `${nextC.line} <span class="stat-pill-sub">${fmtMin(nextC.time)}</span>`;
+      } else {
+        els.stat2Val.innerHTML = `${data.firstLine} <span class="stat-pill-sub">${fmtMin(data.firstBoardTime)}</span>`;
+      }
 
       // Upcoming Departure Chips (preserve DOM when list unchanged so molten liquid glides smoothly)
+      els.chipsTitle.textContent = data.chipsLabel || 'Yaklaşan Seferler';
       const chipsSig = data.candidates.map(c => `${c.line}:${c.time}:${c.isTomorrow ? 1 : 0}`).join('|');
       if (chipsSig !== lastChipsSig) {
         lastChipsSig = chipsSig;
@@ -2565,16 +4041,23 @@
     ];
 
     const OFFSET_LABELS = [
-      { key: 'S1_gidis', name: 'S1 (Bilgi Sk. 2)', desc: 'İlk duraktan Bilgi Sk. 2’ye geliş' },
-      { key: '3I_gidis', name: '3İ (Bilgi Sk. 2)', desc: 'Harmanyeri Cami 1 → Bilgi Sk. 2' },
-      { key: '15A_gidis', name: '15A (Bilgi Sk. 2)', desc: 'Teferrüç 1 → Bilgi Sk. 2' },
-      { key: '3C_gidis', name: '3C (Bilgi Sk. 2)', desc: 'Musababa 1 → Bilgi Sk. 2' },
-      { key: '35R_donus', name: '35R (Kütüphane 1)', desc: 'İç Peron 2 → U.Ü. Kütüphanesi 1' },
-      { key: '4G_donus', name: '4G (Kütüphane 1)', desc: 'İç Peron 2 → U.Ü. Kütüphanesi 1' },
-      { key: '15A_kent', name: '15A (Kent Meydanı 2)', desc: 'Dönüş Kent Meydanı 2 geliş payı' },
-      { key: '3C_heykel', name: '3C (T1-Heykel)', desc: 'Dönüş T1-Heykel geliş payı' },
-      { key: 'S2_kent', name: 'S2 (Kent Meydanı 2)', desc: 'Dönüş Kent Meydanı 2 geliş payı' }
+      { key: 'S1_gidis', name: 'S1 (Bilgi Sk. 2)', desc: 'Birebir saatlere ince ayar (± dk)' },
+      { key: '3I_gidis', name: '3İ (Bilgi Sk. 2)', desc: 'Birebir saatlere ince ayar (± dk)' },
+      { key: '15A_gidis', name: '15A (Bilgi Sk. 2)', desc: 'Birebir saatlere ince ayar (± dk)' },
+      { key: '3C_gidis', name: '3C (Bilgi Sk. 2)', desc: 'Birebir saatlere ince ayar (± dk)' },
+      { key: '35R_donus', name: '35R (Kütüphane 1)', desc: 'Birebir saatlere ince ayar (± dk)' },
+      { key: '4G_donus', name: '4G (Kütüphane 1)', desc: 'Birebir saatlere ince ayar (± dk)' },
+      { key: '15A_kent', name: '15A (Kent Meydanı 2)', desc: 'Birebir saatlere ince ayar (± dk)' },
+      { key: '3I_kent', name: '3İ (Kent Meydanı 2)', desc: 'Birebir saatlere ince ayar (± dk)' },
+      { key: 'S2_kent', name: 'S2 (Kent Meydanı 2)', desc: 'Birebir saatlere ince ayar (± dk)' },
+      { key: '3C_heykel', name: '3C (T1-Heykel)', desc: 'Birebir saatlere ince ayar (± dk)' }
     ];
+
+    function fmtOffsetVal(v) {
+      if (v > 0) return `+${v} dk`;
+      if (v < 0) return `${v} dk`;
+      return '0 dk';
+    }
 
     function renderSettingsSheet() {
       const d = state.settings.durations;
@@ -2608,7 +4091,7 @@
           </div>
           <div class="stepper-ctrl">
             <button class="step-btn" data-group="offsets" data-key="${item.key}" data-delta="-1" type="button">−</button>
-            <span class="step-val tabular" id="off-${item.key}">+${off[item.key]} dk</span>
+            <span class="step-val tabular" id="off-${item.key}">${fmtOffsetVal(off[item.key] || 0)}</span>
             <button class="step-btn" data-group="offsets" data-key="${item.key}" data-delta="1" type="button">+</button>
           </div>
         </div>
@@ -2625,10 +4108,10 @@
       } else if (activeTab === 'offsets') {
         tabContent = `
           <div class="info-notice">
-            <strong>Ofset nedir?</strong> Otobüsün ilk kalkış durağından senin bineceğin durağa gelme süresidir. Tüm değerler Moovit verilerinden önceden hesaplanmıştır; sahada 1-2 dk sapma görürsen buradan ince ayar yapabilirsin.
+            <strong>Birebir Durak Tarifesi Aktif:</strong> Tüm 14 hat/durak tablosu artık gerçek Moovit geçiş saatleriyle çalışır (varsayılan 0 dk). Sahada 1-2 dk erken/geç gelme görürsen buradan ± ince ayar yapabilirsin.
           </div>
           <div class="settings-group">
-            <div class="settings-group-title">Durak Geliş Ofsetleri</div>
+            <div class="settings-group-title">Durak İnce Ayar Ofsetleri</div>
             ${offHtml}
           </div>
         `;
@@ -2669,6 +4152,7 @@
     }
 
     function openSettings() {
+      closeMetroSheet();
       renderSettingsSheet();
       els.sheetBackdrop.classList.add('open');
       els.settingsSheet.classList.add('open');
@@ -2677,9 +4161,16 @@
     }
 
     function closeSettings() {
-      els.sheetBackdrop.classList.remove('open');
       els.settingsSheet.classList.remove('open');
       els.settingsSheet.setAttribute('aria-hidden', 'true');
+      if (!els.metroSheet.classList.contains('open')) {
+        els.sheetBackdrop.classList.remove('open');
+      }
+    }
+
+    function closeAllSheets() {
+      closeSettings();
+      closeMetroSheet();
     }
 
     /*************************************************************************
@@ -2690,6 +4181,9 @@
       if (!btn || btn.dataset.mode === state.mode) return;
       state.mode = btn.dataset.mode;
       state.selectedDepIndex = 0;
+      state.startLocation = 'start';
+      state.activeTrip = null;
+      delayDrawerOpen = false;
       saveState();
       render(true);
     });
@@ -2708,8 +4202,137 @@
       if (!pill || pill.dataset.calc === state.calcMode) return;
       state.calcMode = pill.dataset.calc;
       state.selectedDepIndex = 0;
+      if (state.calcMode === 'target') {
+        state.activeTrip = null;
+        delayDrawerOpen = false;
+      }
       saveState();
       render(false);
+    });
+
+    // "Şu An Buradayım" location pills
+    els.locBtnGroup.addEventListener('click', (e) => {
+      const btn = e.target.closest('.loc-pill');
+      if (!btn) return;
+      const targetLoc = btn.dataset.loc;
+      if (targetLoc === 'metro_in' && state.startLocation === 'metro_in') {
+        openMetroSheet();
+        return;
+      }
+      if (targetLoc === state.startLocation) return;
+      state.startLocation = targetLoc;
+      state.selectedDepIndex = 0;
+      saveState();
+      render(true);
+      btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+      if (targetLoc === 'metro_in') {
+        openMetroSheet();
+      }
+    });
+
+    // Open mini BursaRay station sheet from compact summary bar
+    els.stationTriggerBar.addEventListener('click', openMetroSheet);
+    document.getElementById('closeMetroSheetBtn').addEventListener('click', closeMetroSheet);
+
+    // Select a station inside the mini Liquid Glass Metro Sheet
+    els.metroSheetBody.addEventListener('click', (e) => {
+      const cap = e.target.closest('.metro-capsule[data-stid]');
+      if (!cap) return;
+      const stId = cap.dataset.stid;
+      state.metroStationId = stId;
+      state.selectedDepIndex = 0;
+      saveState();
+      render(false);
+      closeMetroSheet();
+      const st = BURSARAY_STATIONS.find(s => s.id === stId);
+      const rem = getRemainingMetroInfo(state.mode, stId);
+      if (st) {
+        showToast(`${st.name} seçildi · ${fmtDur(rem.minutes)} kaldı`);
+      }
+    });
+
+    // Lock current route ("Yola Çıktım")
+    els.startTripBtn.addEventListener('click', () => {
+      if (!lastComputedRoute) return;
+      const snap = deepCopy(lastComputedRoute);
+      state.activeTrip = {
+        mode: state.mode,
+        returnTab: state.returnTab,
+        startLocation: state.startLocation,
+        primaryVehicle: snap.primaryVehicle,
+        leaveTime: snap.leaveTime,
+        arrivalTime: snap.arrivalTime,
+        totalDuration: snap.totalDuration,
+        delayMinutes: 0,
+        steps: snap.steps
+      };
+      delayDrawerOpen = false;
+      saveState();
+      render(true);
+      showToast('Sefer kilitlendi · Canlı takip başladı');
+    });
+
+    // End locked trip
+    els.stopTripBtn.addEventListener('click', () => {
+      state.activeTrip = null;
+      delayDrawerOpen = false;
+      saveState();
+      render(true);
+      showToast('Canlı yolculuk sonlandırıldı');
+    });
+
+    // Toggle Delay / Missed Vehicle drawer
+    els.toggleDelayBtn.addEventListener('click', () => {
+      delayDrawerOpen = !delayDrawerOpen;
+      els.delayDrawer.classList.toggle('open', delayDrawerOpen);
+      els.toggleDelayBtn.classList.toggle('open', delayDrawerOpen);
+    });
+
+    function updatePendingDelayUI() {
+      els.delayInputVal.textContent = `+${pendingDelayMin} dk`;
+      els.delayDrawer.querySelectorAll('.delay-quick-btn').forEach(b => {
+        b.classList.toggle('selected', Number(b.dataset.qdelay) === pendingDelayMin);
+      });
+    }
+
+    els.delayDrawer.addEventListener('click', (e) => {
+      const qBtn = e.target.closest('.delay-quick-btn');
+      if (qBtn) {
+        pendingDelayMin = Number(qBtn.dataset.qdelay) || 5;
+        updatePendingDelayUI();
+        return;
+      }
+
+      if (e.target.closest('#delayMinusBtn')) {
+        pendingDelayMin = Math.max(1, pendingDelayMin - 1);
+        updatePendingDelayUI();
+        return;
+      }
+
+      if (e.target.closest('#delayPlusBtn')) {
+        pendingDelayMin = Math.min(60, pendingDelayMin + 1);
+        updatePendingDelayUI();
+        return;
+      }
+
+      if (e.target.closest('#applyDelayBtn')) {
+        applyDelayToActiveTrip(pendingDelayMin);
+        delayDrawerOpen = false;
+        render(true);
+        showToast(`+${pendingDelayMin} dk gecikme eklendi · Aktarmalar güncellendi`);
+        return;
+      }
+
+      if (e.target.closest('#skipVehicleBtn')) {
+        const res = skipCurrentTransitInActiveTrip();
+        delayDrawerOpen = false;
+        render(true);
+        if (res) {
+          showToast(`Sıradaki sefere geçildi: ${res.line} (${res.time})`);
+        } else {
+          showToast('Sıradaki araç bulunamadı');
+        }
+      }
     });
 
     els.targetTimeInput.addEventListener('change', (e) => {
@@ -2739,7 +4362,7 @@
 
     document.getElementById('openSettingsBtn').addEventListener('click', openSettings);
     document.getElementById('closeSettingsBtn').addEventListener('click', closeSettings);
-    els.sheetBackdrop.addEventListener('click', closeSettings);
+    els.sheetBackdrop.addEventListener('click', closeAllSheets);
 
     let resetArmed = false;
     els.settingsBody.addEventListener('click', (e) => {
@@ -2757,11 +4380,12 @@
         const group = stepBtn.dataset.group;
         const key = stepBtn.dataset.key;
         const delta = Number(stepBtn.dataset.delta);
-        const minVal = group === 'offsets' ? 0 : 1;
-        const nextVal = Math.max(minVal, Math.min(180, (state.settings[group][key] || 0) + delta));
+        const minVal = group === 'offsets' ? -15 : 1;
+        const maxVal = group === 'offsets' ? 30 : 180;
+        const nextVal = Math.max(minVal, Math.min(maxVal, (state.settings[group][key] || 0) + delta));
         state.settings[group][key] = nextVal;
         const valEl = document.getElementById(`${group === 'offsets' ? 'off' : 'dur'}-${key}`);
-        if (valEl) valEl.textContent = group === 'offsets' ? `+${nextVal} dk` : `${nextVal} dk`;
+        if (valEl) valEl.textContent = group === 'offsets' ? fmtOffsetVal(nextVal) : `${nextVal} dk`;
         saveState();
         render(false);
         return;
